@@ -1,0 +1,1178 @@
+[
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: minus sign",
+  "old": "negative = *p == '-';\n\t\tp++;\n\t}\n\tuint64_t mantissa",
+  "new": "negative = false;\n\t\tp++;\n\t}\n\tuint64_t mantissa",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: plus sign",
+  "old": "if (*p == '+' || *p == '-') {\n\t\tnegative = *p == '-';\n\t\tp++;\n\t}\n\tuint64_t mantissa",
+  "new": "if (*p == '-') {\n\t\tnegative = *p == '-';\n\t\tp++;\n\t}\n\tuint64_t mantissa",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: dropped integer digit magnitude",
+  "old": "exp10++; // digit dropped",
+  "new": "exp10 += 0; // digit dropped",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: fraction scale",
+  "old": "\t\t\t\texp10--;\n\t\t\t}\n\t\t\tp++;",
+  "new": "\t\t\t}\n\t\t\tp++;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: no digits accepted",
+  "old": "if (total_digits == 0) {\n\t\treturn false;",
+  "new": "if (false) {\n\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: upper exponent",
+  "old": "(*p == 'e' || *p == 'E')",
+  "new": "(*p == 'e')",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: lower exponent",
+  "old": "(*p == 'e' || *p == 'E')",
+  "new": "(*p == 'E')",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: exponent sign",
+  "old": "exp10 += exp_negative ? -e : e;",
+  "new": "exp10 += e;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: exponent digits required",
+  "old": "if (p >= p_end || *p < '0' || *p > '9') {\n\t\t\treturn false;",
+  "new": "if (false) {\n\t\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: exponent plus sign",
+  "old": "if (p < p_end && (*p == '+' || *p == '-')) {\n\t\t\texp_negative",
+  "new": "if (p < p_end && (*p == '-')) {\n\t\t\texp_negative",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: trailing characters",
+  "old": "if (p != p_end) {\n\t\treturn false;\n\t}\n\tdouble v",
+  "new": "if (false) {\n\t\treturn false;\n\t}\n\tdouble v",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: zero mantissa guard",
+  "old": "if (mantissa != 0) {\n\t\tif (exp10 > 400)",
+  "new": "if (true) {\n\t\tif (exp10 > 400)",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: huge exponent",
+  "old": "if (exp10 > 400) {\n\t\t\treturn false;",
+  "new": "if (exp10 > 4000000) {\n\t\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: positive exponent scaling",
+  "old": "v = exp10 > 0 ? v * std::pow(10.0, exp10) : v / std::pow(10.0, -exp10);",
+  "new": "v = exp10 > 0 ? v / std::pow(10.0, exp10) : v / std::pow(10.0, -exp10);",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: negative exponent scaling",
+  "old": "v = exp10 > 0 ? v * std::pow(10.0, exp10) : v / std::pow(10.0, -exp10);",
+  "new": "v = exp10 > 0 ? v * std::pow(10.0, exp10) : v * std::pow(10.0, -exp10);",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: finite check",
+  "old": "if (!std::isfinite(v)) {\n\t\treturn false;",
+  "new": "if (false) {\n\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: result sign",
+  "old": "r_out = negative ? -v : v;",
+  "new": "r_out = v;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: int empty",
+  "old": "if (p >= p_end) {\n\t\treturn false;\n\t}\n\tbool negative = false;\n\tif (*p == '+' || *p == '-') {\n\t\tnegative = *p == '-';\n\t\tp++;\n\t}\n\tif (p >= p_end) {",
+  "new": "if (p >= p_end) {\n\t\treturn false;\n\t}\n\tbool negative = false;\n\tif (*p == '+' || *p == '-') {\n\t\tnegative = *p == '-';\n\t\tp++;\n\t}\n\tif (false) {",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: int overflow",
+  "old": "if (v > (UINT64_MAX - d) / 10) {",
+  "new": "if (v > (UINT64_MAX - d) / 9) {",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: int max",
+  "old": "if (v > (uint64_t)INT64_MAX) {\n\t\t\treturn false;",
+  "new": "if (v > (uint64_t)INT64_MAX + 1) {\n\t\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: int min",
+  "old": "if (v > (uint64_t)INT64_MAX + 1) {\n\t\t\treturn false;\n\t\t}\n\t\tr_out = v ==",
+  "new": "if (v > (uint64_t)INT64_MAX) {\n\t\t\treturn false;\n\t\t}\n\t\tr_out = v ==",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: int digit check",
+  "old": "if (*p < '0' || *p > '9') {\n\t\t\treturn false;\n\t\t}\n\t\tconst uint64_t d",
+  "new": "if (false) {\n\t\t\treturn false;\n\t\t}\n\t\tconst uint64_t d",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: space cr",
+  "old": "c == ' ' || c == '\\t' || c == '\\r' ||",
+  "new": "c == ' ' || c == '\\t' ||",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: space tab",
+  "old": "c == ' ' || c == '\\t' ||",
+  "new": "c == ' ' ||",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: skip_line newline",
+  "old": "while (p < end && *p != '\\n') {\n\t\t\tp++;\n\t\t}\n\t\tif (p < end) {\n\t\t\tp++;",
+  "new": "while (p < end && *p != '\\n') {\n\t\t\tp++;\n\t\t}\n\t\tif (false) {\n\t\t\tp++;",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: token end",
+  "old": "while (p < end && !is_space_char(*p)) {",
+  "new": "while (p < end && !is_space_char(*p) && *p != ',') {",
+  "nth": 1
+ },
+ {
+  "file": "text_scan.h",
+  "name": "text_scan: next_double parse",
+  "old": "return token(b, e) && parse_double(b, e, r_out);",
+  "new": "return token(b, e);",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u16 big",
+  "old": "(uint16_t)((p_data[0] << 8) | p_data[1])",
+  "new": "(uint16_t)((p_data[1] << 8) | p_data[0])",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u16 little",
+  "old": "(uint16_t)(p_data[0] | (p_data[1] << 8))",
+  "new": "(uint16_t)(p_data[1] | (p_data[0] << 8))",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u32 little byte 2",
+  "old": "((uint32_t)p_data[2] << 16) | ((uint32_t)p_data[3] << 24)",
+  "new": "((uint32_t)p_data[3] << 16) | ((uint32_t)p_data[2] << 24)",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u32 big byte 1",
+  "old": "((uint32_t)p_data[2] << 8) | ((uint32_t)p_data[1] << 16)",
+  "new": "((uint32_t)p_data[1] << 8) | ((uint32_t)p_data[2] << 16)",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u32 big",
+  "old": "return (uint32_t)p_data[3] | ((uint32_t)p_data[2] << 8) | ((uint32_t)p_data[1] << 16) | ((uint32_t)p_data[0] << 24);",
+  "new": "return (uint32_t)p_data[0] | ((uint32_t)p_data[1] << 8) | ((uint32_t)p_data[2] << 16) | ((uint32_t)p_data[3] << 24);",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u64 big",
+  "old": "return p_little ? (a | (b << 32)) : ((a << 32) | b);",
+  "new": "return p_little ? (a | (b << 32)) : (a | (b << 32));",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u64 little",
+  "old": "return p_little ? (a | (b << 32)) : ((a << 32) | b);",
+  "new": "return p_little ? ((a << 32) | b) : ((a << 32) | b);",
+  "nth": 1
+ },
+ {
+  "file": "byte_read.h",
+  "name": "byte_read: u64 second word",
+  "old": "const uint64_t b = read_u32(p_data + 4, p_little);",
+  "new": "const uint64_t b = read_u32(p_data + 3, p_little);",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate positions multiple",
+  "old": "if (p_mesh.positions.size() % 3 != 0) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate normals size",
+  "old": "if (!p_mesh.normals.empty() && p_mesh.normals.size() != vc * 3) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate colors size",
+  "old": "if (!p_mesh.colors.empty() && p_mesh.colors.size() != vc * 4) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate indices multiple",
+  "old": "if (p_mesh.indices.size() % 3 != 0) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate index range",
+  "old": "if (i >= vc) {",
+  "new": "if (i > vc) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate finite positions",
+  "old": "for (float f : p_mesh.positions) {\n\t\tif (!std::isfinite(f)) {",
+  "new": "for (float f : p_mesh.positions) {\n\t\tif (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: validate finite normals",
+  "old": "for (float f : p_mesh.normals) {\n\t\tif (!std::isfinite(f)) {",
+  "new": "for (float f : p_mesh.normals) {\n\t\tif (false) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: flip winding pair",
+  "old": "const uint32_t t = r_mesh.indices[i + 1];\n\t\tr_mesh.indices[i + 1] = r_mesh.indices[i + 2];\n\t\tr_mesh.indices[i + 2] = t;",
+  "new": "const uint32_t t = r_mesh.indices[i];\n\t\tr_mesh.indices[i] = r_mesh.indices[i + 1];\n\t\tr_mesh.indices[i + 1] = t;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: scale x",
+  "old": "float x = r_mesh.positions[i] * p_scale;",
+  "new": "float x = r_mesh.positions[i];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: scale z",
+  "old": "float z = r_mesh.positions[i + 2] * p_scale;",
+  "new": "float z = r_mesh.positions[i + 2];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: z-up y",
+  "old": "const float ny = z;\n\t\t\tconst float nz = -y;",
+  "new": "const float ny = -z;\n\t\t\tconst float nz = y;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: z-up z sign",
+  "old": "const float nz = -y;",
+  "new": "const float nz = y;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: z-up skipped",
+  "old": "if (p_up == UpAxis::Z) {\n\t\t\tconst float ny",
+  "new": "if (false) {\n\t\t\tconst float ny",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: normals rotated",
+  "old": "r_mesh.normals[i + 1] = z;\n\t\t\tr_mesh.normals[i + 2] = -y;",
+  "new": "r_mesh.normals[i + 1] = y;\n\t\t\tr_mesh.normals[i + 2] = z;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: normal z sign",
+  "old": "r_mesh.normals[i + 2] = -y;",
+  "new": "r_mesh.normals[i + 2] = y;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: recenter x",
+  "old": "const float dx = (lo[0] + hi[0]) * 0.5f;",
+  "new": "const float dx = lo[0];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: recenter z",
+  "old": "const float dz = (lo[2] + hi[2]) * 0.5f;",
+  "new": "const float dz = hi[2];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: recenter y",
+  "old": "r_mesh.positions[i + 1] -= lo[1];",
+  "new": "r_mesh.positions[i + 1] -= hi[1];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: recenter min",
+  "old": "if (v < lo[k]) {\n\t\t\t\tlo[k] = v;",
+  "new": "if (v > lo[k]) {\n\t\t\t\tlo[k] = v;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: recenter max",
+  "old": "if (v > hi[k]) {\n\t\t\t\thi[k] = v;",
+  "new": "if (v < hi[k]) {\n\t\t\t\thi[k] = v;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: cross x",
+  "old": "r_n[0] = uy * vz - uz * vy;",
+  "new": "r_n[0] = uz * vy - uy * vz;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: cross y",
+  "old": "r_n[1] = uz * vx - ux * vz;",
+  "new": "r_n[1] = ux * vz - uz * vx;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: cross z",
+  "old": "r_n[2] = ux * vy - uy * vx;",
+  "new": "r_n[2] = uy * vx - ux * vy;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: unit fallback",
+  "old": "r_out[0] = 0.0f;\n\t\tr_out[1] = 1.0f;\n\t\tr_out[2] = 0.0f;",
+  "new": "r_out[0] = 0.0f;\n\t\tr_out[1] = 0.0f;\n\t\tr_out[2] = 1.0f;",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: unit threshold",
+  "old": "if (len > 1e-30) {",
+  "new": "if (len > 1e30) {",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: flat colors",
+  "old": "const float *c = &p_in.colors[(size_t)p_in.indices[t * 3 + k] * 4];",
+  "new": "const float *c = &p_in.colors[(size_t)p_in.indices[t * 3] * 4];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: flat normal verts",
+  "old": "Detail::cross_of(v[0], v[1], v[2], n);",
+  "new": "Detail::cross_of(v[0], v[2], v[1], n);",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: flat indices",
+  "old": "out.indices.push_back((uint32_t)(t * 3 + k));",
+  "new": "out.indices.push_back((uint32_t)(t * 3));",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: weld negative zero",
+  "old": "if (f == 0.0f) {\n\t\t\t\tf = 0.0f;\n\t\t\t}",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: weld color key",
+  "old": "std::vector<uint32_t> key(has_colors ? 7 : 3);",
+  "new": "std::vector<uint32_t> key(3);",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: weld remap",
+  "old": "out.indices.push_back(remap[idx]);",
+  "new": "out.indices.push_back(idx);",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: weld color copy",
+  "old": "out.colors.insert(out.colors.end(), p_in.colors.begin() + i * 4, p_in.colors.begin() + i * 4 + 4);",
+  "new": "out.colors.insert(out.colors.end(), p_in.colors.begin(), p_in.colors.begin() + 4);",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: smooth accumulate",
+  "old": "acc[(size_t)ids[k] * 3 + j] += n[j];",
+  "new": "acc[(size_t)ids[k] * 3 + j] = n[j];",
+  "nth": 1
+ },
+ {
+  "file": "mesh_data.h",
+  "name": "mesh_data: smooth corners",
+  "old": "const uint32_t ids[3] = { a, b, c };",
+  "new": "const uint32_t ids[3] = { a, b, b };",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: bom",
+  "old": "if (p_size >= 3 && p_data[0] == 0xEF && p_data[1] == 0xBB && p_data[2] == 0xBF) {\n\t\ti = 3;",
+  "new": "if (false) {\n\t\ti = 3;",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: leading space",
+  "old": "while (i < p_size && is_space_char((char)p_data[i])) {\n\t\ti++;",
+  "new": "while (false) {\n\t\ti++;",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: solid length",
+  "old": "if (p_size - i < 5) {",
+  "new": "if (p_size - i < 4) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: solid case",
+  "old": "if (c >= 'A' && c <= 'Z') {\n\t\t\tc = (char)(c - 'A' + 'a');\n\t\t}\n\t\tif (c != word[k])",
+  "new": "if (false) {\n\t\t\tc = (char)(c - 'A' + 'a');\n\t\t}\n\t\tif (c != word[k])",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary cut warning",
+  "old": "if (declared > available) {",
+  "new": "if (declared > available + 1000) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary cut count",
+  "old": "count = available;",
+  "new": "count = declared;",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary trailing",
+  "old": "} else if (84 + declared * 50 < p_size) {",
+  "new": "} else if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary empty",
+  "old": "if (count == 0) {\n\t\tres.error = \"The STL file contains no triangles.\";\n\t\treturn res;\n\t}\n\tif (count > p_limits",
+  "new": "if (false) {\n\t\tres.error = \"The STL file contains no triangles.\";\n\t\treturn res;\n\t}\n\tif (count > p_limits",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary limit",
+  "old": "if (count > p_limits.max_triangles) {\n\t\tres.error = \"The STL file has \"",
+  "new": "if (count >= p_limits.max_triangles) {\n\t\tres.error = \"The STL file has \"",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary offset",
+  "old": "read_f32(p + 12 + k * 4, true)",
+  "new": "read_f32(p + k * 4, true)",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary stride",
+  "old": "for (uint64_t t = 0; t < count; t++, p += 50) {",
+  "new": "for (uint64_t t = 0; t < count; t++, p += 48) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary finite",
+  "old": "if (!std::isfinite(f)) {\n\t\t\t\tres.error = \"Triangle \"",
+  "new": "if (false) {\n\t\t\t\tres.error = \"Triangle \"",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: binary float count",
+  "old": "for (int k = 0; k < 9; k++) {\n\t\t\tconst float f = read_f32",
+  "new": "for (int k = 0; k < 8; k++) {\n\t\t\tconst float f = read_f32",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii solid keyword",
+  "old": "if (lw == \"solid\" || lw == \"endsolid\") {",
+  "new": "if (lw == \"endsolid\") {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii solid count",
+  "old": "if (lw == \"solid\") {\n\t\t\t\tsolids++;",
+  "new": "if (lw == \"solid\") {\n\t\t\t\tsolids += 0;",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii skip name",
+  "old": "rd.skip_line(); // the rest of the line is the solid's name",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii nested facet",
+  "old": "if (in_facet) {\n\t\t\t\tbad_facets++;\n\t\t\t\tres.mesh.positions.resize(facet_start);\n\t\t\t}\n\t\t\tin_facet = true;",
+  "new": "if (false) {\n\t\t\t\tbad_facets++;\n\t\t\t\tres.mesh.positions.resize(facet_start);\n\t\t\t}\n\t\t\tin_facet = true;",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii vertex outside",
+  "old": "if (!in_facet) {\n\t\t\t\tres.error = \"A vertex was found outside",
+  "new": "if (false) {\n\t\t\t\tres.error = \"A vertex was found outside",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii vertex numbers",
+  "old": "for (int k = 0; k < 3; k++) {\n\t\t\t\tif (!rd.next_double(v[k])) {",
+  "new": "for (int k = 0; k < 2; k++) {\n\t\t\t\tif (!rd.next_double(v[k])) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii extra vertex",
+  "old": "if (res.mesh.positions.size() - facet_start >= 9) {",
+  "new": "if (res.mesh.positions.size() - facet_start >= 10) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii float range",
+  "old": "if (!std::isfinite(f)) {\n\t\t\t\t\tres.error = \"A vertex coordinate is too large",
+  "new": "if (false) {\n\t\t\t\t\tres.error = \"A vertex coordinate is too large",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii endfacet count",
+  "old": "if (!in_facet || res.mesh.positions.size() - facet_start != 9) {",
+  "new": "if (!in_facet) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii triangle count",
+  "old": "triangles++;\n\t\t\t\tif (triangles > p_limits.max_triangles) {",
+  "new": "triangles += 0;\n\t\t\t\tif (triangles > p_limits.max_triangles) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii limit",
+  "old": "if (triangles > p_limits.max_triangles) {\n\t\t\t\t\tres.error = \"The STL file has more",
+  "new": "if (triangles >= p_limits.max_triangles) {\n\t\t\t\t\tres.error = \"The STL file has more",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii unfinished facet",
+  "old": "if (in_facet) {\n\t\tbad_facets++;\n\t\tres.mesh.positions.resize(facet_start);\n\t}\n\tif (bad_facets) {",
+  "new": "if (false) {\n\t\tbad_facets++;\n\t\tres.mesh.positions.resize(facet_start);\n\t}\n\tif (bad_facets) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii bad warning",
+  "old": "if (bad_facets) {\n\t\tres.mesh.warnings.push_back(",
+  "new": "if (false) {\n\t\tres.mesh.warnings.push_back(",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii solids warning",
+  "old": "if (solids > 1) {",
+  "new": "if (solids > 2) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii empty",
+  "old": "if (triangles == 0) {\n\t\tres.error = \"The STL file contains no triangles.\";\n\t\treturn res;\n\t}\n\tfinish_unindexed(res);\n\tres.ok = true;\n\treturn res;\n}\n\n} // namespace StlDetail",
+  "new": "if (false) {\n\t\tres.error = \"The STL file contains no triangles.\";\n\t\treturn res;\n\t}\n\tfinish_unindexed(res);\n\tres.ok = true;\n\treturn res;\n}\n\n} // namespace StlDetail",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: ascii lower",
+  "old": "if (c >= 'A' && c <= 'Z') {\n\t\t\t\tc = (char)(c - 'A' + 'a');\n\t\t\t}\n\t\t}\n\t\tif (lw ==",
+  "new": "if (false) {\n\t\t\t\tc = (char)(c - 'A' + 'a');\n\t\t\t}\n\t\t}\n\t\tif (lw ==",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: detect small",
+  "old": "if (p_data == nullptr || p_size < 5) {",
+  "new": "if (p_data == nullptr || p_size < 4) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: detect binary size",
+  "old": "if (84 + declared * 50 == p_size) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: detect order",
+  "old": "if (p_size >= 84) {\n\t\tconst uint64_t declared = read_u32(p_data + 80, true);",
+  "new": "if (p_size > 84) {\n\t\tconst uint64_t declared = read_u32(p_data + 80, true);",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: detect fallback",
+  "old": "if (p_size >= 84) {\n\t\treturn StlDetail::parse_binary(p_data, p_size, p_limits);",
+  "new": "if (p_size > 84) {\n\t\treturn StlDetail::parse_binary(p_data, p_size, p_limits);",
+  "nth": 1
+ },
+ {
+  "file": "stl_parser.h",
+  "name": "stl_parser: unindexed",
+  "old": "r_result.mesh.indices[i] = (uint32_t)i;",
+  "new": "r_result.mesh.indices[i] = (uint32_t)(i / 3 * 3);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type int8",
+  "old": "if (p_name == \"char\" || p_name == \"int8\") {",
+  "new": "if (p_name == \"char\") {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type uint8 alias",
+  "old": "if (p_name == \"uchar\" || p_name == \"uint8\") {",
+  "new": "if (p_name == \"uchar\") {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type float alias",
+  "old": "if (p_name == \"float\" || p_name == \"float32\") {",
+  "new": "if (p_name == \"float\") {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type double alias",
+  "old": "if (p_name == \"double\" || p_name == \"float64\") {",
+  "new": "if (p_name == \"double\") {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type short",
+  "old": "if (p_name == \"short\" || p_name == \"int16\") {\n\t\treturn Type::INT16;",
+  "new": "if (p_name == \"short\" || p_name == \"int16\") {\n\t\treturn Type::UINT16;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: type int",
+  "old": "if (p_name == \"int\" || p_name == \"int32\") {\n\t\treturn Type::INT32;",
+  "new": "if (p_name == \"int\" || p_name == \"int32\") {\n\t\treturn Type::UINT32;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: size 16",
+  "old": "case Type::INT16:\n\t\tcase Type::UINT16:\n\t\t\treturn 2;",
+  "new": "case Type::INT16:\n\t\tcase Type::UINT16:\n\t\t\treturn 4;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: size double",
+  "old": "case Type::FLOAT64:\n\t\t\treturn 8;",
+  "new": "case Type::FLOAT64:\n\t\t\treturn 4;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: read int8 sign",
+  "old": "r_value = (double)(int8_t)p[0];",
+  "new": "r_value = (double)p[0];",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: read int16 sign",
+  "old": "r_value = (double)(int16_t)read_u16(p, little);",
+  "new": "r_value = (double)read_u16(p, little);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: read int32 sign",
+  "old": "r_value = (double)(int32_t)read_u32(p, little);",
+  "new": "r_value = (double)read_u32(p, little);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: read bounds",
+  "old": "if (size - pos < n) {\n\t\t\treturn false;",
+  "new": "if (size - pos + 1 < n) {\n\t\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: color divisor 8",
+  "old": "case Type::UINT8:\n\t\tcase Type::INT8:\n\t\t\treturn 255.0;",
+  "new": "case Type::UINT8:\n\t\tcase Type::INT8:\n\t\t\treturn 256.0;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: color divisor 16",
+  "old": "return 65535.0;",
+  "new": "return 65536.0;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: prop alias",
+  "old": "(p_el.props[i].name == p_a || (p_b && p_el.props[i].name == p_b))",
+  "new": "(p_el.props[i].name == p_a)",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: prop list excluded",
+  "old": "if (!p_el.props[i].is_list && (",
+  "new": "if ((",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: header cr",
+  "old": "if (line_end > pos && p_data[line_end - 1] == '\\r') {\n\t\t\tline_end--;",
+  "new": "if (false) {\n\t\t\tline_end--;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: header end",
+  "old": "if (line == \"end_header\") {",
+  "new": "if (line == \"end_header2\") {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: header limit",
+  "old": "if (r_lines.size() > 100000) {",
+  "new": "if (r_lines.size() > 100000000) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: magic",
+  "old": "std::memcmp(p_data, \"ply\", 3) != 0 || (p_data[3] != '\\n' && p_data[3] != '\\r')",
+  "new": "std::memcmp(p_data, \"ply\", 3) != 0",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: header complete",
+  "old": "if (data_start == 0) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: comment",
+  "old": "w[0] == \"comment\" || w[0] == \"obj_info\"",
+  "new": "w[0] == \"obj_info\"",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: obj_info",
+  "old": "w[0] == \"comment\" || w[0] == \"obj_info\"",
+  "new": "w[0] == \"comment\"",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: format names",
+  "old": "w[1] != \"ascii\" && w[1] != \"binary_little_endian\" && w[1] != \"binary_big_endian\"",
+  "new": "w[1] != \"ascii\" && w[1] != \"binary_little_endian\"",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: element size",
+  "old": "if (w.size() != 3 || !parse_int64(w[2].data(), w[2].data() + w[2].size(), n) || n < 0) {",
+  "new": "if (w.size() != 3 || !parse_int64(w[2].data(), w[2].data() + w[2].size(), n)) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: property before element",
+  "old": "if (elements.empty()) {\n\t\t\t\tres.error = \"A property appears",
+  "new": "if (false) {\n\t\t\t\tres.error = \"A property appears",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: list count type",
+  "old": "pr.count_type == Type::FLOAT32 || pr.count_type == Type::FLOAT64",
+  "new": "pr.count_type == Type::FLOAT64",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: list type none",
+  "old": "if (pr.count_type == Type::NONE || pr.type == Type::NONE ||",
+  "new": "if (pr.count_type == Type::NONE ||",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: prop type none",
+  "old": "if (pr.type == Type::NONE) {\n\t\t\t\t\tres.error = \"Property",
+  "new": "if (false) {\n\t\t\t\t\tres.error = \"Property",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: unknown header line",
+  "old": "res.error = \"The PLY header has an unknown line starting with",
+  "new": "res.error = \"x The PLY header has an unknown line starting with",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: format required",
+  "old": "if (!have_format) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: point cloud",
+  "old": "if (!face_el || face_el->count == 0) {",
+  "new": "if (!face_el) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: vertex limit",
+  "old": "if (vertex_el->count > p_limits.max_vertices) {",
+  "new": "if (vertex_el->count >= p_limits.max_vertices) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: face limit",
+  "old": "if (face_el->count > p_limits.max_faces) {",
+  "new": "if (face_el->count >= p_limits.max_faces) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: xyz required",
+  "old": "if (ix < 0 || iy < 0 || iz < 0) {",
+  "new": "if (ix < 0 || iy < 0) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: normals need all",
+  "old": "const bool has_normals = inx >= 0 && iny >= 0 && inz >= 0;",
+  "new": "const bool has_normals = inx >= 0;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: colors need all",
+  "old": "const bool has_colors = ir >= 0 && ig >= 0 && ib >= 0;",
+  "new": "const bool has_colors = ir >= 0;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: face list name",
+  "old": "pr.name == \"vertex_indices\" || pr.name == \"vertex_index\"",
+  "new": "pr.name == \"vertex_indices\"",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: face list required",
+  "old": "if (face_list < 0) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: big endian",
+  "old": "src.little = res.format != \"binary_big_endian\";",
+  "new": "src.little = true;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: colors default alpha",
+  "old": "mesh.colors.assign(vcount * 4, 1.0f);",
+  "new": "mesh.colors.assign(vcount * 4, 0.0f);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: min record ascii",
+  "old": "min_record += ascii ? 2 : (uint64_t)type_size(pr.is_list ? pr.count_type : pr.type);",
+  "new": "min_record += ascii ? 2 : (uint64_t)type_size(pr.type);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: room check",
+  "old": "if (min_record > 0 && el.count > room / min_record) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: room ascii",
+  "old": "const uint64_t room = ascii ? (uint64_t)text.remaining() : (uint64_t)(p_size - src.pos);",
+  "new": "const uint64_t room = (uint64_t)(p_size - src.pos);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: value read error",
+  "old": "if (!src.read(pr.type, values[pi])) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: list length validation",
+  "old": "if (!src.read(pr.count_type, cnt) || cnt < 0 || cnt != std::floor(cnt) || cnt > 1e9) {",
+  "new": "if (!src.read(pr.count_type, cnt) || cnt != std::floor(cnt) || cnt > 1e9) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: list length integral",
+  "old": "cnt != std::floor(cnt) || cnt > 1e9",
+  "new": "cnt > 1e9",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: list length max",
+  "old": "cnt != std::floor(cnt) || cnt > 1e9",
+  "new": "cnt != std::floor(cnt) || cnt > 1e12",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: polygon limit",
+  "old": "if (n > p_limits.max_polygon_corners) {",
+  "new": "if (n >= p_limits.max_polygon_corners) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: skip list values",
+  "old": "if (!(is_face && (int)pi == face_list)) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: index range",
+  "old": "if (v < 0 || v != std::floor(v) || v >= (double)vertex_el->count) {",
+  "new": "if (v < 0 || v != std::floor(v) || v > (double)vertex_el->count) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: index integral",
+  "old": "if (v < 0 || v != std::floor(v) ||",
+  "new": "if (v < 0 ||",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: index negative",
+  "old": "if (v < 0 || v != std::floor(v) ||",
+  "new": "if (v != std::floor(v) ||",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: fan",
+  "old": "mesh.indices.push_back(corner[k]);\n\t\t\t\t\t\tmesh.indices.push_back(corner[k + 1]);",
+  "new": "mesh.indices.push_back(corner[k + 1]);\n\t\t\t\t\t\tmesh.indices.push_back(corner[k]);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: fan anchor",
+  "old": "mesh.indices.push_back(corner[0]);",
+  "new": "mesh.indices.push_back(corner[k]);",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: short faces",
+  "old": "if (n < 3) {\n\t\t\t\t\tskipped_faces++;",
+  "new": "if (n < 2) {\n\t\t\t\t\tskipped_faces++;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: polygon count",
+  "old": "if (n > 3) {\n\t\t\t\t\t\tpolygons++;",
+  "new": "if (n > 4) {\n\t\t\t\t\t\tpolygons++;",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: vertex y",
+  "old": "mesh.positions[v * 3 + 1] = (float)values[iy];",
+  "new": "mesh.positions[v * 3 + 1] = (float)values[ix];",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: normal z",
+  "old": "mesh.normals[v * 3 + 2] = (float)values[inz];",
+  "new": "mesh.normals[v * 3 + 2] = (float)values[iny];",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: color g",
+  "old": "mesh.colors[v * 4 + 1] = (float)(values[ig] / color_divisor(vertex_el->props[ig].type));",
+  "new": "mesh.colors[v * 4 + 1] = (float)(values[ig] / color_divisor(vertex_el->props[ir].type));",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: color alpha",
+  "old": "if (ia >= 0) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: skipped warning",
+  "old": "if (skipped_faces) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: polygon warning",
+  "old": "if (polygons) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: no faces",
+  "old": "if (mesh.indices.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "ply_parser.h",
+  "name": "ply_parser: validate",
+  "old": "if (!validate_mesh(mesh, verr)) {",
+  "new": "if (false) {",
+  "nth": 1
+ }
+]

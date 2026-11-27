@@ -1,0 +1,212 @@
+[
+ {
+  "file": "unreal_package_core.h",
+  "name": "tag",
+  "old": "0x9E2A83C1u",
+  "new": "0x9E2A83C2u",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "legacy -4 handling",
+  "old": "if (info.legacy_version != -4) {",
+  "new": "if (info.legacy_version != -5) {",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "UE5 version field",
+  "old": "if (info.legacy_version <= -8) {\n\t\tinfo.ue5_version = r.i32();",
+  "new": "if (info.legacy_version <= -9) {\n\t\tinfo.ue5_version = r.i32();",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "custom version entry size",
+  "old": "r.skip((uint64_t)custom_count * 20)",
+  "new": "r.skip((uint64_t)custom_count * 16)",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "custom versions for -1",
+  "old": "if (info.legacy_version <= -2) {\n\t\tconst int32_t custom_count",
+  "new": "if (info.legacy_version <= 0) {\n\t\tconst int32_t custom_count",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "soft object paths version",
+  "old": "info.ue5_version >= 1008",
+  "new": "info.ue5_version >= 1000",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "localization id for cooked",
+  "old": "if (!info.filter_editor_only && info.ue4_version >= 516) {",
+  "new": "if (info.ue4_version >= 516) {",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "gatherable text version",
+  "old": "if (info.ue4_version >= 459) {",
+  "new": "if (info.ue4_version >= 9999) {",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "name hashes version",
+  "old": "const bool hashes = info.ue4_version >= 504;",
+  "new": "const bool hashes = info.ue4_version >= 9999;",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "map flag",
+  "old": "PKG_CONTAINS_MAP = 0x00020000u",
+  "new": "PKG_CONTAINS_MAP = 0x00040000u",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "unversioned flag",
+  "old": "PKG_UNVERSIONED_PROPERTIES = 0x00002000u",
+  "new": "PKG_UNVERSIONED_PROPERTIES = 0x00004000u",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "cooked flag",
+  "old": "PKG_FILTER_EDITOR_ONLY = 0x80000000u",
+  "new": "PKG_FILTER_EDITOR_ONLY = 0x40000000u",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "names kept",
+  "old": "MAX_NAMES_KEPT = 64",
+  "new": "MAX_NAMES_KEPT = 65",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "table limit",
+  "old": "MAX_TABLE_ENTRIES = 2000000",
+  "new": "MAX_TABLE_ENTRIES = 2147483647",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "stride step",
+  "old": "ir.seek(start + (size_t)stride);",
+  "new": "ir.seek(start + 28);",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "class name compare",
+  "old": "names[(size_t)e.class_name] == \"Class\"",
+  "new": "names[(size_t)e.class_name] == \"Klass\"",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "script package compare",
+  "old": "rfind(\"/Script/\", 0) == 0",
+  "new": "rfind(\"/Script/\", 0) != 0",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "class_package lower bound",
+  "old": "e.class_package >= 0 && e.class_package < count",
+  "new": "e.class_package < count",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "object_name upper bound",
+  "old": "e.object_name >= 0 && e.object_name < count",
+  "new": "e.object_name >= 0",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "fallback to names when imports exist",
+  "old": "(classes.empty() && in_names.count(k))",
+  "new": "(in_names.count(k))",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "map adds World",
+  "old": "if (info.contains_map && std::find(",
+  "new": "if (!info.contains_map && std::find(",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "header size sanity",
+  "old": "(size_t)info.total_header_size < 32",
+  "new": "(size_t)info.total_header_size < 3",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "old version warning",
+  "old": "info.ue4_version < 504 && info.ue4_version != 0",
+  "new": "info.ue4_version < 400 && info.ue4_version != 0",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "partial data warning",
+  "old": "(size_t)info.total_header_size > p_size",
+  "new": "(size_t)info.total_header_size > p_size + 100000",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "utf16 ascii branch",
+  "old": "if (c < 0x80) {\n\t\t\t\ts += (char)c;",
+  "new": "if (c < 0x40) {\n\t\t\t\ts += (char)c;",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "fstring trailing NUL trimmed",
+  "old": "while (!s.empty() && s.back() == '\\0') {",
+  "new": "while (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "outer range",
+  "old": "e.outer >= -info.import_count && e.outer <= info.export_count",
+  "new": "true",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "advice: material",
+  "old": "p_class.rfind(\"Material\", 0) == 0",
+  "new": "p_class.rfind(\"Material\", 0) != 0",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "advice: texture",
+  "old": "p_class == \"Texture2D\" || p_class == \"TextureCube\" || p_class == \"VolumeTexture\"",
+  "new": "p_class == \"Texture2D\" || p_class == \"TextureCube\"",
+  "nth": 1
+ },
+ {
+  "file": "unreal_package_core.h",
+  "name": "advice: sound",
+  "old": "p_class == \"SoundWave\" || p_class == \"SoundCue\"",
+  "new": "p_class == \"SoundWave\"",
+  "nth": 1
+ }
+]

@@ -1,0 +1,8 @@
+294d74c76bc60455013c097dafb9896e5db4c9f0b58853f8ea61d3d914ce6390  blendkit-godot_v0.7.2.zip (the archive as received)
+287486287f72c14af5d50068d3e5547f094ea6cf6192dea317972d49c9fc7931  addons/blendkit/client/v1.13.6/bk_client-windows-x86_64.exe
+b91ec28f861e3699c4f1ed9a4edd340dba00df02a75f60bdfdc1b7a50ae21d2c  addons/blendkit/client/v1.13.6/bk_client-windows-arm64.exe
+d2c809f05e80ac23f7ab558c9973b878b0ecf664b5a717869aec405d890fa64f  addons/blendkit/client/v1.13.6/bk_client-macos-x86_64
+c13004adf2cd501e1ab8abf74f98afa8a4c088b03b6f158f3bb1354eb6f0caff  addons/blendkit/client/v1.13.6/bk_client-macos-arm64
+68b6b8133724ae450d84684425caa2ef44d02b5858abaef81e93b2ebac7af438  addons/blendkit/client/v1.13.6/bk_client-linux-x86_64
+0644544e0cb28ec41262df4568fc56ba7d7a2393bd4299b208a030554cdbad09  addons/blendkit/client/v1.13.6/bk_client-linux-arm64
+0fba1325512bee07fd3b9a27024bbee96d314f42a39bb14a2c286f7728eff74b  addons/blendkit/client/v1.13.6/bk_client-windows7-x86_64.exe

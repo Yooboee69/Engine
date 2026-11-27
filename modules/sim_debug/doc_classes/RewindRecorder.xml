@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="RewindRecorder" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Records chosen properties over time so a paused game can be scrubbed back and forth.
+	</brief_description>
+	<description>
+		[RewindRecorder] is a time-travel debugger. Tell it which properties to [method watch] and it stores their values every few physics frames in a ring buffer. Pause the game, [method scrub_to] an earlier snapshot to put those values back on the nodes, look around, then either [method go_live] or [method resume_here].
+		It saves only the properties you watch (a position, a health value, a state enum). It is not a full save state: physics velocities, timers, animation playback and anything else you do not watch keep their current values. Watch every property the bug depends on.
+		Recording is paused while the scene tree is paused and while you are scrubbing, so the buffer never records the scrub itself. Watching or unwatching a property clears the history, because old snapshots would no longer match the list.
+		[codeblock]
+		var rewind = RewindRecorder.new()
+		add_child(rewind)
+		rewind.watch_node($Player, "global_position")
+		rewind.watch_node($Player, "health")
+		
+		# When the bug happens:
+		get_tree().paused = true
+		rewind.scrub_by(-30)  # about one second back at the defaults
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="watch">
+			<return type="void" />
+			<param index="0" name="path" type="NodePath" />
+			<param index="1" name="property" type="StringName" />
+			<description>
+				Starts recording [param property] of the node at [param path] (absolute, or relative to this recorder). Clears the history.
+			</description>
+		</method>
+		<method name="watch_node">
+			<return type="void" />
+			<param index="0" name="node" type="Node" />
+			<param index="1" name="property" type="StringName" />
+			<description>
+				Same as [method watch] for a node that is already in the scene tree.
+			</description>
+		</method>
+		<method name="unwatch">
+			<return type="void" />
+			<param index="0" name="path" type="NodePath" />
+			<param index="1" name="property" type="StringName" />
+			<description>
+				Stops recording a property. Clears the history.
+			</description>
+		</method>
+		<method name="clear_watches">
+			<return type="void" />
+			<description>
+				Removes every watch and clears the history.
+			</description>
+		</method>
+		<method name="get_watches" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns the watches as dictionaries with the keys [code]path[/code] and [code]property[/code].
+			</description>
+		</method>
+		<method name="get_watch_values" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns the current value of every watched property, keyed by [code]"path:property"[/code].
+			</description>
+		</method>
+		<method name="get_snapshot_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many snapshots are stored.
+			</description>
+		</method>
+		<method name="get_scrub_index" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the snapshot currently applied, or [code]-1[/code] when live.
+			</description>
+		</method>
+		<method name="is_scrubbing" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while an older snapshot is applied.
+			</description>
+		</method>
+		<method name="get_snapshot_age_seconds" qualifiers="const">
+			<return type="float" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Returns how many seconds before the newest snapshot the snapshot at [param index] was taken.
+			</description>
+		</method>
+		<method name="scrub_to">
+			<return type="void" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Applies the snapshot at [param index] (0 is the oldest). The index is clamped. Pause the game first, otherwise the running game overwrites the values again.
+			</description>
+		</method>
+		<method name="scrub_by">
+			<return type="void" />
+			<param index="0" name="delta" type="int" />
+			<description>
+				Moves [param delta] snapshots from the current one (negative goes back in time). From the live state, the first step goes back from the newest snapshot.
+			</description>
+		</method>
+		<method name="go_live">
+			<return type="void" />
+			<description>
+				Applies the newest snapshot and leaves scrubbing mode. The history is kept.
+			</description>
+		</method>
+		<method name="resume_here">
+			<return type="void" />
+			<description>
+				Throws away every snapshot newer than the current one and leaves scrubbing mode, so the game can continue from that moment as a new timeline. Unpause the game afterwards.
+			</description>
+		</method>
+		<method name="clear_history">
+			<return type="void" />
+			<description>
+				Deletes all snapshots. Watches are kept.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="max_snapshots" type="int" setter="set_max_snapshots" getter="get_max_snapshots" default="900">
+			How many snapshots the ring buffer keeps. The oldest are dropped first.
+		</member>
+		<member name="capture_interval" type="int" setter="set_capture_interval" getter="get_capture_interval" default="2">
+			Physics frames between snapshots. At 60 physics ticks per second the defaults keep about 30 seconds.
+		</member>
+		<member name="recording" type="bool" setter="set_recording" getter="is_recording" default="true">
+			If [code]false[/code], no new snapshots are taken.
+		</member>
+	</members>
+	<signals>
+		<signal name="scrubbed">
+			<param index="0" name="index" type="int" />
+			<description>
+				Emitted after a snapshot was applied. [param index] is [code]-1[/code] when going live or resuming.
+			</description>
+		</signal>
+	</signals>
+</class>

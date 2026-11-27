@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ModelHtmlExporter" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Exports a 3D model as a single, self-contained HTML page with an interactive viewer.
+	</brief_description>
+	<description>
+		[ModelHtmlExporter] writes one [code].html[/code] file that contains the mesh (and optionally its texture) plus a small WebGL viewer. The page needs no internet connection, scripts or libraries: open it in any modern browser, drag to orbit, scroll or pinch to zoom, double-click to reset. It works on phones and can be hosted anywhere or sent as a single file.
+		The mesh needs triangle surfaces; normals and UVs are used when present. Pass an [Image] (for example from [method MeshPainter.get_image]) to include a texture.
+		[codeblock]
+		var exporter = ModelHtmlExporter.new()
+		exporter.title = "My model"
+		exporter.export_to_file(mesh, "user://my_model.html", painter.get_image())
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="build_html" qualifiers="const">
+			<return type="String" />
+			<param index="0" name="mesh" type="Mesh" />
+			<param index="1" name="texture" type="Image" default="null" />
+			<description>
+				Returns the HTML page as a string. Returns an empty string if the mesh has no triangle surfaces.
+			</description>
+		</method>
+		<method name="export_to_file" qualifiers="const">
+			<return type="int" />
+			<param index="0" name="mesh" type="Mesh" />
+			<param index="1" name="path" type="String" />
+			<param index="2" name="texture" type="Image" default="null" />
+			<description>
+				Writes the HTML page to [param path]. Returns an [enum Error] code.
+			</description>
+		</method>
+		<method name="set_title">
+			<return type="void" />
+			<param index="0" name="title" type="String" />
+			<description>
+				Sets [member title].
+			</description>
+		</method>
+		<method name="get_title" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns [member title].
+			</description>
+		</method>
+		<method name="set_base_color">
+			<return type="void" />
+			<param index="0" name="color" type="Color" />
+			<description>
+				Sets [member base_color].
+			</description>
+		</method>
+		<method name="get_base_color" qualifiers="const">
+			<return type="Color" />
+			<description>
+				Returns [member base_color].
+			</description>
+		</method>
+		<method name="set_auto_rotate">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Sets [member auto_rotate].
+			</description>
+		</method>
+		<method name="is_auto_rotate" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [member auto_rotate].
+			</description>
+		</method>
+		<method name="set_show_credit">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Sets [member show_credit].
+			</description>
+		</method>
+		<method name="is_show_credit" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [member show_credit].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="title" type="String" setter="set_title" getter="get_title" default="&quot;VOXEL ENGINE model&quot;">
+			Text shown in the corner of the page and used as the browser tab title.
+		</member>
+		<member name="base_color" type="Color" setter="set_base_color" getter="get_base_color" default="Color(0.82, 0.84, 0.88, 1)">
+			Surface color used where there is no texture.
+		</member>
+		<member name="auto_rotate" type="bool" setter="set_auto_rotate" getter="is_auto_rotate" default="true">
+			If [code]true[/code], the model turns slowly while nobody is touching the page.
+		</member>
+		<member name="show_credit" type="bool" setter="set_show_credit" getter="is_show_credit" default="true">
+			If [code]true[/code], a small "VOXEL ENGINE - MADE BY ANTISPIRAL" label is shown in the corner.
+		</member>
+	</members>
+</class>

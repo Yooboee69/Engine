@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CutscenePlayer" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Plays a CutsceneTimeline in your game.
+	</brief_description>
+	<description>
+		[CutscenePlayer] compiles its [member timeline] into an [Animation] and runs it with an internal [AnimationPlayer], so cutscenes use the engine's regular animation system. Clip targets are resolved relative to the node at [member root_path] (by default the player's parent).
+		Edit the timeline in the [b]Cutscene[/b] screen of the editor.
+		[codeblock]
+		$CutscenePlayer.finished.connect(func(): player.set_process_input(true))
+		player.set_process_input(false)
+		$CutscenePlayer.play()
+		
+		# Let the player skip it:
+		func _input(event):
+			if event.is_action_pressed("ui_cancel"):
+				$CutscenePlayer.skip_to_end()
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="play">
+			<return type="void" />
+			<param index="0" name="from_start" type="bool" default="true" />
+			<description>
+				Starts the cutscene. Emits [signal started]. Compiles the timeline first if it changed.
+			</description>
+		</method>
+		<method name="pause">
+			<return type="void" />
+			<description>
+				Pauses playback. Emits [signal paused].
+			</description>
+		</method>
+		<method name="stop">
+			<return type="void" />
+			<description>
+				Stops playback without moving the properties it changed.
+			</description>
+		</method>
+		<method name="seek">
+			<return type="void" />
+			<param index="0" name="time" type="float" />
+			<param index="1" name="update" type="bool" default="true" />
+			<description>
+				Jumps to [param time] seconds. With [param update] the clips' effects at that moment are applied.
+			</description>
+		</method>
+		<method name="skip_to_end">
+			<return type="void" />
+			<description>
+				Jumps to the end, applying the final state of every clip, and emits [signal finished].
+			</description>
+		</method>
+		<method name="is_playing" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while playing.
+			</description>
+		</method>
+		<method name="get_position" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the current time in seconds.
+			</description>
+		</method>
+		<method name="get_duration" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the length of the timeline in seconds.
+			</description>
+		</method>
+		<method name="capture_state">
+			<return type="void" />
+			<description>
+				Remembers the current value of every property that property and text clips change. Does nothing if a state is already captured. The editor uses this so previews never stay in your scene.
+			</description>
+		</method>
+		<method name="restore_state">
+			<return type="void" />
+			<description>
+				Puts back the values saved by [method capture_state] and forgets them.
+			</description>
+		</method>
+		<method name="has_captured_state" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if [method capture_state] saved values that were not restored yet.
+			</description>
+		</method>
+		<method name="set_timeline">
+			<return type="void" />
+			<param index="0" name="timeline" type="CutsceneTimeline" />
+			<description>
+				Sets [member timeline].
+			</description>
+		</method>
+		<method name="get_timeline" qualifiers="const">
+			<return type="CutsceneTimeline" />
+			<description>
+				Returns [member timeline].
+			</description>
+		</method>
+		<method name="set_root_path">
+			<return type="void" />
+			<param index="0" name="path" type="NodePath" />
+			<description>
+				Sets [member root_path].
+			</description>
+		</method>
+		<method name="get_root_path" qualifiers="const">
+			<return type="NodePath" />
+			<description>
+				Returns [member root_path].
+			</description>
+		</method>
+		<method name="set_autoplay">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Sets [member autoplay].
+			</description>
+		</method>
+		<method name="is_autoplay" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [member autoplay].
+			</description>
+		</method>
+		<method name="set_loop">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Sets [member loop].
+			</description>
+		</method>
+		<method name="is_loop" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [member loop].
+			</description>
+		</method>
+		<method name="set_speed_scale">
+			<return type="void" />
+			<param index="0" name="speed" type="float" />
+			<description>
+				Sets [member speed_scale].
+			</description>
+		</method>
+		<method name="get_speed_scale" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member speed_scale].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="timeline" type="CutsceneTimeline" setter="set_timeline" getter="get_timeline">
+			The cutscene to play.
+		</member>
+		<member name="root_path" type="NodePath" setter="set_root_path" getter="get_root_path" default="NodePath(&quot;..&quot;)">
+			Node that clip targets are relative to.
+		</member>
+		<member name="autoplay" type="bool" setter="set_autoplay" getter="is_autoplay" default="false">
+			If [code]true[/code], starts playing when the node is ready in a running game (not in the editor).
+		</member>
+		<member name="loop" type="bool" setter="set_loop" getter="is_loop" default="false">
+			If [code]true[/code], restarts when it reaches the end instead of emitting [signal finished].
+		</member>
+		<member name="speed_scale" type="float" setter="set_speed_scale" getter="get_speed_scale" default="1.0">
+			Playback speed multiplier.
+		</member>
+	</members>
+	<signals>
+		<signal name="started">
+			<description>
+				Emitted when [method play] starts the cutscene.
+			</description>
+		</signal>
+		<signal name="paused">
+			<description>
+				Emitted when playback is paused.
+			</description>
+		</signal>
+		<signal name="finished">
+			<description>
+				Emitted when the cutscene reaches its end or is skipped with [method skip_to_end].
+			</description>
+		</signal>
+	</signals>
+</class>

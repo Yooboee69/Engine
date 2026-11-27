@@ -1,0 +1,331 @@
+[
+ {
+  "file": "unitypackage_core.h",
+  "name": "gzip method byte",
+  "old": "p_data[2] == 0x08",
+  "new": "p_data[2] == 0x09",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "gzip magic",
+  "old": "p_data[0] == 0x1F",
+  "new": "p_data[0] == 0x1E",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "backslash not converted",
+  "old": "if (c == '\\\\') {\n\t\t\tc = '/';",
+  "new": "if (false) {\n\t\t\tc = '/';",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "control chars allowed",
+  "old": "(unsigned char)c < 0x20 || c == 0x7F",
+  "new": "(unsigned char)c < 0x10 || c == 0x7F",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "DEL allowed",
+  "old": "|| c == 0x7F",
+  "new": "|| false",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "absolute path allowed",
+  "old": "if (s[0] == '/') {\n\t\treturn false;",
+  "new": "if (false) {\n\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "drive letter allowed",
+  "old": "if (s.size() >= 2 && s[1] == ':') {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "dot segment kept",
+  "old": "if (part.empty() || part == \".\") {",
+  "new": "if (part.empty()) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "invalid characters kept",
+  "old": "if (c == ':' || c == '*' || c == '?' || c == '\"' || c == '<' || c == '>' || c == '|') {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "trailing dots kept",
+  "old": "while (!part.empty() && (part.back() == ' ' || part.back() == '.')) {",
+  "new": "while (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "length limit",
+  "old": "p_in.empty() || p_in.size() > 1024",
+  "new": "p_in.empty() || p_in.size() > 2048",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "length limit off by one",
+  "old": "p_in.size() > 1024",
+  "new": "p_in.size() >= 1024",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "empty result allowed",
+  "old": "if (parts.empty()) {\n\t\treturn false;",
+  "new": "if (false) {\n\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "base256 ignored",
+  "old": "if (p_field[0] & 0x80) {",
+  "new": "if (p_field[0] & 0x00) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "base256 negative allowed",
+  "old": "if (p_field[0] & 0x40) {\n\t\t\treturn false;",
+  "new": "if (false) {\n\t\t\treturn false;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "octal digit range",
+  "old": "if (c < '0' || c > '7') {",
+  "new": "if (c < '0' || c > '9') {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "checksum not compared",
+  "old": "if (sum != stored) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "checksum field not blanked",
+  "old": "(i >= 148 && i < 156) ? (uint64_t)' ' : (uint64_t)h[i]",
+  "new": "(i >= 148 && i < 155) ? (uint64_t)' ' : (uint64_t)h[i]",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "file size limit exclusive",
+  "old": "if (size > p_limits.max_file_bytes) {",
+  "new": "if (size >= p_limits.max_file_bytes) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "entry limit exclusive",
+  "old": "if (++entries > p_limits.max_entries) {",
+  "new": "if (++entries >= p_limits.max_entries) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "total limit exclusive",
+  "old": "if (total > p_limits.max_total_bytes) {",
+  "new": "if (total >= p_limits.max_total_bytes) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "total never counted",
+  "old": "total += size;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "truncation check exclusive",
+  "old": "(uint64_t)(tar.size() - data_pos) < size",
+  "new": "(uint64_t)(tar.size() - data_pos) <= size",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "truncation not detected",
+  "old": "if (size > tar.size() || data_pos > tar.size() || (uint64_t)(tar.size() - data_pos) < size) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "last entry padding clamp",
+  "old": "if (next > tar.size()) {\n\t\t\tnext = tar.size();",
+  "new": "if (false) {\n\t\t\tnext = tar.size();",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "partial header tolerated",
+  "old": "if (pos != tar.size()) {\n\t\t\t\tfail(",
+  "new": "if (false) {\n\t\t\t\tfail(",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "ustar prefix ignored",
+  "old": "name = prefix + \"/\" + name;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "ustar magic check",
+  "old": "h[257] == 'u' && h[258] == 's'",
+  "new": "h[257] == 'x' && h[258] == 's'",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "dot slash kept",
+  "old": "name = name.substr(2);",
+  "new": "break;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "guid length",
+  "old": "if (p_text.size() != 32) {",
+  "new": "if (p_text.size() != 31) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "guid not lower-cased",
+  "old": "const std::string guid = lower_ascii(guid_part);",
+  "new": "const std::string guid = guid_part;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "meta text lost",
+  "old": "p.meta = std::string((const char *)tar.data() + data_pos, (size_t)size);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "pathname second line kept",
+  "old": "t = t.substr(0, nl);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "asset offset",
+  "old": "p.data_offset = data_pos;",
+  "new": "p.data_offset = data_pos + 1;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "folder flag",
+  "old": "a.is_folder = !p.has_data;",
+  "new": "a.is_folder = p.has_data;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "no pathname not reported",
+  "old": "out.warnings.push_back(\"Asset \" + p.guid + \" has no pathname and was skipped.\");",
+  "new": "(void)0;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "changed-path warning lost",
+  "old": "if (changed) {\n\t\t\tout.warnings.push_back(",
+  "new": "if (false) {\n\t\t\tout.warnings.push_back(",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "sort by guid only",
+  "old": "return a.path != b.path ? a.path < b.path : a.guid < b.guid;",
+  "new": "return a.guid < b.guid;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "duplicate check case sensitive",
+  "old": "if (lower_ascii(out.assets[i].path) == lower_ascii(out.assets[i - 1].path)) {",
+  "new": "if (out.assets[i].path == out.assets[i - 1].path) {",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "plural wrong",
+  "old": "skipped_types == 1 ? \"y\" : \"ies\"",
+  "new": "\"y\"",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "link entries counted as ignored",
+  "old": "if (type != '5') {\n\t\t\t\tskipped_types++;",
+  "new": "if (false) {\n\t\t\t\tskipped_types++;",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "gunzip limit",
+  "old": "p_limits.max_total_bytes + (uint64_t)p_file.size()",
+  "new": "p_limits.max_total_bytes * 1000 + (uint64_t)p_file.size()",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "raw tar refused",
+  "old": "return read_unitypackage_tar(p_file, p_limits);\n}",
+  "new": "PackageContents c;\n\tc.error = \"x\";\n\treturn c;\n}",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "special records not skipped",
+  "old": "if (special) {\n\t\t\tpos = next;\n\t\t\tcontinue;\n\t\t}",
+  "new": "if (false) {\n\t\t\tpos = next;\n\t\t\tcontinue;\n\t\t}",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "special flag missing g",
+  "old": "type == 'L' || type == 'K' || type == 'x' || type == 'g'",
+  "new": "type == 'L' || type == 'K' || type == 'x'",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "special flag missing x",
+  "old": "type == 'L' || type == 'K' || type == 'x' || type == 'g'",
+  "new": "type == 'L' || type == 'K' || type == 'g'",
+  "nth": 1
+ },
+ {
+  "file": "unitypackage_core.h",
+  "name": "special flag missing L",
+  "old": "type == 'L' || type == 'K' || type == 'x' || type == 'g'",
+  "new": "type == 'K' || type == 'x' || type == 'g'",
+  "nth": 1
+ }
+]

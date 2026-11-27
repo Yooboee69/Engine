@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VoxelWorld" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A streaming, editable voxel terrain made of 16x16x16 chunks.
+	</brief_description>
+	<description>
+		[VoxelWorld] generates terrain from noise around a target node, meshes it with face culling and baked ambient occlusion, adds collision, and lets you edit blocks at runtime. Positions passed to methods that take a [Vector3i] are voxel coordinates in the node's local space (one voxel is one unit).
+		Meshing and generation run on the main thread inside a per-frame time budget ([member build_budget_msec]) so the game stays responsive; lower the budget or [member view_distance] on weak devices.
+		The world is [member vertical_chunks] chunks tall starting at [code]y = 0[/code]. Edits outside that height range are ignored.
+		[codeblock]
+		extends Node3D
+		
+		@onready var world: VoxelWorld = $VoxelWorld
+		
+		func _unhandled_input(event):
+			if event is InputEventMouseButton and event.pressed:
+				var cam = get_viewport().get_camera_3d()
+				var origin = cam.project_ray_origin(event.position)
+				var dir = cam.project_ray_normal(event.position)
+				var hit = world.raycast(origin, dir, 8.0)
+				if hit.hit:
+					if event.button_index == MOUSE_BUTTON_LEFT:
+						world.set_voxel(hit.position, 0) # dig
+					else:
+						world.set_voxel(hit.position + hit.normal, 3) # place stone
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="start_generation">
+			<return type="void" />
+			<description>
+				Starts streaming chunks around [member target_path]. Called automatically on ready if [member generate_on_ready] is enabled.
+			</description>
+		</method>
+		<method name="stop_generation">
+			<return type="void" />
+			<description>
+				Stops streaming new chunks. Already loaded chunks stay.
+			</description>
+		</method>
+		<method name="is_generating" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while chunk streaming is active.
+			</description>
+		</method>
+		<method name="set_voxel">
+			<return type="void" />
+			<param index="0" name="position" type="Vector3i" />
+			<param index="1" name="id" type="int" />
+			<description>
+				Sets the block at [param position] to [param id] (0 is air) and re-meshes the affected chunks. Emits [signal voxel_changed]. Loads/generates the chunk first if needed.
+			</description>
+		</method>
+		<method name="get_voxel">
+			<return type="int" />
+			<param index="0" name="position" type="Vector3i" />
+			<description>
+				Returns the block id at [param position]. Works for unloaded areas too (it evaluates the generator), but is slower there.
+			</description>
+		</method>
+		<method name="fill_box">
+			<return type="void" />
+			<param index="0" name="from" type="Vector3i" />
+			<param index="1" name="to" type="Vector3i" />
+			<param index="2" name="id" type="int" />
+			<description>
+				Fills the inclusive box between [param from] and [param to] with block [param id]. Does not emit [signal voxel_changed] per voxel.
+			</description>
+		</method>
+		<method name="fill_sphere">
+			<return type="void" />
+			<param index="0" name="center" type="Vector3" />
+			<param index="1" name="radius" type="float" />
+			<param index="2" name="id" type="int" />
+			<description>
+				Fills a sphere with block [param id]. [param center] and [param radius] are in voxel units. Does not emit [signal voxel_changed] per voxel. Useful for craters and digging.
+			</description>
+		</method>
+		<method name="world_to_voxel" qualifiers="const">
+			<return type="Vector3i" />
+			<param index="0" name="world_position" type="Vector3" />
+			<description>
+				Converts a global position to the voxel coordinate containing it.
+			</description>
+		</method>
+		<method name="voxel_to_world" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="voxel" type="Vector3i" />
+			<description>
+				Returns the global position of the center of [param voxel].
+			</description>
+		</method>
+		<method name="raycast">
+			<return type="Dictionary" />
+			<param index="0" name="origin" type="Vector3" />
+			<param index="1" name="direction" type="Vector3" />
+			<param index="2" name="max_distance" type="float" default="10.0" />
+			<description>
+				Casts a ray in global space and returns a dictionary. If nothing solid is hit it is [code]{ "hit": false }[/code]. Otherwise it contains [code]hit[/code] ([code]true[/code]), [code]position[/code] ([Vector3i], the voxel that was hit), [code]normal[/code] ([Vector3i], the face that was hit, so [code]position + normal[/code] is the voxel to place a block in), [code]voxel_id[/code] and [code]distance[/code] (in global units). Non-solid blocks such as water are ignored.
+			</description>
+		</method>
+		<method name="clear">
+			<return type="void" />
+			<description>
+				Removes all chunks and discards all edits.
+			</description>
+		</method>
+		<method name="regenerate">
+			<return type="void" />
+			<description>
+				Rebuilds the terrain from the generator settings. Edited chunks keep their edits. Called automatically when generator settings change at runtime.
+			</description>
+		</method>
+		<method name="get_loaded_chunk_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of chunks currently loaded.
+			</description>
+		</method>
+		<method name="get_pending_chunk_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many chunks are still waiting to be generated or meshed. Useful for a loading screen.
+			</description>
+		</method>
+		<method name="save_to_file">
+			<return type="int" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Saves every edited chunk (RLE-compressed) and the seed to [param path]. Unedited terrain is not stored because it can be regenerated. Returns an [enum Error] code.
+			</description>
+		</method>
+		<method name="load_from_file">
+			<return type="int" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Loads a file written by [method save_to_file]: clears the world, restores the seed, and re-applies the saved edits as chunks stream in. Returns an [enum Error] code ([constant ERR_FILE_CORRUPT] for damaged files).
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="library" type="VoxelLibrary" setter="set_library" getter="get_library">
+			The block palette. If [code]null[/code] a default one from [method VoxelLibrary.create_default] is used.
+		</member>
+		<member name="noise" type="Noise" setter="set_noise" getter="get_noise">
+			Noise used for the height map. If [code]null[/code] a [FastNoiseLite] (simplex, 4 octaves) seeded with [member seed] is used.
+		</member>
+		<member name="seed" type="int" setter="set_seed" getter="get_seed" default="0">
+			Seed of the default noise and of cave carving. Has no effect on a custom [member noise], which carries its own seed.
+		</member>
+		<member name="sea_level" type="int" setter="set_sea_level" getter="get_sea_level" default="24">
+			Voxel height of the water surface.
+		</member>
+		<member name="terrain_height" type="int" setter="set_terrain_height" getter="get_terrain_height" default="20">
+			Maximum height variation above and below the base level (sea level + 4) in voxels.
+		</member>
+		<member name="terrain_scale" type="float" setter="set_terrain_scale" getter="get_terrain_scale" default="1.0">
+			Multiplier applied to coordinates before sampling the noise. Larger values give smaller, busier features.
+		</member>
+		<member name="generate_caves" type="bool" setter="set_generate_caves" getter="get_generate_caves" default="true">
+			If [code]true[/code], 3D noise carves caves below the surface.
+		</member>
+		<member name="vertical_chunks" type="int" setter="set_vertical_chunks" getter="get_vertical_chunks" default="4">
+			World height in chunks (16 voxels each). The world spans [code]y = 0[/code] to [code]vertical_chunks * 16 - 1[/code].
+		</member>
+		<member name="view_distance" type="int" setter="set_view_distance" getter="get_view_distance" default="6">
+			Horizontal radius, in chunks, that is kept loaded around the target.
+		</member>
+		<member name="target_path" type="NodePath" setter="set_target_path" getter="get_target_path" default="NodePath(&quot;&quot;)">
+			Node3D (usually the player or camera) that chunks stream around. If empty, chunks load around the world origin.
+		</member>
+		<member name="generate_on_ready" type="bool" setter="set_generate_on_ready" getter="get_generate_on_ready" default="true">
+			If [code]true[/code], streaming starts automatically when the node is ready (not in the editor).
+		</member>
+		<member name="build_budget_msec" type="int" setter="set_build_budget_msec" getter="get_build_budget_msec" default="5">
+			Maximum milliseconds per frame spent generating and meshing chunks. At least one chunk is processed per frame.
+		</member>
+		<member name="material" type="Material" setter="set_material" getter="get_material">
+			Material for opaque blocks. If [code]null[/code] a [StandardMaterial3D] using vertex colors (and the library atlas, if any) is used.
+		</member>
+		<member name="transparent_material" type="Material" setter="set_transparent_material" getter="get_transparent_material">
+			Material for transparent blocks such as water and glass. If [code]null[/code] an alpha-blended vertex-color material is used.
+		</member>
+		<member name="generate_collision" type="bool" setter="set_generate_collision" getter="get_generate_collision" default="true">
+			If [code]true[/code], each chunk gets a [StaticBody3D] with a trimesh collider made of its solid faces.
+		</member>
+	</members>
+	<signals>
+		<signal name="chunk_generated">
+			<param index="0" name="chunk_position" type="Vector3i" />
+			<description>
+				Emitted when a chunk's block data has been created (generated or restored from saved edits).
+			</description>
+		</signal>
+		<signal name="chunk_meshed">
+			<param index="0" name="chunk_position" type="Vector3i" />
+			<description>
+				Emitted after a chunk's mesh and collision have been (re)built.
+			</description>
+		</signal>
+		<signal name="voxel_changed">
+			<param index="0" name="position" type="Vector3i" />
+			<param index="1" name="old_id" type="int" />
+			<param index="2" name="new_id" type="int" />
+			<description>
+				Emitted by [method set_voxel] when a block changes.
+			</description>
+		</signal>
+	</signals>
+</class>

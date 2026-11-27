@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MeshPainter" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Paints textures directly onto a 3D model with a soft brush.
+	</brief_description>
+	<description>
+		[MeshPainter] holds an RGBA texture and a copy of a mesh's triangles and UVs. Cast a ray at the model with [method paint_ray] and the brush is stamped at the UV coordinates under the ray, like painting on the surface in a 3D paint tool. The painted image is available as a ready-to-use [ImageTexture] through [method get_texture] and can be saved with [method save_png].
+		The mesh must have UV coordinates that do not overlap; meshes made with [method EditableMesh.to_array_mesh] qualify. Rays are in the mesh's [i]local[/i] space, so transform a camera ray with [code]global_transform.affine_inverse()[/code] first.
+		Wrap one drag of the mouse in [method begin_stroke] and [method end_stroke] to get smooth, connected strokes and a single undo step.
+		[codeblock]
+		var painter = MeshPainter.new()
+		painter.setup($MeshInstance3D.mesh, Vector2i(1024, 1024), Color.WHITE)
+		var mat = StandardMaterial3D.new()
+		mat.albedo_texture = painter.get_texture()
+		$MeshInstance3D.material_override = mat
+		
+		func _input(event):
+			if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				var cam = get_viewport().get_camera_3d()
+				var inv = $MeshInstance3D.global_transform.affine_inverse()
+				var o = inv * cam.project_ray_origin(event.position)
+				var d = (inv.basis * cam.project_ray_normal(event.position)).normalized()
+				painter.paint_ray(o, d, Color.RED, 10.0)
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="setup">
+			<return type="int" />
+			<param index="0" name="mesh" type="Mesh" />
+			<param index="1" name="texture_size" type="Vector2i" default="Vector2i(1024, 1024)" />
+			<param index="2" name="base_color" type="Color" default="Color(1, 1, 1, 1)" />
+			<description>
+				Prepares painting on [param mesh] (all triangle surfaces) with a new texture filled with [param base_color]. Returns [constant ERR_UNAVAILABLE] if the mesh has no UVs. The size must be between 8 and 8192 pixels per side. Clears the undo history.
+			</description>
+		</method>
+		<method name="begin_stroke">
+			<return type="void" />
+			<description>
+				Starts a stroke: saves an undo step and connects consecutive dabs with a continuous line.
+			</description>
+		</method>
+		<method name="end_stroke">
+			<return type="void" />
+			<description>
+				Ends the stroke and refreshes the texture.
+			</description>
+		</method>
+		<method name="paint_ray">
+			<return type="bool" />
+			<param index="0" name="origin" type="Vector3" />
+			<param index="1" name="direction" type="Vector3" />
+			<param index="2" name="color" type="Color" />
+			<param index="3" name="radius" type="float" default="12.0" />
+			<param index="4" name="hardness" type="float" default="0.5" />
+			<param index="5" name="opacity" type="float" default="1.0" />
+			<param index="6" name="erase" type="bool" default="false" />
+			<description>
+				Casts a local-space ray at the mesh and paints where it lands. [param radius] is in texture pixels, [param hardness] ranges from 0 (soft) to 1 (sharp edge) and [param opacity] from 0 to 1 per dab. With [param erase] the alpha is reduced instead. Returns [code]false[/code] if the ray misses. Emits [signal painted].
+			</description>
+		</method>
+		<method name="paint_uv">
+			<return type="void" />
+			<param index="0" name="uv" type="Vector2" />
+			<param index="1" name="color" type="Color" />
+			<param index="2" name="radius" type="float" default="12.0" />
+			<param index="3" name="hardness" type="float" default="0.5" />
+			<param index="4" name="opacity" type="float" default="1.0" />
+			<param index="5" name="erase" type="bool" default="false" />
+			<description>
+				Paints at texture coordinates directly ([code]0..1[/code] on both axes).
+			</description>
+		</method>
+		<method name="pick" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="origin" type="Vector3" />
+			<param index="1" name="direction" type="Vector3" />
+			<description>
+				Like [method paint_ray] but only looks: returns [code]{ "hit": false }[/code] or a dictionary with [code]hit[/code], [code]uv[/code], [code]position[/code] (local space), [code]distance[/code] and [code]triangle[/code].
+			</description>
+		</method>
+		<method name="fill">
+			<return type="void" />
+			<param index="0" name="color" type="Color" />
+			<description>
+				Fills the whole texture.
+			</description>
+		</method>
+		<method name="dilate">
+			<return type="void" />
+			<param index="0" name="passes" type="int" default="2" />
+			<description>
+				Spreads painted colors outward into transparent pixels by [param passes] pixels to hide seams between UV islands.
+			</description>
+		</method>
+		<method name="undo">
+			<return type="bool" />
+			<description>
+				Reverts the last stroke, fill, dilate or image load (up to 20 steps). Returns [code]false[/code] if there is nothing to undo.
+			</description>
+		</method>
+		<method name="redo">
+			<return type="bool" />
+			<description>
+				Re-applies an undone step. Returns [code]false[/code] if there is nothing to redo.
+			</description>
+		</method>
+		<method name="get_image" qualifiers="const">
+			<return type="Image" />
+			<description>
+				Returns a copy of the current texture as an RGBA8 [Image].
+			</description>
+		</method>
+		<method name="get_texture">
+			<return type="ImageTexture" />
+			<description>
+				Returns the texture that follows the painting. Assign it to a material once; it updates in place.
+			</description>
+		</method>
+		<method name="update_texture">
+			<return type="void" />
+			<description>
+				Uploads the painted pixels to the texture. Called automatically unless [member auto_update] is off.
+			</description>
+		</method>
+		<method name="load_image">
+			<return type="int" />
+			<param index="0" name="image" type="Image" />
+			<description>
+				Replaces the texture with [param image], converting and resizing it to the canvas size. Lets you continue painting on an existing skin.
+			</description>
+		</method>
+		<method name="save_png" qualifiers="const">
+			<return type="int" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Saves the texture as a PNG file. Returns an [enum Error] code.
+			</description>
+		</method>
+		<method name="set_auto_update">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Sets [member auto_update].
+			</description>
+		</method>
+		<method name="is_auto_update" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [member auto_update].
+			</description>
+		</method>
+		<method name="get_texture_size" qualifiers="const">
+			<return type="Vector2i" />
+			<description>
+				Returns the texture size in pixels.
+			</description>
+		</method>
+		<method name="is_ready" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] after a successful [method setup].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="auto_update" type="bool" setter="set_auto_update" getter="is_auto_update" default="true">
+			If [code]true[/code], the texture is uploaded after every dab outside of a stroke and at the end of each stroke. Turn it off and call [method update_texture] yourself when painting very large textures.
+		</member>
+	</members>
+	<signals>
+		<signal name="painted">
+			<param index="0" name="uv" type="Vector2" />
+			<description>
+				Emitted after a dab was painted at [param uv].
+			</description>
+		</signal>
+	</signals>
+</class>

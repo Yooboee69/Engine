@@ -1,0 +1,933 @@
+[
+ {
+  "file": "unity_types.h",
+  "name": "X mirror position not applied",
+  "old": "v.x = -v.x;",
+  "new": "v.x = v.x;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "Z mirror position not applied",
+  "old": "v.z = -v.z;",
+  "new": "v.z = v.z;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "X mirror rotation z not negated",
+  "old": "q.z = -q.z;",
+  "new": "q.z = q.z;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "X mirror rotation y not negated",
+  "old": "q.y = -q.y;",
+  "new": "q.y = q.y;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "Z mirror rotation x not negated",
+  "old": "q.x = -q.x;",
+  "new": "q.x = q.x;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "Z mirror rotation y not negated",
+  "old": "q.y = -q.y;",
+  "new": "q.y = q.y;",
+  "nth": 2
+ },
+ {
+  "file": "unity_types.h",
+  "name": "forward fix skipped for X mirror",
+  "old": "if (p_mode == AxisMode::FLIP_Z) {\n\t\treturn q;",
+  "new": "if (p_mode != AxisMode::NONE) {\n\t\treturn q;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "forward fix about wrong axis",
+  "old": "Quat{ 0.0, 1.0, 0.0, 0.0 }",
+  "new": "Quat{ 0.0, 0.0, 1.0, 0.0 }",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "quat_mul w sign",
+  "old": "r.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;",
+  "new": "r.w = a.w * b.w - a.x * b.x - a.y * b.y + a.z * b.z;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "quat_mul x sign",
+  "old": "r.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;",
+  "new": "r.x = a.w * b.x + a.x * b.w - a.y * b.z - a.z * b.y;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "quat_mul y sign",
+  "old": "r.y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x;",
+  "new": "r.y = a.w * b.y + a.x * b.z + a.y * b.w + a.z * b.x;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "quat_mul z sign",
+  "old": "r.z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w;",
+  "new": "r.z = a.w * b.z + a.x * b.y + a.y * b.x + a.z * b.w;",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "rotate_vector inverse not conjugated",
+  "old": "const Quat inv = { -q.x, -q.y, -q.z, q.w };",
+  "new": "const Quat inv = { q.x, q.y, q.z, q.w };",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "matrix m02 sign",
+  "old": "r.m[0][2] = 2.0 * (xz + wy);",
+  "new": "r.m[0][2] = 2.0 * (xz - wy);",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "matrix m12 sign",
+  "old": "r.m[1][2] = 2.0 * (yz - wx);",
+  "new": "r.m[1][2] = 2.0 * (yz + wx);",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "matrix m21 sign",
+  "old": "r.m[2][1] = 2.0 * (yz + wx);",
+  "new": "r.m[2][1] = 2.0 * (yz - wx);",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "matrix m00",
+  "old": "r.m[0][0] = 1.0 - 2.0 * (yy + zz);",
+  "new": "r.m[0][0] = 1.0 - 2.0 * (yy - zz);",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "matrix m10 sign",
+  "old": "r.m[1][0] = 2.0 * (xy + wz);",
+  "new": "r.m[1][0] = 2.0 * (xy - wz);",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "scale on rows not columns",
+  "old": "r.m[i][j] *= s[j];",
+  "new": "r.m[i][j] *= s[i];",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "zero quaternion not guarded",
+  "old": "if (len < 1e-12) {",
+  "new": "if (len < 0.0) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "quaternion not normalised in matrix",
+  "old": "const Quat q = normalized(p_q);\n\tconst double xx",
+  "new": "const Quat q = p_q;\n\tconst double xx",
+  "nth": 1
+ },
+ {
+  "file": "unity_types.h",
+  "name": "vec3 default scale ignored",
+  "old": "v.x = p_node.at(\"x\").num(p_default.x);",
+  "new": "v.x = p_node.at(\"x\").num(0.0);",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "has_texture: zero guid test",
+  "old": "if (c != '0') {",
+  "new": "if (c != '1') {",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "built-in shader guid not recognised",
+  "old": "p_guid == \"0000000000000000f000000000000000\" ||",
+  "new": "false ||",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "URP family not detected",
+  "old": "m.family = ShaderFamily::URP_LIT;\n\t\tif",
+  "new": "m.family = ShaderFamily::STANDARD;\n\t\tif",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "HDRP family not detected",
+  "old": "m.family = ShaderFamily::HDRP_LIT;\n\t\t}\n\t} else if",
+  "new": "m.family = ShaderFamily::URP_LIT;\n\t\t}\n\t} else if",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_BaseColor ignored",
+  "old": "if (ps.has_color(\"_BaseColor\")) {\n\t\tm.albedo",
+  "new": "if (false) {\n\t\tm.albedo",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_BaseMap not a candidate",
+  "old": "{ \"_MainTex\", \"_BaseMap\", \"_BaseColorMap\", \"_Albedo\" }",
+  "new": "{ \"_MainTex\", \"_BaseColorMap\", \"_Albedo\" }",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_BaseColorMap not a candidate",
+  "old": "{ \"_MainTex\", \"_BaseMap\", \"_BaseColorMap\", \"_Albedo\" }",
+  "new": "{ \"_MainTex\", \"_BaseMap\", \"_Albedo\" }",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "normal scale ignored",
+  "old": "ps.get_float(\"_BumpScale\", 1.0)",
+  "new": "1.0",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_Glossiness ignored",
+  "old": "m.smoothness = ps.get_float(\"_Glossiness\", 0.5);",
+  "new": "m.smoothness = ps.get_float(\"_Smoothness\", 0.5);",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "smoothness not clamped",
+  "old": "m.smoothness = std::min(std::max(m.smoothness, 0.0), 1.0);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "metallic not clamped",
+  "old": "m.metallic = std::min(std::max(m.metallic, 0.0), 1.0);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "black emission counts as enabled",
+  "old": "> 1e-6;",
+  "new": "> -1.0;",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_Mode 2 not transparent",
+  "old": "(mode >= 2 ? MaterialAlpha::BLEND",
+  "new": "(mode >= 3 ? MaterialAlpha::BLEND",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_Mode 1 not cutout",
+  "old": "mode == 1 ? MaterialAlpha::CUTOUT",
+  "new": "mode == 9 ? MaterialAlpha::CUTOUT",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_Surface ignored",
+  "old": "ps.get_float(\"_Surface\", 0.0) >= 0.5",
+  "new": "ps.get_float(\"_Surface\", 0.0) >= 5.0",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_AlphaClip ignored",
+  "old": "ps.get_float(\"_AlphaClip\", 0.0) >= 0.5",
+  "new": "ps.get_float(\"_AlphaClip\", 0.0) >= 5.0",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "alpha-test keyword ignored",
+  "old": "text_contains(all_keywords, \"_ALPHATEST_ON\")",
+  "new": "text_contains(all_keywords, \"_ALPHATEST_OFF\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "transparent keyword ignored",
+  "old": "text_contains(all_keywords, \"_SURFACE_TYPE_TRANSPARENT\")",
+  "new": "text_contains(all_keywords, \"_SURFACE_TYPE_OPAQUE\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "premultiply keyword ignored",
+  "old": "text_contains(all_keywords, \"_ALPHAPREMULTIPLY_ON\")",
+  "new": "text_contains(all_keywords, \"_ALPHAPREMULTIPLY_OFF\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "valid keywords not read",
+  "old": "valid_keywords += body.at(\"m_ValidKeywords\").item(i).str() + \" \";",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "cutoff property name",
+  "old": "ps.get_float(\"_Cutoff\", ps.get_float(\"_AlphaCutoff\", 0.5))",
+  "new": "ps.get_float(\"_Cutoff2\", ps.get_float(\"_AlphaCutoff\", 0.5))",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "cutoff not clamped",
+  "old": "m.alpha_cutoff = std::min(std::max(m.alpha_cutoff, 0.0), 1.0);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_Cull 0 not double sided",
+  "old": "ps.get_float(\"_Cull\", 2.0) < 0.5",
+  "new": "ps.get_float(\"_Cull\", 2.0) > 0.5",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_DoubleSidedEnable ignored",
+  "old": "ps.get_float(\"_DoubleSidedEnable\", 0.0) >= 0.5",
+  "new": "ps.get_float(\"_DoubleSidedEnable\", 0.0) >= 5.0",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "_CullMode ignored",
+  "old": "ps.get_float(\"_CullMode\", 2.0) < 0.5",
+  "new": "ps.get_float(\"_CullMode\", 2.0) < -0.5",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "metallic-map warning branch swapped",
+  "old": "if (m.family == ShaderFamily::HDRP_LIT) {\n\t\t\tm.warnings.push_back(\"The HDRP",
+  "new": "if (m.family != ShaderFamily::HDRP_LIT) {\n\t\t\tm.warnings.push_back(\"The HDRP",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "first texture candidate not preferred",
+  "old": "if (s.has_texture()) {\n\t\t\t\treturn s; // first candidate that actually has a texture\n\t\t\t}",
+  "new": "if (found_entry) {\n\t\t\t\treturn best;\n\t\t\t}",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "custom shader not warned",
+  "old": "if (m.custom_shader) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "texture scale read from offset",
+  "old": "s.scale_x = sc.x;",
+  "new": "s.scale_x = off.x;",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "tex scale default",
+  "old": "read_vec3(n->at(\"m_Scale\"), Vec3{ 1.0, 1.0, 1.0 })",
+  "new": "read_vec3(n->at(\"m_Scale\"))",
+  "nth": 1
+ },
+ {
+  "file": "unity_material_core.h",
+  "name": "emission HDR colour key",
+  "old": "ps.has_color(\"_EmissionColor\") ? ps.get_color(\"_EmissionColor\", Color4{ 0, 0, 0, 1 }) : ps.get_color(\"_EmissiveColor\", Color4{ 0, 0, 0, 1 })",
+  "new": "ps.get_color(\"_EmissiveColor\", Color4{ 0, 0, 0, 1 })",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "spot angle not halved",
+  "old": "b.at(\"m_SpotAngle\").num(30.0) / 2.0",
+  "new": "b.at(\"m_SpotAngle\").num(30.0) / 1.0",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "ortho size not doubled",
+  "old": "n.ortho_size = 2.0 * b",
+  "new": "n.ortho_size = 1.0 * b",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "inactive default",
+  "old": "d.body.at(\"m_IsActive\").boolean(true)",
+  "new": "d.body.at(\"m_IsActive\").boolean(false)",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "shadow flag inverted",
+  "old": "b.at(\"m_Shadows\").at(\"m_Type\").integer() != 0",
+  "new": "b.at(\"m_Shadows\").at(\"m_Type\").integer() == 0",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "area light type 4 not noticed",
+  "old": "if (type == 3 || type == 4) {",
+  "new": "if (type == 3) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "light type mapping",
+  "old": "type == 1 ? NodeKind::DIRECTIONAL_LIGHT : (type == 0 ? NodeKind::SPOT_LIGHT : NodeKind::OMNI_LIGHT)",
+  "new": "type == 0 ? NodeKind::DIRECTIONAL_LIGHT : (type == 1 ? NodeKind::SPOT_LIGHT : NodeKind::OMNI_LIGHT)",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "camera near clip key",
+  "old": "b.at(\"near clip plane\")",
+  "new": "b.at(\"near clip\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "camera far clip key",
+  "old": "b.at(\"far clip plane\")",
+  "new": "b.at(\"far clip\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "camera fov key",
+  "old": "b.at(\"field of view\")",
+  "new": "b.at(\"fov\")",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "ortho flag ignored",
+  "old": "n.orthographic = b.at(\"orthographic\").boolean(false);",
+  "new": "n.orthographic = false;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "forward fix not applied to lights/cameras",
+  "old": "n.rotation = forward ? convert_forward_rotation(q, axis) : convert_rotation(q, axis);",
+  "new": "n.rotation = convert_rotation(q, axis);",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "forward fix applied to everything",
+  "old": "n.rotation = forward ? convert_forward_rotation(q, axis) : convert_rotation(q, axis);",
+  "new": "n.rotation = convert_forward_rotation(q, axis);",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "position not converted",
+  "old": "n.position = convert_position(read_vec3(b.at(\"m_LocalPosition\")), axis);",
+  "new": "n.position = read_vec3(b.at(\"m_LocalPosition\"));",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "scale default",
+  "old": "read_vec3(b.at(\"m_LocalScale\"), Vec3{ 1.0, 1.0, 1.0 })",
+  "new": "read_vec3(b.at(\"m_LocalScale\"))",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "children order reversed",
+  "old": "return ka < kb;",
+  "new": "return ka > kb;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "children order ignored",
+  "old": "if (children[p].size() < 2 || raws[p].child_transform_ids.empty()) {",
+  "new": "if (true) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "unique suffix start",
+  "old": "for (int suffix = 2;",
+  "new": "for (int suffix = 3;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "sibling sets shared",
+  "old": "used_names[top.second + 1]",
+  "new": "used_names[0]",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "unsupported not counted",
+  "old": "result.unsupported[cd->type_name]++;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "RectTransform not counted",
+  "old": "result.unsupported[\"RectTransform\"]++;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "stripped transform not mapped",
+  "old": "transform_to_raw[d.file_id] = it->second;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab override root: smallest group",
+  "old": "if (groups[g].count > groups[best].count) {",
+  "new": "if (groups[g].count < groups[best].count) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab rotation not mirrored",
+  "old": "n.rotation = convert_rotation(groups[best].rot, axis);",
+  "new": "n.rotation = groups[best].rot;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab position not mirrored",
+  "old": "n.position = convert_position(groups[best].pos, axis);",
+  "new": "n.position = groups[best].pos;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab position axes swapped",
+  "old": "axis_char == 'x' ? &g->pos.x : (axis_char == 'y' ? &g->pos.y : (axis_char == 'z' ? &g->pos.z : nullptr))",
+  "new": "axis_char == 'x' ? &g->pos.x : (axis_char == 'y' ? &g->pos.z : (axis_char == 'z' ? &g->pos.y : nullptr))",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab scale default",
+  "old": "Vec3 scale{ 1.0, 1.0, 1.0 };\n\t\t};",
+  "new": "Vec3 scale;\n\t\t};",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "m_ParentPrefab ignored",
+  "old": "d.body.has(\"m_SourcePrefab\") ? \"m_SourcePrefab\" : \"m_ParentPrefab\"",
+  "new": "\"m_SourcePrefab\"",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "prefab name override ignored",
+  "old": "if (path == \"m_Name\") {",
+  "new": "if (path == \"m_NameX\") {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "old component format not supported",
+  "old": "const int64_t cid = item.values[0].at(\"fileID\").integer();",
+  "new": "const int64_t cid = item.at(\"component\").at(\"fileID\").integer();",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "cube/sphere ids swapped",
+  "old": "case 10202:\n\t\t\treturn Primitive::CUBE;",
+  "new": "case 10207:\n\t\t\treturn Primitive::CUBE;",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "sanitize: backslash allowed",
+  "old": "|| c == '\\\\' ||",
+  "new": "||",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "sanitize: percent allowed",
+  "old": "|| c == '%'",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "sanitize: no trimming",
+  "old": "while (a < b && r[a] == ' ') {",
+  "new": "while (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "cycle not reported",
+  "old": "if (result.nodes.size() != raws.size()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "self parent allowed",
+  "old": "} else if (it->second == (int)i) {",
+  "new": "} else if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "missing parent not reported",
+  "old": "r.node.name + \"\\\": parent \"",
+  "new": "r.node.name + \"\\\": parentX \"",
+  "nth": 1
+ },
+ {
+  "file": "unity_scene_core.h",
+  "name": "materials not collected",
+  "old": "n.material_refs.push_back(UnityRef::from_node(mats.item(m)));",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "number precision",
+  "old": "\"%.6f\"",
+  "new": "\"%.3f\"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "negative zero printed",
+  "old": "if (s == \"-0\" || s.empty()) {",
+  "new": "if (s.empty()) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "huge numbers not clamped",
+  "old": "if (p_v > 1e15) {",
+  "new": "if (p_v > 1e30) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "NaN printed",
+  "old": "if (!std::isfinite(p_v)) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "quote: backslash not escaped",
+  "old": "if (c == '\"' || c == '\\\\') {",
+  "new": "if (c == '\"') {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "quote: newline not escaped",
+  "old": "r += \"\\\\n\";",
+  "new": "r += \" \";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "quote: tab not escaped",
+  "old": "r += \"\\\\t\";",
+  "new": "r += \" \";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "identity transform written",
+  "old": "if (s == \"Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)\") {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "transform origin order",
+  "old": "s += fmt_num(p_pos.x) + \", \" + fmt_num(p_pos.y) + \", \" + fmt_num(p_pos.z) + \")\";",
+  "new": "s += fmt_num(p_pos.x) + \", \" + fmt_num(p_pos.z) + \", \" + fmt_num(p_pos.y) + \")\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ext resources never shared",
+  "old": "if (e.path == p_path && e.type == p_type) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ext resources shared across paths",
+  "old": "if (e.path == p_path && e.type == p_type) {",
+  "new": "if (e.type == p_type) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ext id kind",
+  "old": "p_type == \"Texture2D\" ? \"tex\"",
+  "new": "p_type == \"Texture2D\" ? \"res\"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "cutout enum",
+  "old": "body += \"transparency = 2\\nalpha_scissor_threshold = \"",
+  "new": "body += \"transparency = 3\\nalpha_scissor_threshold = \"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "blend enum",
+  "old": "body += \"transparency = 1\\n\";",
+  "new": "body += \"transparency = 2\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "cull mode value",
+  "old": "body += \"cull_mode = 2\\n\";",
+  "new": "body += \"cull_mode = 1\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "roughness not inverted",
+  "old": "fmt_num(1.0 - p_mat.smoothness)",
+  "new": "fmt_num(p_mat.smoothness)",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "metallic slider kept with map",
+  "old": "body += \"metallic = 1\\n\";",
+  "new": "body += \"metallic = \" + fmt_num(p_mat.metallic) + \"\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ao channel",
+  "old": "body += \"ao_texture_channel = 1\\n\";",
+  "new": "body += \"ao_texture_channel = 0\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ao strength ignored",
+  "old": "fmt_num(std::min(std::max(p_mat.occlusion_strength, 0.0), 1.0))",
+  "new": "\"1\"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "emission operator",
+  "old": "body += \"emission_operator = 1\\n\";",
+  "new": "body += \"emission_operator = 0\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "emission not normalised",
+  "old": "c.r /= peak;",
+  "new": "c.r = c.r;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "emission multiplier lost",
+  "old": "multiplier = peak;",
+  "new": "multiplier = 1.0;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "tiling only if both axes",
+  "old": "const bool tiled = p_mat.albedo_tex.scale_x != 1.0 || p_mat.albedo_tex.scale_y != 1.0;",
+  "new": "const bool tiled = p_mat.albedo_tex.scale_x != 1.0 && p_mat.albedo_tex.scale_y != 1.0;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "offset only if both axes",
+  "old": "const bool offset = p_mat.albedo_tex.offset_x != 0.0 || p_mat.albedo_tex.offset_y != 0.0;",
+  "new": "const bool offset = p_mat.albedo_tex.offset_x != 0.0 && p_mat.albedo_tex.offset_y != 0.0;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "offset warning dropped",
+  "old": "out.warnings.push_back(\"Texture offset was copied as is; Unity's UV origin is bottom-left and Godot's top-left, so the vertical offset may need to be negated.\");",
+  "new": "(void)0;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "missing texture not reported",
+  "old": "out.warnings.push_back(std::string(\"The \") + p_what + \" texture (guid \" + p_slot.ref.guid + \") is not among the imported files; left empty.\");",
+  "new": "(void)0;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "single root rule",
+  "old": "const bool single_root = top_level == 1 &&",
+  "new": "const bool single_root = top_level >= 1 &&",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "prefab can be scene root",
+  "old": "&& p_scene.nodes[0].kind != NodeKind::PREFAB_INSTANCE;",
+  "new": ";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "quad flip rule",
+  "old": "if (p_options.axis != AxisMode::FLIP_Z) {\n\t\t\t\t\tprops += \"flip_faces = true\\n\";",
+  "new": "if (p_options.axis == AxisMode::FLIP_X) {\n\t\t\t\t\tprops += \"flip_faces = true\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "plane size",
+  "old": "props = \"size = Vector2(10, 10)\\n\";",
+  "new": "props = \"size = Vector2(2, 2)\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "capsule height",
+  "old": "props = \"radius = 0.5\\nheight = 2\\n\";",
+  "new": "props = \"radius = 0.5\\nheight = 1\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "spot angle written as range",
+  "old": "extra += \"spot_angle = \" + fmt_num(n.spot_angle) + \"\\n\";",
+  "new": "extra += \"spot_angle = \" + fmt_num(n.light_range) + \"\\n\";",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "ortho projection value",
+  "old": "extra += \"projection = 1\\nsize = \"",
+  "new": "extra += \"projection = 2\\nsize = \"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "obj as scene",
+  "old": "ends_with_ci(it->second, \".obj\")",
+  "new": "ends_with_ci(it->second, \".objx\")",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "obj suffix case sensitive",
+  "old": "a = (char)(a - 'A' + 'a');",
+  "new": "a = a;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "null material not skipped",
+  "old": "if (n.material_refs[m].is_null()) {\n\t\t\t\t\t\t\t\tcontinue;",
+  "new": "if (false) {\n\t\t\t\t\t\t\t\tcontinue;",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "material slot index",
+  "old": "extra += \"surface_material_override/\" + std::to_string(m) +",
+  "new": "extra += \"surface_material_override/0\" +",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "visible flag dropped",
+  "old": "if (!n.visible) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "light shadows dropped",
+  "old": "(n.shadows ? \"shadow_enabled = true\\n\" : \"\")",
+  "new": "\"\"",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "model material warning repeated",
+  "old": "if (!warned_model_materials) {",
+  "new": "if (true) {",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "instance parent for root-level",
+  "old": "quote_text(n.parent < 0 ? \".\" : parent_path)",
+  "new": "quote_text(parent_path)",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "node path join",
+  "old": "parent_path == \".\" ? n.name : parent_path + \"/\" + n.name",
+  "new": "parent_path == \".\" ? n.name : parent_path + \".\" + n.name",
+  "nth": 1
+ },
+ {
+  "file": "godot_text_writer.h",
+  "name": "trailing blank lines kept",
+  "old": "while (out.text.size() >= 2 && out.text[out.text.size() - 1] == '\\n'",
+  "new": "while (false && out.text[out.text.size() - 1] == '\\n'",
+  "nth": 1
+ }
+]

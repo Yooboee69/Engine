@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SimulationClock" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A fixed timestep clock with pause, time scale and frame stepping, for your own deterministic simulation.
+	</brief_description>
+	<description>
+		[SimulationClock] turns variable frame times into a whole number of fixed simulation steps. Feed it the frame [code]delta[/code] each frame, run your game logic that many times, and the logic behaves the same at any frame rate. That is the basis of replays, lockstep multiplayer and repeatable tests.
+		It counts time in integer nanoseconds, so it never drifts. If a frame took so long that more than [member max_substeps] steps would be needed, the extra time is dropped (and counted in [method get_dropped_seconds]) instead of making the next frame even slower.
+		While [member paused], [method advance] returns only the steps requested with [method request_step]. Use [method get_alpha] to interpolate what you draw between the last two simulated states.
+		[codeblock]
+		var clock := SimulationClock.new()
+		func _ready():
+			clock.step_seconds = 1.0 / 30.0
+		
+		func _process(delta):
+			for i in clock.advance(delta):
+				simulate_one_step(clock.step_seconds)
+			render_interpolated(clock.get_alpha())
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="advance">
+			<return type="int" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Adds [param delta] real seconds (multiplied by [member time_scale]) and returns how many fixed steps to simulate now. Negative or invalid values add nothing.
+			</description>
+		</method>
+		<method name="request_step">
+			<return type="void" />
+			<param index="0" name="count" type="int" />
+			<description>
+				While paused, makes the next [method advance] return [param count] steps (at most 10000). Ignored when not paused. Unpausing discards unused requests.
+			</description>
+		</method>
+		<method name="get_tick_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the total number of steps returned so far.
+			</description>
+		</method>
+		<method name="get_simulated_seconds" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the tick count times [member step_seconds].
+			</description>
+		</method>
+		<method name="get_dropped_seconds" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the total time discarded because the clock fell too far behind.
+			</description>
+		</method>
+		<method name="get_alpha" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how far, from 0 to 1, the clock is into the next step. Use it to interpolate rendering.
+			</description>
+		</method>
+		<method name="reset">
+			<return type="void" />
+			<description>
+				Sets the tick count, dropped time, pending steps and accumulated time back to zero.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="step_seconds" type="float" setter="set_step_seconds" getter="get_step_seconds" default="0.016667">
+			Length of one simulation step in seconds. Values below 0.0001 are raised to 0.0001.
+		</member>
+		<member name="time_scale" type="float" setter="set_time_scale" getter="get_time_scale" default="1.0">
+			Speed of the simulation relative to real time, from 0 to 100.
+		</member>
+		<member name="max_substeps" type="int" setter="set_max_substeps" getter="get_max_substeps" default="8">
+			Most steps [method advance] returns at once. Time beyond that is dropped.
+		</member>
+		<member name="paused" type="bool" setter="set_paused" getter="is_paused" default="false">
+			If [code]true[/code], only steps requested with [method request_step] are returned.
+		</member>
+	</members>
+</class>

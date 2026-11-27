@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AttributeSet" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Character stats with stacking buffs and debuffs.
+	</brief_description>
+	<description>
+		An [AttributeSet] holds named numbers (health, speed, damage, ...). Each has a base value and a list of modifiers tagged with a source, so an item or effect can be removed cleanly with [method remove_modifiers_from].
+		The final value is [code](base + sum of ADD) * (1 + sum of PERCENT_ADD) * product of MULTIPLY[/code], then clamped to the range from [method set_range] if there is one. A [constant MODIFIER_OVERRIDE] modifier replaces the whole result (the newest override wins). Modifiers with a duration expire when you call [method tick] from [code]_process()[/code].
+		[codeblock]
+		var stats = AttributeSet.new()
+		stats.set_base(&amp;"speed", 5.0)
+		stats.add_modifier(&amp;"speed", &amp;"boots", AttributeSet.MODIFIER_PERCENT_ADD, 0.2)
+		stats.add_modifier(&amp;"speed", &amp;"haste", AttributeSet.MODIFIER_MULTIPLY, 1.5, 4.0) # 4 seconds
+		print(stats.get_value(&amp;"speed")) # 9.0
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="set_base">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" />
+			<param index="1" name="value" type="float" />
+			<description>
+				Creates the attribute if needed and sets its base value.
+			</description>
+		</method>
+		<method name="get_base" qualifiers="const">
+			<return type="float" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Returns the base value, or [code]0.0[/code] for an unknown attribute.
+			</description>
+		</method>
+		<method name="get_value" qualifiers="const">
+			<return type="float" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Returns the final value with all modifiers applied, or [code]0.0[/code] for an unknown attribute.
+			</description>
+		</method>
+		<method name="has_attribute" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Returns [code]true[/code] if the attribute exists.
+			</description>
+		</method>
+		<method name="remove_attribute">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Deletes the attribute and its modifiers.
+			</description>
+		</method>
+		<method name="get_attribute_names" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns the sorted attribute names.
+			</description>
+		</method>
+		<method name="set_range">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" />
+			<param index="1" name="min_value" type="float" />
+			<param index="2" name="max_value" type="float" />
+			<description>
+				Clamps the final value of an existing attribute to the given range.
+			</description>
+		</method>
+		<method name="clear_range">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Removes the range of an attribute.
+			</description>
+		</method>
+		<method name="add_modifier">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" />
+			<param index="1" name="source" type="StringName" />
+			<param index="2" name="type" type="int" />
+			<param index="3" name="value" type="float" />
+			<param index="4" name="duration" type="float" default="0.0" />
+			<description>
+				Adds a modifier of the given [enum ModifierType]. A [param duration] above zero makes it expire after that many seconds of [method tick]; otherwise it stays until removed.
+			</description>
+		</method>
+		<method name="remove_modifiers_from">
+			<return type="int" />
+			<param index="0" name="source" type="StringName" />
+			<description>
+				Removes all modifiers added with this [param source] from every attribute. Returns how many were removed.
+			</description>
+		</method>
+		<method name="clear_modifiers">
+			<return type="void" />
+			<param index="0" name="attribute" type="StringName" default="&amp;&quot;&quot;" />
+			<description>
+				Removes all modifiers of one attribute, or of every attribute if [param attribute] is empty.
+			</description>
+		</method>
+		<method name="get_modifier_count" qualifiers="const">
+			<return type="int" />
+			<param index="0" name="attribute" type="StringName" />
+			<description>
+				Returns the number of active modifiers on an attribute.
+			</description>
+		</method>
+		<method name="tick">
+			<return type="void" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Advances modifier timers by [param delta] seconds and removes expired modifiers.
+			</description>
+		</method>
+		<method name="to_dictionary" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns base values and ranges (not modifiers) in a form suitable for [SaveSystem].
+			</description>
+		</method>
+		<method name="from_dictionary">
+			<return type="void" />
+			<param index="0" name="data" type="Dictionary" />
+			<description>
+				Replaces all attributes with the ones in [param data], as produced by [method to_dictionary].
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="value_changed">
+			<param index="0" name="attribute" type="StringName" />
+			<param index="1" name="old_value" type="float" />
+			<param index="2" name="new_value" type="float" />
+			<description>
+				Emitted when the final value of an attribute changes, including when it is first created.
+			</description>
+		</signal>
+	</signals>
+	<constants>
+		<constant name="MODIFIER_ADD" value="0" enum="ModifierType">
+			Adds a flat amount to the base value.
+		</constant>
+		<constant name="MODIFIER_PERCENT_ADD" value="1" enum="ModifierType">
+			Adds to a shared percentage bonus (0.2 is +20%). Several percent bonuses add up before they multiply.
+		</constant>
+		<constant name="MODIFIER_MULTIPLY" value="2" enum="ModifierType">
+			Multiplies the result. Several multipliers multiply each other.
+		</constant>
+		<constant name="MODIFIER_OVERRIDE" value="3" enum="ModifierType">
+			Forces the final value, ignoring everything else (useful for stun or freeze effects).
+		</constant>
+	</constants>
+</class>

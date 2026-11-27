@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="EventBus" inherits="Object" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A global publish/subscribe message bus for decoupling game systems.
+	</brief_description>
+	<description>
+		[EventBus] is available as a singleton. Systems [method subscribe] to named events and other systems [method publish] them without holding references to each other.
+		Listeners may subscribe or unsubscribe from inside a callback. Callables whose object was freed are removed automatically the next time their event is published.
+		[codeblock]
+		func _ready():
+			EventBus.subscribe(&amp;"player_died", _on_player_died)
+		
+		func _on_player_died(position: Vector3):
+			print("died at ", position)
+		
+		# Elsewhere:
+		EventBus.publish(&amp;"player_died", [global_position])
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="subscribe">
+			<return type="void" />
+			<param index="0" name="event" type="StringName" />
+			<param index="1" name="callable" type="Callable" />
+			<param index="2" name="one_shot" type="bool" default="false" />
+			<description>
+				Calls [param callable] whenever [param event] is published. If [param one_shot] is [code]true[/code] the subscription is removed right before the first call. Subscribing the same callable twice to one event has no effect.
+			</description>
+		</method>
+		<method name="unsubscribe">
+			<return type="void" />
+			<param index="0" name="event" type="StringName" />
+			<param index="1" name="callable" type="Callable" />
+			<description>
+				Removes a subscription made with [method subscribe].
+			</description>
+		</method>
+		<method name="unsubscribe_object">
+			<return type="int" />
+			<param index="0" name="object" type="Object" />
+			<description>
+				Removes every subscription, for every event, whose callable belongs to [param object]. Returns how many were removed. Handy in [code]_exit_tree()[/code].
+			</description>
+		</method>
+		<method name="publish">
+			<return type="int" />
+			<param index="0" name="event" type="StringName" />
+			<param index="1" name="args" type="Array" default="[]" />
+			<description>
+				Calls every subscriber of [param event] with the elements of [param args] as arguments. Returns the number of subscribers that were called.
+			</description>
+		</method>
+		<method name="has_subscribers" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="event" type="StringName" />
+			<description>
+				Returns [code]true[/code] if at least one callable is subscribed to [param event].
+			</description>
+		</method>
+		<method name="get_subscriber_count" qualifiers="const">
+			<return type="int" />
+			<param index="0" name="event" type="StringName" />
+			<description>
+				Returns the number of callables subscribed to [param event].
+			</description>
+		</method>
+		<method name="get_events" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns the sorted names of all events that currently have subscribers.
+			</description>
+		</method>
+		<method name="clear">
+			<return type="void" />
+			<param index="0" name="event" type="StringName" default="&amp;&quot;&quot;" />
+			<description>
+				Removes all subscribers of [param event], or of every event if [param event] is empty.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="event_published">
+			<param index="0" name="event" type="StringName" />
+			<param index="1" name="args" type="Array" />
+			<description>
+				Emitted after every [method publish], even if the event has no subscribers. Useful for debugging tools.
+			</description>
+		</signal>
+	</signals>
+</class>

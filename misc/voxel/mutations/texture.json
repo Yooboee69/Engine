@@ -1,0 +1,197 @@
+[
+ {
+  "name": "mirror uses w-1-x instead of w-x",
+  "old": "double x = p_t.mx ? p_w - p_x : p_x;",
+  "new": "double x = p_t.mx ? p_w - 1 - p_x : p_x;"
+ },
+ {
+  "name": "multiply becomes add",
+  "old": "return p_backdrop * p_source;",
+  "new": "return p_backdrop + p_source;"
+ },
+ {
+  "name": "screen formula wrong",
+  "old": "p_backdrop + p_source - p_backdrop * p_source",
+  "new": "p_backdrop + p_source - 0.5f * p_backdrop * p_source"
+ },
+ {
+  "name": "overlay branches on source",
+  "old": "p_backdrop <= 0.5f ? 2.0f",
+  "new": "p_source <= 0.5f ? 2.0f"
+ },
+ {
+  "name": "result alpha formula",
+  "old": "const float ar = as + ab * (1.0f - as);",
+  "new": "const float ar = as + ab;"
+ },
+ {
+  "name": "fill tolerance off by one",
+  "old": "std::abs((int)p_a[i] - (int)p_b[i]) > p_tolerance",
+  "new": "std::abs((int)p_a[i] - (int)p_b[i]) > p_tolerance + 1"
+ },
+ {
+  "name": "fill wrap clamps instead of wraps",
+  "old": "nx = wrap_coord(nx, p_layer.width);",
+  "new": "nx = std::min(std::max(nx, 0), p_layer.width - 1);"
+ },
+ {
+  "name": "global fill disabled",
+  "old": "if (!p_contiguous) {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "floor_div truncates",
+  "old": "if ((p_a % p_b != 0) && ((p_a < 0) != (p_b < 0))) {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "wrap_coord mirrors negatives",
+  "old": "return m < 0 ? m + p_size : m;",
+  "new": "return m < 0 ? -m : m;"
+ },
+ {
+  "name": "stamp wrap disabled",
+  "old": "if (!p_wrap || r_layer.width == 0",
+  "new": "if (true || r_layer.width == 0"
+ },
+ {
+  "name": "undo pixels does not restore",
+  "old": "std::swap_ranges(a, a + (size_t)r_e.rect.w * 4, b);",
+  "new": "std::copy(b, b + (size_t)r_e.rect.w * 4, a);"
+ },
+ {
+  "name": "undo props loses redo state",
+  "old": "r_e.props = cur;",
+  "new": "r_e.props = r_e.props;"
+ },
+ {
+  "name": "undo structure loses redo state",
+  "old": "r_e.snap = std::move(cur);",
+  "new": "(void)cur;"
+ },
+ {
+  "name": "flip skips pair rule broken",
+  "old": "if (ox < x || (ox == x && oy <= y)) {",
+  "new": "if (ox < x) {"
+ },
+ {
+  "name": "rotate direction swapped",
+  "old": "const int nx = p_clockwise ? r_layer.height - 1 - y : y;",
+  "new": "const int nx = p_clockwise ? y : r_layer.height - 1 - y;"
+ },
+ {
+  "name": "resize sampling at pixel corner",
+  "old": "(long long)(2 * y + 1) * r_layer.height) / (2LL * p_h)",
+  "new": "(long long)y * r_layer.height) / p_h"
+ },
+ {
+  "name": "resize sampling x at corner",
+  "old": "(long long)(2 * x + 1) * r_layer.width) / (2LL * p_w)",
+  "new": "(long long)x * r_layer.width) / p_w"
+ },
+ {
+  "name": "brightness sign",
+  "old": "+ 0.5f + p_brightness",
+  "new": "+ 0.5f - p_brightness"
+ },
+ {
+  "name": "grayscale weight",
+  "old": "0.299 * r_layer.rgba[i]",
+  "new": "0.399 * r_layer.rgba[i]"
+ },
+ {
+  "name": "new edit keeps redo stack",
+  "old": "\t\tredo_stack.clear();\n\t\tundo_stack.push_back(std::move(p_entry));",
+  "new": "\t\tundo_stack.push_back(std::move(p_entry));"
+ },
+ {
+  "name": "trim ignores step cap",
+  "old": "(max_steps && undo_stack.size() > max_steps) ||",
+  "new": "false ||"
+ },
+ {
+  "name": "trim removes newest too",
+  "old": "while (undo_stack.size() > 1 &&",
+  "new": "while (undo_stack.size() > 0 &&"
+ },
+ {
+  "name": "radial count off by one",
+  "old": "for (int k = 1; k < n; k++) {",
+  "new": "for (int k = 1; k < n - 1; k++) {"
+ },
+ {
+  "name": "pixel brush size rounding",
+  "old": "std::max(1, (int)std::lround(p_brush.radius * 2.0f))",
+  "new": "std::max(1, (int)std::floor(p_brush.radius * 2.0f) + 1)"
+ },
+ {
+  "name": "brush hardness ignored",
+  "old": "if (d > h) {",
+  "new": "if (d > 0.0f) {"
+ },
+ {
+  "name": "mask wrap off",
+  "old": "wrap = p_wrap;\n\t\tm.assign",
+  "new": "wrap = false;\n\t\tm.assign"
+ },
+ {
+  "name": "bresenham error update",
+  "old": "if (e2 >= dy) {\n\t\t\t\terr += dy;",
+  "new": "if (e2 > dy) {\n\t\t\t\terr += dy;"
+ },
+ {
+  "name": "hsv saturation",
+  "old": "r_s = mx > 0.0f ? d / mx : 0.0f;",
+  "new": "r_s = mx > 0.0f ? d / (mx + 0.1f) : 0.0f;"
+ },
+ {
+  "name": "shape ellipse outline not hollow",
+  "old": "if (p_filled || !inside_ellipse(x, y, cx, cy, rx - t, ry - t)) {",
+  "new": "if (true) {"
+ },
+ {
+  "name": "pixels_match transparent rule",
+  "old": "if (p_a[3] == 0 && p_b[3] == 0) {\n\t\treturn true;",
+  "new": "if (false) {\n\t\treturn true;"
+ },
+ {
+  "name": "revert_edit restores nothing",
+  "old": "std::copy(src, src + (size_t)edit_dirty.w * 4, l.px(edit_dirty.x, y));",
+  "new": "(void)src;"
+ },
+ {
+  "name": "revert_edit keeps dirty box (previews accumulate wrongly)",
+  "old": "const Rect r = edit_dirty;\n\t\tedit_dirty = Rect();\n\t\treturn r;",
+  "new": "const Rect r = edit_dirty;\n\t\treturn r;"
+ },
+ {
+  "name": "mark_dirty replaces instead of unions",
+  "old": "edit_dirty = edit_dirty.united(p_rect.intersected(canvas_rect()));",
+  "new": "edit_dirty = p_rect.intersected(canvas_rect());"
+ },
+ {
+  "name": "cancel_edit keeps session open",
+  "old": "const Rect r = revert_edit();\n\t\tediting = false;",
+  "new": "const Rect r = revert_edit();"
+ },
+ {
+  "name": "set_layer_props records unchanged props",
+  "old": "if (before.name == p_props.name && before.opacity == p_props.opacity && before.visible == p_props.visible && before.blend == p_props.blend) {\n\t\t\treturn true;\n\t\t}",
+  "new": ""
+ },
+ {
+  "name": "end_edit records even when nothing changed",
+  "old": "if (x1 >= 0) {\n\t\t\tHistoryEntry e;",
+  "new": "if (true) {\n\t\t\tHistoryEntry e;"
+ },
+ {
+  "name": "end_edit tight box ignores alpha",
+  "old": "if (a[0] != b[0] || a[1] != b[1] || a[2] != b[2] || a[3] != b[3]) {",
+  "new": "if (a[0] != b[0] || a[1] != b[1] || a[2] != b[2]) {"
+ },
+ {
+  "name": "begin_edit does not snapshot",
+  "old": "edit_before = *l;\n\t\tedit_dirty = Rect();",
+  "new": "edit_dirty = Rect();"
+ }
+]

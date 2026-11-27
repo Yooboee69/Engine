@@ -1,0 +1,548 @@
+[
+ {
+  "file": "import_plan.h",
+  "name": "meta: tab indent not skipped",
+  "old": "(line[a] == ' ' || line[a] == '\\t')) {\n\t\t\ta++;",
+  "new": "(line[a] == ' ')) {\n\t\t\ta++;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: key length",
+  "old": "line.compare(a, 5, \"guid:\") != 0",
+  "new": "line.compare(a, 4, \"guid\") != 0",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: CR not trimmed",
+  "old": "(v[e - 1] == ' ' || v[e - 1] == '\\r' || v[e - 1] == '\\t')",
+  "new": "(v[e - 1] == ' ' || v[e - 1] == '\\t')",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: tail tab not trimmed",
+  "old": "(v[e - 1] == ' ' || v[e - 1] == '\\r' || v[e - 1] == '\\t')",
+  "new": "(v[e - 1] == ' ' || v[e - 1] == '\\r')",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: value leading tab",
+  "old": "while (b < e && (v[b] == ' ' || v[b] == '\\t')) {",
+  "new": "while (b < e && (v[b] == ' ')) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: size must be 32",
+  "old": "if (v.size() != 32) {",
+  "new": "if (v.size() > 32) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: size must be 32 (low)",
+  "old": "if (v.size() != 32) {",
+  "new": "if (v.size() < 32) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: uppercase not lowered",
+  "old": "if (c >= 'A' && c <= 'F') {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: uppercase range",
+  "old": "if (c >= 'A' && c <= 'F') {",
+  "new": "if (c >= 'A' && c <= 'E') {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: digit range",
+  "old": "(c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')",
+  "new": "(c >= '0' && c <= '8') || (c >= 'a' && c <= 'f')",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "meta: lowercase range",
+  "old": "(c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')",
+  "new": "(c >= '0' && c <= '9') || (c >= 'a' && c <= 'g')",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "ext: dot in directory",
+  "old": "dot < slash",
+  "new": "dot > slash",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "ext: no dot appends",
+  "old": "return p_path + p_ext;",
+  "new": "return p_path;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "stem: hidden file",
+  "old": "if (dot != std::string::npos && dot > 0) {",
+  "new": "if (dot != std::string::npos && dot >= 0) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "stem: slash offset",
+  "old": "p_path.substr(slash + 1);",
+  "new": "p_path.substr(slash);",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "lower: Z",
+  "old": "if (c >= 'A' && c <= 'Z') {",
+  "new": "if (c >= 'A' && c <= 'Y') {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: first suffix",
+  "old": "for (int n = 2; r_used",
+  "new": "for (int n = 3; r_used",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: case sensitive lookup",
+  "old": "r_used.count(lower_text(candidate))",
+  "new": "r_used.count(candidate)",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: case sensitive insert",
+  "old": "r_used.insert(lower_text(candidate));",
+  "new": "r_used.insert(candidate);",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: changed flag",
+  "old": "candidate = base + \"_\" + std::to_string(n) + ext;\n\t\tr_changed = true;",
+  "new": "candidate = base + \"_\" + std::to_string(n) + ext;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: extension dropped",
+  "old": "base + \"_\" + std::to_string(n) + ext;",
+  "new": "base + \"_\" + std::to_string(n);",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unique: dir dot counts as ext",
+  "old": "(slash == std::string::npos || dot > slash)",
+  "new": "(true)",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: UE5 test",
+  "old": "p_info.ue5_version > 0 ? \"Unreal Engine 5 package\"",
+  "new": "p_info.ue5_version >= 0 ? \"Unreal Engine 5 package\"",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: cooked/editor swapped",
+  "old": "p_info.filter_editor_only ? \", cooked)\" : \", editor)\"",
+  "new": "p_info.filter_editor_only ? \", editor)\" : \", cooked)\"",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: no separator",
+  "old": "(i ? \", \" : \"\")",
+  "new": "(i ? \"\" : \"\")",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: advice from last hint",
+  "old": "unreal_class_advice(p_info.class_hints[0])",
+  "new": "unreal_class_advice(p_info.class_hints.back())",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: ue5 suffix",
+  "old": "if (p_info.ue5_version > 0) {\n\t\ts += \" / UE5 \"",
+  "new": "if (p_info.ue5_version > 1) {\n\t\ts += \" / UE5 \"",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "unreal: invalid text",
+  "old": "return \"Could not read the Unreal header: \" + p_info.error;",
+  "new": "return \"Could not read the Unreal header\";",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: empty root check",
+  "old": "if (!p_options.root.empty() && !sanitize_relative_path(p_options.root, root, root_changed)) {",
+  "new": "if (!sanitize_relative_path(p_options.root, root, root_changed)) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: unusable root keeps text",
+  "old": "root = \"imported\";\n\t}\n\tplan.root",
+  "new": "root = p_options.root;\n\t}\n\tplan.root",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: root warning",
+  "old": "plan.warnings.push_back(\"The import folder name is not usable; \\\"imported\\\" is used instead.\");",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: prefix without slash",
+  "old": "\"res://\" + root + \"/\";",
+  "new": "\"res://\" + root;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: prefix for empty root",
+  "old": "root.empty() ? std::string(\"res://\") : ",
+  "new": "root.empty() ? std::string(\"res:///\") : ",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: sort order",
+  "old": "return a.path < b.path; });\n\n\t// Pass 1",
+  "new": "return a.path > b.path; });\n\n\t// Pass 1",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: unsafe path skipped",
+  "old": "if (!sanitize_relative_path(in.path, unused_clean, unused_changed)) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: unsafe path warning",
+  "old": "plan.warnings.push_back(\"Skipped a file with an unsafe path.\");",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: meta not counted",
+  "old": "plan.meta_files++;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: meta listed",
+  "old": "if (f.id == FormatId::UNITY_META) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: scene not converted",
+  "old": "|| f.id == FormatId::UNITY_PREFAB || f.id == FormatId::UNITY_SCENE;",
+  "new": "|| f.id == FormatId::UNITY_PREFAB;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: prefab not converted",
+  "old": "|| f.id == FormatId::UNITY_PREFAB || f.id == FormatId::UNITY_SCENE;",
+  "new": "|| f.id == FormatId::UNITY_SCENE;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: material not converted",
+  "old": "const bool convert = f.id == FormatId::UNITY_MATERIAL ||",
+  "new": "const bool convert = false ||",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: needs-tool not copied",
+  "old": "f.support == SupportLevel::NATIVE || f.support == SupportLevel::NEEDS_TOOL",
+  "new": "f.support == SupportLevel::NATIVE",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: native not copied",
+  "old": "f.support == SupportLevel::NATIVE || f.support == SupportLevel::NEEDS_TOOL",
+  "new": "f.support == SupportLevel::NEEDS_TOOL",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: pass 0 skip",
+  "old": "if (pass == 0 && !copy) {",
+  "new": "if (pass == 0 && copy) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: pass 1 skip",
+  "old": "if (pass == 1 && copy) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: copy rename warning",
+  "old": "plan.warnings.push_back(\"Two files map to \" + path + \"; one was renamed to \" + item.target + \".\");",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: convert rename warning",
+  "old": "plan.warnings.push_back(\"The converted name of \" + path + \" was already taken; it was renamed to \" + item.target + \".\");",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: extensions swapped",
+  "old": "f.id == FormatId::UNITY_MATERIAL ? \".tres\" : \".tscn\"",
+  "new": "f.id == FormatId::UNITY_MATERIAL ? \".tscn\" : \".tres\"",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: actions swapped",
+  "old": "f.id == FormatId::UNITY_MATERIAL ? PlanAction::CONVERT_MATERIAL : PlanAction::CONVERT_SCENE",
+  "new": "f.id == FormatId::UNITY_MATERIAL ? PlanAction::CONVERT_SCENE : PlanAction::CONVERT_MATERIAL",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: report note dropped",
+  "old": "item.note = f.advice;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: guid for report-only",
+  "old": "if (!item.target.empty() && !item.guid.empty()) {",
+  "new": "if (!item.guid.empty()) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: guid for missing guid",
+  "old": "if (!item.target.empty() && !item.guid.empty()) {",
+  "new": "if (!item.target.empty()) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: duplicate guid kept",
+  "old": "if (plan.assets.count(item.guid)) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: duplicate guid warning",
+  "old": "plan.warnings.push_back(\"Two files share the GUID \" + item.guid + \"; references to it may point at the wrong file.\");",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: guid path without prefix",
+  "old": "plan.assets[item.guid] = prefix + item.target;",
+  "new": "plan.assets[item.guid] = item.target;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: final order",
+  "old": "return a.source < b.source; });\n\treturn plan;",
+  "new": "return a.source > b.source; });\n\treturn plan;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: source recorded",
+  "old": "item.source = p.in->path;",
+  "new": "item.source = clean_path(p.in->path);",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "plan: root not recorded",
+  "old": "plan.root = root;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: material type name",
+  "old": "d.type_name == \"Material\"",
+  "new": "d.type_name == \"Materia\"",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: missing material error",
+  "old": "out.error = \"No Material found in this file.\";",
+  "new": "out.error = \"\";",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: yaml warning prefix",
+  "old": "\"YAML: \" + e",
+  "new": "e",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: material warnings",
+  "old": "for (const std::string &x : desc.warnings) {\n\t\t\tout.warnings.push_back(x);\n\t\t}",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: writer warnings (material)",
+  "old": "for (const std::string &x : w.warnings) {\n\t\t\tout.warnings.push_back(x);\n\t\t}\n\t\tout.text = w.text;\n\t\tout.ok = true;\n\t\treturn out;\n\t}\n\tif (p_item.action == PlanAction::CONVERT_SCENE",
+  "new": "out.text = w.text;\n\t\tout.ok = true;\n\t\treturn out;\n\t}\n\tif (p_item.action == PlanAction::CONVERT_SCENE",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: material ok flag",
+  "old": "out.text = w.text;\n\t\tout.ok = true;\n\t\treturn out;\n\t}\n\tif (p_item.action == PlanAction::CONVERT_SCENE",
+  "new": "out.text = w.text;\n\t\treturn out;\n\t}\n\tif (p_item.action == PlanAction::CONVERT_SCENE",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: empty scene check",
+  "old": "if (parsed.docs.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: scene axis",
+  "old": "so.axis = p_options.axis;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: writer axis",
+  "old": "wo.axis = p_options.axis;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: root name",
+  "old": "wo.root_name = PlanDetail::stem_of(p_item.source);",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: scene warnings",
+  "old": "for (const std::string &x : scene.warnings) {\n\t\t\tout.warnings.push_back(x);\n\t\t}",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: unsupported plural",
+  "old": "(kv.second == 1 ? \"\" : \"s\")",
+  "new": "(kv.second == 1 ? \"s\" : \"\")",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: unsupported text",
+  "old": "\" component\" +",
+  "new": "\" components\" +",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: scene ok flag",
+  "old": "out.text = w.text;\n\t\tout.ok = true;\n\t\treturn out;\n\t}\n\tout.error = \"This item is not converted.\";",
+  "new": "out.text = w.text;\n\t\treturn out;\n\t}\n\tout.error = \"This item is not converted.\";",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "convert: other items",
+  "old": "out.error = \"This item is not converted.\";",
+  "new": "out.error = \"\";",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "summary: copy count",
+  "old": "case PlanAction::COPY:\n\t\t\t\tcopy++;",
+  "new": "case PlanAction::COPY:\n\t\t\t\tmats++;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "summary: scenes",
+  "old": "case PlanAction::CONVERT_SCENE:\n\t\t\t\tscenes++;",
+  "new": "case PlanAction::CONVERT_SCENE:\n\t\t\t\treport++;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "summary: report",
+  "old": "case PlanAction::REPORT_ONLY:\n\t\t\t\treport++;",
+  "new": "case PlanAction::REPORT_ONLY:\n\t\t\t\tscenes++;",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "summary: meta text",
+  "old": "if (p_plan.meta_files) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "import_plan.h",
+  "name": "summary: order",
+  "old": "std::to_string(copy) + \" file(s) to copy, \" + std::to_string(mats) + \" material(s) and \" + std::to_string(scenes)",
+  "new": "std::to_string(mats) + \" file(s) to copy, \" + std::to_string(copy) + \" material(s) and \" + std::to_string(scenes)",
+  "nth": 1
+ }
+]

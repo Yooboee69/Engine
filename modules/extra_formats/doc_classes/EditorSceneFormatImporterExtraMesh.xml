@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="EditorSceneFormatImporterExtraMesh" inherits="EditorSceneFormatImporter" api_type="editor" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Importer for the [code].stl[/code], [code].ply[/code] and MagicaVoxel [code].vox[/code] mesh file formats.
+	</brief_description>
+	<description>
+		Imports [code].stl[/code], [code].ply[/code] and [code].vox[/code] files as a scene made of a [Node3D] with one mesh instance, through the same import dock as glTF and OBJ files.
+		Voxel files ([code].vox[/code]) are meshed with one quad per visible voxel face, and the palette colors are stored as vertex colors. Parts of a voxel scene are merged into a single mesh.
+		The importer adds these options, under the [code]extra_formats[/code] group in the import dock:
+		- [code]extra_formats/scale[/code]: multiplies every coordinate. For voxel files this is the size of one voxel.
+		- [code]extra_formats/z_up[/code] ([code].stl[/code] and [code].ply[/code] only): treats the file's Z axis as "up" and converts it to the engine's Y axis. Voxel files are always treated as Z-up.
+		- [code]extra_formats/smooth_shading[/code] ([code].stl[/code] and [code].ply[/code] only): when the file has no normals, averages the normals of faces that share a vertex.
+		- [code]extra_formats/ground_origin[/code] ([code].vox[/code] only): places the model on the [code]y = 0[/code] plane, centered on the X and Z axes.
+		Files larger than 512 MB are refused. Only mesh geometry is imported: materials, layers, cameras and animation stored in voxel files, and UVs stored in PLY files, are ignored.
+	</description>
+	<tutorials>
+	</tutorials>
+</class>

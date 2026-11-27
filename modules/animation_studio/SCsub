@@ -1,0 +1,12 @@
+#!/usr/bin/env python
+from misc.utility.scons_hints import *
+
+Import("env")
+Import("env_modules")
+
+env_animation_studio = env_modules.Clone()
+
+# VOXEL ENGINE Animation Studio: the window is editor-only, the timing math is header-only.
+env_animation_studio.add_source_files(env.modules_sources, "register_types.cpp")
+if env.editor_build:
+    env_animation_studio.add_source_files(env.modules_sources, "editor/*.cpp")

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="NodePool" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Reuses scene instances instead of creating and freeing them repeatedly.
+	</brief_description>
+	<description>
+		[NodePool] instantiates [member scene] and keeps released instances disabled and hidden for later reuse, which avoids allocation spikes for bullets, particles, enemies and similar short-lived objects.
+		A pooled node may define [code]on_pool_acquired()[/code] and [code]on_pool_released()[/code]; they are called when it leaves or returns to the pool, so it can reset its state. Releasing removes the node from the tree, so do it with [method Object.call_deferred] from physics callbacks, or use [method release_after].
+		[codeblock]
+		@onready var bullets: NodePool = $BulletPool
+		
+		func shoot():
+			var b = bullets.acquire()
+			b.global_position = muzzle.global_position
+			bullets.release_after(b, 2.0)
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="prewarm">
+			<return type="void" />
+			<param index="0" name="count" type="int" />
+			<description>
+				Instantiates [param count] nodes and parks them in the pool. The pool must be inside the scene tree.
+			</description>
+		</method>
+		<method name="acquire">
+			<return type="Node" />
+			<param index="0" name="parent" type="Node" default="null" />
+			<description>
+				Returns a node from the pool (creating one if none is idle) and adds it to [param parent]. Without [param parent] it uses [member spawn_parent_path], or the pool's own parent.
+			</description>
+		</method>
+		<method name="release">
+			<return type="void" />
+			<param index="0" name="node" type="Node" />
+			<description>
+				Returns a node obtained from [method acquire] to the pool. If [member max_idle] nodes are already idle the node is freed instead.
+			</description>
+		</method>
+		<method name="release_after">
+			<return type="void" />
+			<param index="0" name="node" type="Node" />
+			<param index="1" name="seconds" type="float" />
+			<description>
+				Releases [param node] after [param seconds]. Does nothing if the node was released or freed in the meantime.
+			</description>
+		</method>
+		<method name="release_all">
+			<return type="void" />
+			<description>
+				Releases every node that is currently acquired.
+			</description>
+		</method>
+		<method name="get_idle_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of parked nodes.
+			</description>
+		</method>
+		<method name="get_active_count">
+			<return type="int" />
+			<description>
+				Returns the number of acquired nodes that are still alive.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="scene" type="PackedScene" setter="set_scene" getter="get_scene">
+			The scene that is instantiated for the pool.
+		</member>
+		<member name="initial_size" type="int" setter="set_initial_size" getter="get_initial_size" default="0">
+			Number of instances created when the pool becomes ready.
+		</member>
+		<member name="max_idle" type="int" setter="set_max_idle" getter="get_max_idle" default="64">
+			Maximum number of parked instances. Extra released nodes are freed. [code]0[/code] means unlimited.
+		</member>
+		<member name="spawn_parent_path" type="NodePath" setter="set_spawn_parent_path" getter="get_spawn_parent_path" default="NodePath(&quot;&quot;)">
+			Node that acquired instances are added to by default.
+		</member>
+	</members>
+	<signals>
+		<signal name="node_acquired">
+			<param index="0" name="node" type="Node" />
+			<description>
+				Emitted when a node leaves the pool.
+			</description>
+		</signal>
+		<signal name="node_released">
+			<param index="0" name="node" type="Node" />
+			<description>
+				Emitted when a node is returned to the pool.
+			</description>
+		</signal>
+	</signals>
+</class>

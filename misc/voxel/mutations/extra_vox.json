@@ -1,0 +1,716 @@
+[
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: magic",
+  "old": "std::memcmp(p_data, \"VOX \", 4) != 0",
+  "new": "false",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: old version",
+  "old": "if (f.version < 150) {",
+  "new": "if (f.version < 100) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: main tag",
+  "old": "std::memcmp(p_data + 8, \"MAIN\", 4) != 0",
+  "new": "false",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: main sizes",
+  "old": "if (main_content < 0 || main_children < 0 || (size_t)main_content > p_size - 20) {",
+  "new": "if (main_children < 0 || (size_t)main_content > p_size - 20) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: main content skipped",
+  "old": "size_t pos = 20 + (size_t)main_content;",
+  "new": "size_t pos = 20;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: children limit",
+  "old": "limit = pos + (size_t)main_children;",
+  "new": "limit = p_size;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: children warning",
+  "old": "} else if (main_children != 0) {",
+  "new": "} else if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: chunk loop",
+  "old": "while (limit - pos >= 12) {",
+  "new": "while (limit - pos > 12) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: chunk n",
+  "old": "if (n < 0 || m < 0 || (size_t)n > limit - pos) {",
+  "new": "if (m < 0 || (size_t)n > limit - pos) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: chunk m",
+  "old": "if (n < 0 || m < 0 || (size_t)n > limit - pos) {",
+  "new": "if (n < 0 || (size_t)n > limit - pos) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: size small",
+  "old": "if (body_size < 12) {",
+  "new": "if (body_size < 11) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: size positive",
+  "old": "if (pend[k] <= 0 || pend[k] > p_limits.max_model_dim) {",
+  "new": "if (pend[k] < 0 || pend[k] > p_limits.max_model_dim) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: size max",
+  "old": "if (pend[k] <= 0 || pend[k] > p_limits.max_model_dim) {",
+  "new": "if (pend[k] <= 0 || pend[k] >= p_limits.max_model_dim) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: xyzi before size",
+  "old": "if (!have_size) {\n\t\t\t\tres.error = \"An XYZI chunk comes",
+  "new": "if (false) {\n\t\t\t\tres.error = \"An XYZI chunk comes",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: xyzi small",
+  "old": "if (body_size < 4) {\n\t\t\t\tres.error = \"An XYZI",
+  "new": "if (body_size < 3) {\n\t\t\t\tres.error = \"An XYZI",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: xyzi count",
+  "old": "if (count < 0 || (size_t)count > (body_size - 4) / 4) {",
+  "new": "if ((size_t)count > (body_size - 4) / 4) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: xyzi count max",
+  "old": "if (count < 0 || (size_t)count > (body_size - 4) / 4) {",
+  "new": "if (count < 0 || (size_t)count > (body_size - 4) / 3) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: model limit",
+  "old": "if (f.models.size() >= p_limits.max_models) {",
+  "new": "if (f.models.size() > p_limits.max_models) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel x",
+  "old": "if (q[0] >= model.sx ||",
+  "new": "if (q[0] > model.sx ||",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel y",
+  "old": "q[1] >= model.sy ||",
+  "new": "q[1] > model.sy ||",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel z",
+  "old": "q[2] >= model.sz ||",
+  "new": "q[2] > model.sz ||",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel index zero",
+  "old": "q[3] == 0) {",
+  "new": "false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel order",
+  "old": "v.x = q[0];\n\t\t\t\tv.y = q[1];\n\t\t\t\tv.z = q[2];",
+  "new": "v.x = q[1];\n\t\t\t\tv.y = q[0];\n\t\t\t\tv.z = q[2];",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: voxel color",
+  "old": "v.i = q[3];",
+  "new": "v.i = q[2];",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: size reset",
+  "old": "f.models.push_back(std::move(model));\n\t\t\thave_size = false;",
+  "new": "f.models.push_back(std::move(model));",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rgba small",
+  "old": "if (body_size < 1024) {",
+  "new": "if (body_size < 1023) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rgba shift",
+  "old": "f.palette[(k + 1) & 255]",
+  "new": "f.palette[k]",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rgba wrap",
+  "old": "f.palette[(k + 1) & 255]",
+  "new": "f.palette[(k + 1) % 255]",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rgba order",
+  "old": "((uint32_t)q[3] << 24) | ((uint32_t)q[2] << 16) | ((uint32_t)q[1] << 8) | (uint32_t)q[0]",
+  "new": "((uint32_t)q[3] << 24) | ((uint32_t)q[0] << 16) | ((uint32_t)q[1] << 8) | (uint32_t)q[2]",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rgba flag",
+  "old": "f.has_palette = true;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node limit",
+  "old": "if (f.nodes.size() >= p_limits.max_nodes) {",
+  "new": "if (f.nodes.size() > p_limits.max_nodes) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node frames",
+  "old": "good = c.i32(node.child) && c.i32(reserved) && c.i32(layer) && c.i32(frames) && frames >= 1;",
+  "new": "good = c.i32(node.child) && c.i32(reserved) && c.i32(layer) && c.i32(frames);",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node translation",
+  "old": "if (t != frame.end() && !parse_three_ints(t->second, node.translation)) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node rotation range",
+  "old": "if (!parse_int64(r->second.data(), r->second.data() + r->second.size(), rv) || rv < 0 || rv > 255) {",
+  "new": "if (!parse_int64(r->second.data(), r->second.data() + r->second.size(), rv) || rv < 0) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node rotation low",
+  "old": "|| rv < 0 || rv > 255) {",
+  "new": "|| rv > 255) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: group children count",
+  "old": "good = c.i32(cnt) && cnt >= 0 && (size_t)cnt <= c.left() / 4;",
+  "new": "good = c.i32(cnt) && cnt >= 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: shape count",
+  "old": "good = c.i32(cnt) && cnt >= 0 && (size_t)cnt <= c.left() / 8;",
+  "new": "good = c.i32(cnt) && cnt >= 0 && (size_t)cnt <= c.left();",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: hidden",
+  "old": "node.hidden = h != attrs.end() && h->second == \"1\";",
+  "new": "node.hidden = false;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: node duplicate",
+  "old": "} else if (f.nodes.count(id_val)) {",
+  "new": "} else if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: chunk children skip",
+  "old": "if ((size_t)m > limit - pos) {\n\t\t\tbreak;\n\t\t}\n\t\tpos += (size_t)m;",
+  "new": "pos += 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: dropped warning",
+  "old": "if (dropped_voxels) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: no models",
+  "old": "if (f.models.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: dict count",
+  "old": "if (!i32(n) || n < 0 || (size_t)n > left() / 8) {",
+  "new": "if (!i32(n) || n < 0) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: string length",
+  "old": "if (!i32(n) || n < 0 || (size_t)n > left()) {",
+  "new": "if (!i32(n) || (size_t)n > left()) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: three ints range",
+  "old": "v < -(1 << 24) || v > (1 << 24)",
+  "new": "v > (1 << 24)",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: three ints trailing",
+  "old": "return rd.at_end();",
+  "new": "return true;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation i0 limit",
+  "old": "if (i0 > 2 || i1 > 2 || i0 == i1 || (p_byte & 0x80)) {",
+  "new": "if (i0 > 3 || i1 > 2 || i0 == i1 || (p_byte & 0x80)) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation same column",
+  "old": "i0 == i1 ||",
+  "new": "false ||",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation high bit",
+  "old": "|| (p_byte & 0x80)) {",
+  "new": ") {",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation sign 0",
+  "old": "r_matrix[0][i0] = (p_byte & 16) ? -1 : 1;",
+  "new": "r_matrix[0][i0] = 1;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation sign 1",
+  "old": "r_matrix[1][i1] = (p_byte & 32) ? -1 : 1;",
+  "new": "r_matrix[1][i1] = (p_byte & 16) ? -1 : 1;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation sign 2",
+  "old": "r_matrix[2][i2] = (p_byte & 64) ? -1 : 1;",
+  "new": "r_matrix[2][i2] = 1;",
+  "nth": 1
+ },
+ {
+  "file": "vox_parser.h",
+  "name": "vox_parser: rotation third",
+  "old": "const int i2 = 3 - i0 - i1;",
+  "new": "const int i2 = i0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: compose rotation",
+  "old": "s += p_parent.r[i][k] * p_child.r[k][j];",
+  "new": "s += p_parent.r[i][k] * p_child.r[j][k];",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: compose translation",
+  "old": "s += p_parent.r[i][k] * p_child.t[k];",
+  "new": "s += p_child.t[k];",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: compose parent t",
+  "old": "int32_t s = p_parent.t[i];",
+  "new": "int32_t s = 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk depth",
+  "old": "if (r_path.size() > 64) {",
+  "new": "if (r_path.size() > 63) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk loop",
+  "old": "if (std::find(r_path.begin(), r_path.end(), p_id) != r_path.end()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk budget",
+  "old": "if (r_budget == 0) {\n\t\treturn;\n\t}\n\tauto it",
+  "new": "if (false) {\n\t\treturn;\n\t}\n\tauto it",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk missing",
+  "old": "if (it == p_file.nodes.end()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk hidden",
+  "old": "if (n.hidden) {\n\t\treturn;",
+  "new": "if (false) {\n\t\treturn;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk rotation fallback",
+  "old": "local = Xform();\n\t\t} else if (n.rotation != 4) {",
+  "new": "} else if (n.rotation != 4) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk rotated flag",
+  "old": "} else if (n.rotation != 4) {\n\t\t\tr_rotated = true;",
+  "new": "} else if (n.rotation != 4) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk translation",
+  "old": "local.t[k] = n.translation[k];",
+  "new": "local.t[k] = 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk compose order",
+  "old": "walk(p_file, n.child, compose(p_xf, local), r_path",
+  "new": "walk(p_file, n.child, compose(local, p_xf), r_path",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk group",
+  "old": "for (int32_t c : n.children) {\n\t\t\twalk(p_file, c, p_xf,",
+  "new": "for (int32_t c : n.children) {\n\t\t\twalk(p_file, c, Xform(),",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk model check",
+  "old": "if (m < 0 || (size_t)m >= p_file.models.size()) {",
+  "new": "if ((size_t)m >= p_file.models.size()) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk model upper",
+  "old": "(size_t)m >= p_file.models.size()) {",
+  "new": "(size_t)m > p_file.models.size()) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: walk path pop",
+  "old": "\tr_path.pop_back();\n}",
+  "new": "}",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances no graph",
+  "old": "if (p_file.nodes.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances only first warning",
+  "old": "if (p_file.models.size() > 1) {",
+  "new": "if (p_file.models.size() > 2) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances child",
+  "old": "is_child[n.child] = true;",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances group child",
+  "old": "for (int32_t c : n.children) {\n\t\t\t\tis_child[c] = true;",
+  "new": "for (int32_t c : n.children) {\n\t\t\t\t",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances roots",
+  "old": "if (!is_child.count(kv.first)) {",
+  "new": "if (true) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: instances rotated warning",
+  "old": "if (rotated) {\n\t\tr_warnings.push_back(",
+  "new": "if (false) {\n\t\tr_warnings.push_back(",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh empty",
+  "old": "if (instances.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh limit",
+  "old": "if (seen > p_options.max_voxels) {",
+  "new": "if (seen >= p_options.max_voxels) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh centre x",
+  "old": "const int32_t cx = mdl.sx / 2, cy = mdl.sy / 2, cz = mdl.sz / 2;",
+  "new": "const int32_t cx = 0, cy = mdl.sy / 2, cz = mdl.sz / 2;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh centre y",
+  "old": "const int32_t cx = mdl.sx / 2, cy = mdl.sy / 2, cz = mdl.sz / 2;",
+  "new": "const int32_t cx = mdl.sx / 2, cy = 0, cz = mdl.sz / 2;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh centre z",
+  "old": "const int32_t cx = mdl.sx / 2, cy = mdl.sy / 2, cz = mdl.sz / 2;",
+  "new": "const int32_t cx = mdl.sx / 2, cy = mdl.sy / 2, cz = 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh centre rounding",
+  "old": "const int32_t cx = mdl.sx / 2,",
+  "new": "const int32_t cx = (mdl.sx + 1) / 2,",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh world",
+  "old": "w[i] += (int64_t)inst.rot[i][k] * q[k];",
+  "new": "w[i] += (int64_t)inst.rot[k][i] * q[k];",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh translation",
+  "old": "w[i] = (int64_t)inst.trans[i];",
+  "new": "w[i] = 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh range",
+  "old": "if (w[0] <= -OFF || w[0] >= OFF ||",
+  "new": "if (w[0] < -OFF || w[0] >= OFF ||",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh range hi",
+  "old": "|| w[0] >= OFF || w[1]",
+  "new": "|| w[0] > OFF || w[1]",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh range y",
+  "old": "w[1] <= -OFF || w[1] >= OFF",
+  "new": "w[1] < -OFF || w[1] >= OFF",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh range z",
+  "old": "w[2] <= -OFF || w[2] >= OFF",
+  "new": "w[2] <= -OFF || w[2] > OFF",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh overwrite",
+  "old": "cells[pack(w[0], w[1], w[2])] = v.i;",
+  "new": "cells.emplace(pack(w[0], w[1], w[2]), v.i);",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh range warning",
+  "old": "if (out_of_range) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh empty cells",
+  "old": "if (cells.empty()) {",
+  "new": "if (false) {",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: mesh sort",
+  "old": "std::sort(keys.begin(), keys.end());",
+  "new": "",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face table N",
+  "old": "{ 0, 0, 1 }, { 0, 0, -1 } };",
+  "new": "{ 0, 0, 1 }, { 0, 0, 1 } };",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face table U",
+  "old": "static const int U[6][3] = { { 0, 1, 0 }, { 0, 0, 1 }, { 0, 0, 1 }, { 1, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 } };",
+  "new": "static const int U[6][3] = { { 0, 1, 0 }, { 0, 0, 1 }, { 0, 0, 1 }, { 1, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 } };",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face table V",
+  "old": "static const int V[6][3] = { { 0, 0, 1 }, { 0, 1, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 }, { 1, 0, 0 } };",
+  "new": "static const int V[6][3] = { { 0, 0, 1 }, { 0, 1, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 }, { 0, 1, 0 } };",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face winding swap",
+  "old": "const int a = (c == 1 || c == 2) ? 1 : 0; // step along u\n\t\t\t\tconst int b = (c == 2 || c == 3) ? 1 : 0; // step along v",
+  "new": "const int a = (c == 2 || c == 3) ? 1 : 0;\n\t\t\t\tconst int b = (c == 1 || c == 2) ? 1 : 0;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face base",
+  "old": "if (N[f][k] > 0) {\n\t\t\t\t\tbase[k] += 1;",
+  "new": "if (N[f][k] < 0) {\n\t\t\t\t\tbase[k] += 1;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face neighbour",
+  "old": "cells.count(pack(nx, ny, nz))) {\n\t\t\t\tcontinue;",
+  "new": "false) {\n\t\t\t\tcontinue;",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face neighbour bounds",
+  "old": "if (nx > -OFF && nx < OFF && ny > -OFF && ny < OFF && nz > -OFF && nz < OFF && cells.count",
+  "new": "if (cells.count",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: face triangles",
+  "old": "const uint32_t quad[6] = { 0, 1, 2, 0, 2, 3 };",
+  "new": "const uint32_t quad[6] = { 0, 2, 1, 0, 3, 2 };",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: color r",
+  "old": "(float)(rgba & 0xFF) / 255.0f, (float)((rgba >> 8) & 0xFF) / 255.0f, (float)((rgba >> 16) & 0xFF) / 255.0f",
+  "new": "(float)((rgba >> 16) & 0xFF) / 255.0f, (float)((rgba >> 8) & 0xFF) / 255.0f, (float)(rgba & 0xFF) / 255.0f",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: color alpha",
+  "old": "(float)((rgba >> 16) & 0xFF) / 255.0f, 1.0f };",
+  "new": "(float)((rgba >> 16) & 0xFF) / 255.0f, 0.5f };",
+  "nth": 1
+ },
+ {
+  "file": "vox_mesher.h",
+  "name": "vox_mesher: voxel count",
+  "old": "res.voxel_count = cells.size();",
+  "new": "res.voxel_count = seen;",
+  "nth": 1
+ }
+]

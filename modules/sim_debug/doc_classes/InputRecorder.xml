@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="InputRecorder" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Records player input and plays it back, for repeatable bug reports and automated tests.
+	</brief_description>
+	<description>
+		[InputRecorder] captures every [InputEvent] together with the physics frame it arrived in, and can feed them back through [Input] later. Recordings are saved as a small checksummed binary file; a damaged or tampered file is rejected instead of being half-loaded.
+		Recording also stores a random seed and seeds the global random generator with it, and playback seeds it again, so [code]randi()[/code] and friends give the same numbers during a replay. Generators you create yourself ([RandomNumberGenerator]) are not affected: give them [code]seed = recorder.get_seed()[/code].
+		[b]What replays exactly:[/b] input is injected at the start of the same physics frame it was recorded in, so game logic driven by input and fixed-step physics repeats well. Anything that depends on wall-clock time, network data or unseeded randomness can still differ, and a replay should start from the same scene state as the recording.
+		Time is counted in the physics steps this node has processed, so time while the game is paused is not part of the recording, and input is not recorded while paused. A recording made with pauses in it replays the same way. When the tools come from [SimulationController], the overlay consumes the debug hotkeys before the recorder sees them, so they are not recorded. A recording ends at its last event; with looping, playback restarts right after it.
+		Only plain event data is stored (never objects or scripts), and only properties that the event class really has are restored.
+		[codeblock]
+		var rec = InputRecorder.new()
+		add_child(rec)
+		rec.start_recording()
+		# ... play ...
+		rec.stop_recording()
+		rec.save_to_file("user://bug_1234.vxrp")
+		
+		# Later, from the same starting state:
+		rec.load_from_file("user://bug_1234.vxrp")
+		rec.start_playback()
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="start_recording">
+			<return type="void" />
+			<param index="0" name="seed" type="int" default="-1" />
+			<description>
+				Starts a new recording and discards the previous one. A negative [param seed] picks one from the clock. Does nothing in the editor.
+			</description>
+		</method>
+		<method name="stop_recording">
+			<return type="PackedByteArray" />
+			<description>
+				Stops recording and returns the recording as bytes (the same data [method save_to_file] writes). Returns an empty array if nothing was being recorded.
+			</description>
+		</method>
+		<method name="start_playback">
+			<return type="int" />
+			<param index="0" name="data" type="PackedByteArray" default="PackedByteArray()" />
+			<param index="1" name="loop" type="bool" default="false" />
+			<description>
+				Plays back [param data], or the current recording if [param data] is empty. Returns [constant @GlobalScope.OK], [constant @GlobalScope.ERR_FILE_CORRUPT] for invalid data or [constant @GlobalScope.ERR_UNCONFIGURED] if there is nothing to play. With [param loop] the recording restarts when it ends.
+			</description>
+		</method>
+		<method name="stop_playback">
+			<return type="void" />
+			<description>
+				Stops playback and releases any keys or buttons the replay was holding down.
+			</description>
+		</method>
+		<method name="get_state" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the current [enum State].
+			</description>
+		</method>
+		<method name="is_recording" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while recording.
+			</description>
+		</method>
+		<method name="is_playing" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while playing back.
+			</description>
+		</method>
+		<method name="get_event_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of recorded events.
+			</description>
+		</method>
+		<method name="get_duration_ticks" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the physics frame of the last recorded event.
+			</description>
+		</method>
+		<method name="get_duration_seconds" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the length of the recording in seconds.
+			</description>
+		</method>
+		<method name="get_seed" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the random seed stored with the recording.
+			</description>
+		</method>
+		<method name="get_data" qualifiers="const">
+			<return type="PackedByteArray" />
+			<description>
+				Returns the current recording as bytes.
+			</description>
+		</method>
+		<method name="save_to_file">
+			<return type="int" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Writes the recording to [param path]. Returns an [enum Error] code.
+			</description>
+		</method>
+		<method name="load_from_file">
+			<return type="int" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Loads a recording from [param path], replacing the current one. Returns [constant @GlobalScope.ERR_FILE_CORRUPT] if the file is not a valid recording.
+			</description>
+		</method>
+		<method name="clear">
+			<return type="void" />
+			<description>
+				Stops everything and forgets the recording.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="recording_started">
+			<description>
+				Emitted when recording starts.
+			</description>
+		</signal>
+		<signal name="recording_stopped">
+			<param index="0" name="event_count" type="int" />
+			<description>
+				Emitted when recording stops. [param event_count] is how many events were captured.
+			</description>
+		</signal>
+		<signal name="playback_started">
+			<description>
+				Emitted when playback starts.
+			</description>
+		</signal>
+		<signal name="playback_finished">
+			<description>
+				Emitted when playback reaches the end (not emitted when looping).
+			</description>
+		</signal>
+	</signals>
+	<constants>
+		<constant name="STATE_IDLE" value="0" enum="State">
+			Not recording or playing.
+		</constant>
+		<constant name="STATE_RECORDING" value="1" enum="State">
+			Capturing input.
+		</constant>
+		<constant name="STATE_PLAYING" value="2" enum="State">
+			Feeding recorded input back into the game.
+		</constant>
+	</constants>
+</class>

@@ -1,0 +1,92 @@
+[
+ {
+  "name": "snap rounds down instead of nearest",
+  "old": "return std::floor(p_time * p_fps + 0.5) / p_fps;",
+  "new": "return std::floor(p_time * p_fps) / p_fps;"
+ },
+ {
+  "name": "timecode frame counter off by one",
+  "old": "const long frames = total_frames % ifps;",
+  "new": "const long frames = (total_frames + 1) % ifps;"
+ },
+ {
+  "name": "x_to_time ignores origin_x",
+  "old": "return pps > 0.0 ? scroll + (p_x - origin_x) / pps : scroll;",
+  "new": "return pps > 0.0 ? scroll + p_x / pps : scroll;"
+ },
+ {
+  "name": "tick step threshold uses > not >=",
+  "old": "if (s * p_pps >= p_min_px) {\n\t\t\treturn s;",
+  "new": "if (s * p_pps > p_min_px) {\n\t\t\treturn s;"
+ },
+ {
+  "name": "ease in-out second half wrong",
+  "old": "return (1.0 - std::pow(1.0 - (p_x - 0.5) * 2.0, -p_c)) * 0.5 + 0.5;",
+  "new": "return (1.0 - std::pow(1.0 - (p_x - 0.5) * 2.0, -p_c)) * 0.5;"
+ },
+ {
+  "name": "ease-in preset gets the ease-out value",
+  "old": "case EASE_IN:\n\t\t\treturn 2.0;",
+  "new": "case EASE_IN:\n\t\t\treturn 0.5;"
+ },
+ {
+  "name": "box select excludes the upper time bound",
+  "old": "p_keys[i].time <= tb",
+  "new": "p_keys[i].time < tb - 1e-3"
+ },
+ {
+  "name": "box select ignores swapped corners",
+  "old": "const double ta = std::min(p_t0, p_t1) - TIME_EPS, tb = std::max(p_t0, p_t1) + TIME_EPS;",
+  "new": "const double ta = p_t0 - TIME_EPS, tb = p_t1 + TIME_EPS;"
+ },
+ {
+  "name": "move: no clamp at the start",
+  "old": "if (first + delta < p_min_time) {\n\t\tdelta = p_min_time - first;\n\t}\n\t// Keys that already",
+  "new": "// Keys that already"
+ },
+ {
+  "name": "move: snapping removed",
+  "old": "delta = snap_to_frame(first + delta, p_fps) - first;",
+  "new": "delta = delta;"
+ },
+ {
+  "name": "move: overwritten never reported",
+  "old": "Detail::find_overwritten(p_all, p_selected, plan);\n\treturn plan;\n}\n\n// Scales",
+  "new": "return plan;\n}\n\n// Scales"
+ },
+ {
+  "name": "move: selected neighbours counted as overwritten",
+  "old": "if (contains(p_selected, k)) {\n\t\t\t\tcontinue;\n\t\t\t}",
+  "new": ""
+ },
+ {
+  "name": "scale: pivot ignored",
+  "old": "double t = p_pivot + (k.time - p_pivot) * p_factor;",
+  "new": "double t = (k.time) * p_factor;"
+ },
+ {
+  "name": "scale: collisions not dropped",
+  "old": "if (Detail::contains(taken, dest)) {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "paste: clipboard time offset lost",
+  "old": "d.time = std::max(0.0, base + c.time_offset);",
+  "new": "d.time = std::max(0.0, base);"
+ },
+ {
+  "name": "paste: out-of-range track not skipped",
+  "old": "d.track >= p_track_count) {\n\t\t\td.track = -1;",
+  "new": "d.track >= p_track_count + 99) {\n\t\t\td.track = -1;"
+ },
+ {
+  "name": "clipboard: track offset relative to wrong base",
+  "old": "c.track_offset = k.track - track0;",
+  "new": "c.track_offset = k.track;"
+ },
+ {
+  "name": "move: keys past the end get yanked back",
+  "old": "const double max_allowed = std::max(p_max_time, last);",
+  "new": "const double max_allowed = p_max_time;"
+ }
+]

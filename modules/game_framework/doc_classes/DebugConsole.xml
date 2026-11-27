@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="DebugConsole" inherits="Object" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A text command interpreter for in-game cheats and debugging.
+	</brief_description>
+	<description>
+		[DebugConsole] is available as a singleton. Register commands with [method register_command], then run text such as [code]spawn zombie 5[/code] with [method execute]. Arguments are split on spaces, quotes group words ([code]say "hello world"[/code]), and each is converted to [bool], [int], [float] or [String].
+		The singleton has no user interface of its own: connect [signal output] to a [RichTextLabel] and send a [LineEdit]'s text to [method execute] to build one.
+		Built-in commands: [code]help[/code], [code]echo[/code], [code]fps[/code], [code]time_scale[/code], [code]clear[/code] and [code]quit[/code].
+		[codeblock]
+		func _ready():
+			DebugConsole.register_command("god", func(on: bool): player.invincible = on, "god &lt;true|false&gt;")
+		
+		func _on_line_submitted(text):
+			DebugConsole.execute(text)
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="register_command">
+			<return type="void" />
+			<param index="0" name="name" type="String" />
+			<param index="1" name="callable" type="Callable" />
+			<param index="2" name="help" type="String" default="&quot;&quot;" />
+			<param index="3" name="pad_missing_arguments" type="bool" default="false" />
+			<description>
+				Registers [param callable] as the command [param name] (no spaces). [param help] is shown by the [code]help[/code] command. A command's return value, if any, is printed as its output.
+				Script callables may use default arguments. A native callable (one made in C++) cannot, so pass [code]true[/code] for [param pad_missing_arguments] to receive [code]null[/code] for every argument the player left out.
+			</description>
+		</method>
+		<method name="unregister_command">
+			<return type="void" />
+			<param index="0" name="name" type="String" />
+			<description>
+				Removes a command.
+			</description>
+		</method>
+		<method name="has_command" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="name" type="String" />
+			<description>
+				Returns [code]true[/code] if a command with this name exists.
+			</description>
+		</method>
+		<method name="get_command_names" qualifiers="const">
+			<return type="PackedStringArray" />
+			<description>
+				Returns the sorted command names.
+			</description>
+		</method>
+		<method name="execute">
+			<return type="String" />
+			<param index="0" name="line" type="String" />
+			<description>
+				Runs one line of text and returns its output (also emitted through [signal output]). Unknown commands and wrong argument counts produce an error message instead of a crash.
+			</description>
+		</method>
+		<method name="autocomplete" qualifiers="const">
+			<return type="PackedStringArray" />
+			<param index="0" name="prefix" type="String" />
+			<description>
+				Returns the sorted command names that start with [param prefix].
+			</description>
+		</method>
+		<method name="get_history" qualifiers="const">
+			<return type="PackedStringArray" />
+			<description>
+				Returns the most recent executed lines (up to 100, oldest first).
+			</description>
+		</method>
+		<method name="clear_history">
+			<return type="void" />
+			<description>
+				Forgets the executed lines.
+			</description>
+		</method>
+		<method name="print_line">
+			<return type="void" />
+			<param index="0" name="text" type="String" />
+			<description>
+				Emits [signal output] with [param text]; use it from your commands to print several lines.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="output">
+			<param index="0" name="text" type="String" />
+			<description>
+				Emitted for every line of command output.
+			</description>
+		</signal>
+		<signal name="cleared">
+			<description>
+				Emitted by the [code]clear[/code] command; a console UI should empty its log.
+			</description>
+		</signal>
+	</signals>
+</class>

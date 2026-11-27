@@ -1,0 +1,54 @@
+name: VOXEL ENGINE build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  linux-editor:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # Cheap checks first, so a broken algorithm shows up even when the (long) engine build fails.
+      - name: Run standalone algorithm tests
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/t"
+          for t in modules/*/tests_standalone/test_*.cpp; do
+            case "$t" in *html_export*) continue;; esac
+            mod="$(dirname "$(dirname "$t")")"
+            extra=""
+            case "$t" in *unitypackage*) extra="-DHAVE_ZLIB -lz";; esac
+            echo "== $t"
+            g++ -std=c++17 -O1 -I"$mod" -I"$(dirname "$t")" -o "$RUNNER_TEMP/t/test" "$t" $extra || { echo "BUILD FAILED: $t"; exit 1; }
+            (cd "$mod" && "$RUNNER_TEMP/t/test") || { echo "TEST FAILED: $t"; exit 1; }
+          done
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential scons pkg-config libx11-dev libxcursor-dev libxinerama-dev \
+            libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libpulse-dev libudev-dev libxi-dev libxrandr-dev \
+            libwayland-dev libdbus-1-dev
+
+      # -k (keep going) lets SCons finish every independent file after the first error, so one run reports all the
+      # compile errors instead of only the first few. The whole log is uploaded even when the build fails.
+      - name: Build editor
+        shell: bash
+        run: |
+          scons platform=linuxbsd target=editor -k -j"$(nproc)" 2>&1 | tee build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxel-build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxel-editor-linux
+          path: bin/voxel.linuxbsd.editor.x86_64

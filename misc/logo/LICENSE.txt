@@ -1,0 +1,10 @@
+The VOXEL ENGINE logo, icon, boot splash and wordmark in this directory (and the
+copies generated from them elsewhere in the tree) are (c) 2026 ANTISPIRAL.
+
+They may be used to refer to VOXEL ENGINE and projects made with it. Please do not use
+them to suggest that a different engine or fork is VOXEL ENGINE or is endorsed by ANTISPIRAL.
+
+VOXEL ENGINE is based on Godot Engine (https://godotengine.org), (c) 2014-present Godot
+Engine contributors and (c) 2007-2014 Juan Linietsky, Ariel Manzur, licensed under the MIT
+license (see ../../LICENSE.txt). The Godot logo is NOT part of VOXEL ENGINE and has been
+removed from this tree.

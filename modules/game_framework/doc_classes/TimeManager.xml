@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="TimeManager" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Slow motion and hit-stop effects that restore time automatically.
+	</brief_description>
+	<description>
+		Add a [TimeManager] to your scene to scale the engine's time for a short moment. Durations are measured in real time, so a 0.1 second hit-stop lasts 0.1 real seconds regardless of the current time scale, and the node keeps running while the tree is paused. Several effects can overlap; the slowest one wins. When the node leaves the tree the time scale is reset to [code]1.0[/code].
+		[codeblock]
+		@onready var time: TimeManager = $TimeManager
+		
+		func on_hit():
+			time.hit_stop(0.06)
+		
+		func on_boss_death():
+			time.slow_motion(0.25, 1.5, 0.5)
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="slow_motion">
+			<return type="int" />
+			<param index="0" name="scale" type="float" />
+			<param index="1" name="duration" type="float" />
+			<param index="2" name="fade_out" type="float" default="0.15" />
+			<description>
+				Scales time by [param scale] (0 to 1) for [param duration] seconds, easing back to normal during the last [param fade_out] seconds. Returns an effect id, or [code]-1[/code] if [param duration] is not positive.
+			</description>
+		</method>
+		<method name="hit_stop">
+			<return type="int" />
+			<param index="0" name="duration" type="float" />
+			<param index="1" name="scale" type="float" default="0.02" />
+			<description>
+				A very short, abrupt freeze for impacts; no easing. Returns an effect id.
+			</description>
+		</method>
+		<method name="is_effect_active" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns [code]true[/code] while the effect with this id is running.
+			</description>
+		</method>
+		<method name="cancel_effect">
+			<return type="void" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Stops one effect early.
+			</description>
+		</method>
+		<method name="cancel_all_effects">
+			<return type="void" />
+			<description>
+				Stops every running effect.
+			</description>
+		</method>
+		<method name="get_effective_time_scale" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the time scale that is currently applied: [member base_time_scale] times the slowest active effect.
+			</description>
+		</method>
+		<method name="set_base_time_scale">
+			<return type="void" />
+			<param index="0" name="scale" type="float" />
+			<description>
+				Sets [member base_time_scale].
+			</description>
+		</method>
+		<method name="get_base_time_scale" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member base_time_scale].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="base_time_scale" type="float" setter="set_base_time_scale" getter="get_base_time_scale" default="1.0">
+			Time scale used when no effect is active.
+		</member>
+	</members>
+	<signals>
+		<signal name="effect_started">
+			<param index="0" name="id" type="int" />
+			<description>
+				Emitted when an effect begins.
+			</description>
+		</signal>
+		<signal name="effect_finished">
+			<param index="0" name="id" type="int" />
+			<description>
+				Emitted when an effect ends or is cancelled.
+			</description>
+		</signal>
+	</signals>
+</class>

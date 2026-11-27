@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="PerformanceMonitor" inherits="Node" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Measures real frame times and reports averages, percentiles, jitter and spikes.
+	</brief_description>
+	<description>
+		Add a [PerformanceMonitor] to the scene (or get the shared one from [method SimulationController.get_performance_monitor]) to keep a sliding window of recent frame times. Times are measured with the real clock, so pausing the game or changing the time scale does not distort them.
+		A frame is reported as a [b]spike[/b] when it is slower than [member spike_multiplier] times the median of the window [i]and[/i] slower than [member spike_min_ms]. Spikes are only reported after 30 frames of warm-up.
+		While the node is in the tree of a running game it also adds custom monitors to [Performance] under the [code]voxel_engine[/code] category: frame time average, 99th percentile, maximum and jitter, the 1% low FPS and the spike count. They appear in the editor's Debugger &gt; Monitors tab while the game runs.
+		[codeblock]
+		var perf = PerformanceMonitor.new()
+		add_child(perf)
+		perf.spike_detected.connect(func(ms): print("hitch: ", ms, " ms"))
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_frame_stats" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns the statistics of the current window. Keys: [code]frames[/code] (total counted), [code]samples[/code], [code]last_ms[/code], [code]average_ms[/code], [code]min_ms[/code], [code]max_ms[/code], [code]p50_ms[/code], [code]p95_ms[/code], [code]p99_ms[/code], [code]jitter_ms[/code] (standard deviation), [code]fps_average[/code], [code]fps_1_percent_low[/code] and [code]spikes[/code].
+			</description>
+		</method>
+		<method name="get_counters" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns engine counters from [Performance]: [code]fps[/code], [code]process_ms[/code], [code]physics_process_ms[/code], [code]objects[/code], [code]nodes[/code], [code]orphan_nodes[/code], [code]draw_calls[/code] and [code]static_memory_bytes[/code].
+			</description>
+		</method>
+		<method name="get_frame_times_ms" qualifiers="const">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns the window's frame times in milliseconds, oldest first.
+			</description>
+		</method>
+		<method name="get_last_frame_ms" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the most recent frame time in milliseconds.
+			</description>
+		</method>
+		<method name="get_spike_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many spikes were detected since the last [method reset].
+			</description>
+		</method>
+		<method name="reset">
+			<return type="void" />
+			<description>
+				Clears the window and the spike count.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="window_size" type="int" setter="set_window_size" getter="get_window_size" default="300">
+			How many recent frames are kept (10 to 10000).
+		</member>
+		<member name="spike_multiplier" type="float" setter="set_spike_multiplier" getter="get_spike_multiplier" default="2.5">
+			A frame is a spike when it takes more than this many times the median frame time.
+		</member>
+		<member name="spike_min_ms" type="float" setter="set_spike_min_ms" getter="get_spike_min_ms" default="20.0">
+			A frame must also be at least this slow, in milliseconds, to count as a spike. This stops very fast games from flagging tiny hitches.
+		</member>
+		<member name="register_editor_monitors" type="bool" setter="set_register_editor_monitors" getter="get_register_editor_monitors" default="true">
+			If [code]true[/code], the custom monitors are added to [Performance] so the editor can graph them. Only one [PerformanceMonitor] can own them at a time.
+		</member>
+	</members>
+	<signals>
+		<signal name="spike_detected">
+			<param index="0" name="frame_ms" type="float" />
+			<description>
+				Emitted when a frame was a spike. [param frame_ms] is its duration in milliseconds.
+			</description>
+		</signal>
+	</signals>
+</class>

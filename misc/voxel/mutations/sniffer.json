@@ -1,0 +1,222 @@
+[
+ {
+  "name": "glTF magic",
+  "old": "head_has(h, 0, \"glTF\")",
+  "new": "head_has(h, 0, \"glTX\")"
+ },
+ {
+  "name": "FBX binary magic",
+  "old": "\"Kaydara FBX Binary\"",
+  "new": "\"Kaydara FBX Binarz\""
+ },
+ {
+  "name": "FBX ascii needs ext",
+  "old": "head_has(h, 0, \"; FBX \") && ext == \"fbx\"",
+  "new": "head_has(h, 0, \"; FBX \")"
+ },
+ {
+  "name": "UnityFS magic",
+  "old": "head_has(h, 0, \"UnityFS\") ||",
+  "new": "false ||"
+ },
+ {
+  "name": "UnityWeb magic",
+  "old": "head_has(h, 0, \"UnityWeb\") ||",
+  "new": "false ||"
+ },
+ {
+  "name": "VOX magic",
+  "old": "head_has(h, 0, \"VOX \")",
+  "new": "head_has(h, 0, \"VOX!\")"
+ },
+ {
+  "name": "USDC magic",
+  "old": "head_has(h, 0, \"PXR-USDC\")",
+  "new": "head_has(h, 0, \"PXR-USDX\")"
+ },
+ {
+  "name": "uasset magic",
+  "old": "0xC1, 0x83, 0x2A, 0x9E",
+  "new": "0xC1, 0x83, 0x2A, 0x9F"
+ },
+ {
+  "name": "umap vs package",
+  "old": "return describe(ext == \"umap\" ? FormatId::UNREAL_MAP : FormatId::UNREAL_PACKAGE);",
+  "new": "return describe(ext == \"umap\" ? FormatId::UNREAL_PACKAGE : FormatId::UNREAL_MAP);"
+ },
+ {
+  "name": "blend gzip",
+  "old": "h[0] == 0x1F && h[1] == 0x8B) || (h.size() >= 4",
+  "new": "h[0] == 0x1F && h[1] == 0x8C) || (h.size() >= 4"
+ },
+ {
+  "name": "blend zstd",
+  "old": "h[0] == 0x28 && h[1] == 0xB5",
+  "new": "h[0] == 0x28 && h[1] == 0xB6"
+ },
+ {
+  "name": "BLENDER magic",
+  "old": "head_has(h, 0, \"BLENDER\")",
+  "new": "head_has(h, 0, \"BLENDEX\")"
+ },
+ {
+  "name": "pak ext",
+  "old": "if (ext == \"pak\") {",
+  "new": "if (ext == \"pakx\") {"
+ },
+ {
+  "name": "pak version cap",
+  "old": "if (ver == 0 || ver > 32) {",
+  "new": "if (ver == 0 || ver > 3) {"
+ },
+ {
+  "name": "pak version zero",
+  "old": "if (ver == 0 || ver > 32) {",
+  "new": "if (ver > 32) {"
+ },
+ {
+  "name": "pak size bound",
+  "old": "(uint64_t)sz > p_file_size",
+  "new": "false"
+ },
+ {
+  "name": "pak offset bound",
+  "old": "(uint64_t)off > p_file_size",
+  "new": "false"
+ },
+ {
+  "name": "pak tail minimum",
+  "old": "p_tail.size() < 4 + 4 + 8 + 8",
+  "new": "p_tail.size() < 4 + 4 + 8"
+ },
+ {
+  "name": "pak search start",
+  "old": "p_tail.size() - (4 + 4 + 8 + 8) + 1; i-- > 0;",
+  "new": "p_tail.size() - (4 + 4 + 8 + 8); i-- > 0;"
+ },
+ {
+  "name": "pak offset byte order",
+  "old": "off = (off << 8) | p_tail[i + 8 + b];",
+  "new": "off = (off << 8) | p_tail[i + 8 + (7 - b)];"
+ },
+ {
+  "name": "unity yaml marker",
+  "old": "text_has(h, \"unity3d.com\")",
+  "new": "text_has(h, \"unity3d.org\")"
+ },
+ {
+  "name": "unity yaml after BOM",
+  "old": "head_has(h, t0, \"%YAML\")",
+  "new": "head_has(h, 0, \"%YAML\")"
+ },
+ {
+  "name": "meta guid form",
+  "old": "|| head_has(h, t0, \"guid:\"))",
+  "new": "|| false)"
+ },
+ {
+  "name": "unitypackage gzip",
+  "old": "ext == \"unitypackage\" && h.size() >= 2 && h[0] == 0x1F && h[1] == 0x8B",
+  "new": "ext == \"unitypackage\" && h.size() >= 2 && h[0] == 0x1F && h[1] == 0x8C"
+ },
+ {
+  "name": "cs scripts",
+  "old": "if (ext == \"cs\") {",
+  "new": "if (ext == \"css\") {"
+ },
+ {
+  "name": "unity binary asset",
+  "old": "if (!unity_yaml) {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "unity prefab dispatch",
+  "old": "if (ext == \"prefab\") {",
+  "new": "if (ext == \"prefabx\") {"
+ },
+ {
+  "name": "unity material dispatch",
+  "old": "if (ext == \"mat\") {",
+  "new": "if (ext == \"matx\") {"
+ },
+ {
+  "name": "unity scene dispatch",
+  "old": "if (ext == \"unity\") {",
+  "new": "if (ext == \"unityx\") {"
+ },
+ {
+  "name": "collada by content",
+  "old": "ext == \"dae\" || (head_has(h, t0, \"<?xml\") && text_has(h, \"<COLLADA\"))",
+  "new": "ext == \"dae\""
+ },
+ {
+  "name": "stl binary size rule",
+  "old": "84 + count * 50 == p_probe.size",
+  "new": "84 + count * 51 == p_probe.size"
+ },
+ {
+  "name": "stl solid rule",
+  "old": "head_has(h, t0, \"solid\") ? FormatId::STL_ASCII : FormatId::STL_BINARY",
+  "new": "head_has(h, t0, \"solid\") ? FormatId::STL_BINARY : FormatId::STL_ASCII"
+ },
+ {
+  "name": "ply crlf",
+  "old": "|| head_has(h, 0, \"ply\\r\\n\")",
+  "new": "|| false"
+ },
+ {
+  "name": "usda marker",
+  "old": "head_has(h, t0, \"#usda\")",
+  "new": "head_has(h, t0, \"#usdb\")"
+ },
+ {
+  "name": "3ds magic",
+  "old": "h[0] == 0x4D && h[1] == 0x4D",
+  "new": "h[0] == 0x4D && h[1] == 0x4E"
+ },
+ {
+  "name": "maya mb",
+  "old": "ext == \"ma\" || ext == \"mb\"",
+  "new": "ext == \"ma\""
+ },
+ {
+  "name": "image ktx2",
+  "old": "|| ext == \"ktx2\") {",
+  "new": "|| false) {"
+ },
+ {
+  "name": "audio mp3",
+  "old": "ext == \"wav\" || ext == \"ogg\" || ext == \"mp3\"",
+  "new": "ext == \"wav\" || ext == \"ogg\""
+ },
+ {
+  "name": "utoc magic",
+  "old": "if (ext == \"utoc\" || head_has(h, 0, \"-==--==--==--==-\")) {",
+  "new": "if (ext == \"utoc\") {"
+ },
+ {
+  "name": "unity ext list",
+  "old": "\"physicmaterial\"",
+  "new": "\"physicmaterialx\""
+ },
+ {
+  "name": "unity ext shadergraph",
+  "old": "\"shadergraph\"",
+  "new": "\"shadergraphx\""
+ },
+ {
+  "name": "support name",
+  "old": "return \"Needs tool\";",
+  "new": "return \"Needs\";"
+ },
+ {
+  "name": "uasset bad advice unsupported",
+  "old": "bad.support = SupportLevel::UNSUPPORTED;",
+  "new": "bad.support = SupportLevel::INSPECT_ONLY;"
+ },
+ {
+  "name": "uexp companion",
+  "old": "ext == \"uexp\" || ext == \"ubulk\" || ext == \"uptnl\"",
+  "new": "ext == \"uexp\" || ext == \"ubulk\""
+ }
+]

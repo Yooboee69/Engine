@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CutsceneClip" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		One block on a cutscene timeline: an animation, a subtitle, a sound, a camera cut or a method call.
+	</brief_description>
+	<description>
+		A [CutsceneClip] sits on a numbered [member track] from [member start] for [member duration] seconds. Its [member kind] decides what it does and which properties apply; the inspector only shows the ones that matter for the kind.
+		Clips on the same track never overlap; [CutsceneTimeline] keeps them apart when you add or move them.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_end" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member start] plus [member duration].
+			</description>
+		</method>
+		<method name="get_display_label" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns [member label], or a sensible default for the clip's kind (the property name, the first line of the text, the audio file name, ...).
+			</description>
+		</method>
+		<method name="set_kind">
+			<return type="void" />
+			<param index="0" name="kind" type="int" />
+			<description>
+				Sets [member kind].
+			</description>
+		</method>
+		<method name="get_kind" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns [member kind].
+			</description>
+		</method>
+		<method name="set_label">
+			<return type="void" />
+			<param index="0" name="label" type="String" />
+			<description>
+				Sets [member label].
+			</description>
+		</method>
+		<method name="get_label" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns [member label].
+			</description>
+		</method>
+		<method name="set_track">
+			<return type="void" />
+			<param index="0" name="track" type="int" />
+			<description>
+				Sets [member track].
+			</description>
+		</method>
+		<method name="get_track" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns [member track].
+			</description>
+		</method>
+		<method name="set_start">
+			<return type="void" />
+			<param index="0" name="start" type="float" />
+			<description>
+				Sets [member start].
+			</description>
+		</method>
+		<method name="get_start" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member start].
+			</description>
+		</method>
+		<method name="set_duration">
+			<return type="void" />
+			<param index="0" name="duration" type="float" />
+			<description>
+				Sets [member duration] (at least 0.05).
+			</description>
+		</method>
+		<method name="get_duration" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member duration].
+			</description>
+		</method>
+		<method name="set_target">
+			<return type="void" />
+			<param index="0" name="target" type="NodePath" />
+			<description>
+				Sets [member target].
+			</description>
+		</method>
+		<method name="get_target" qualifiers="const">
+			<return type="NodePath" />
+			<description>
+				Returns [member target].
+			</description>
+		</method>
+		<method name="set_property_name">
+			<return type="void" />
+			<param index="0" name="property" type="StringName" />
+			<description>
+				Sets [member property_name].
+			</description>
+		</method>
+		<method name="get_property_name" qualifiers="const">
+			<return type="StringName" />
+			<description>
+				Returns [member property_name].
+			</description>
+		</method>
+		<method name="set_from_value">
+			<return type="void" />
+			<param index="0" name="value" type="Variant" />
+			<description>
+				Sets [member from_value].
+			</description>
+		</method>
+		<method name="get_from_value" qualifiers="const">
+			<return type="Variant" />
+			<description>
+				Returns [member from_value].
+			</description>
+		</method>
+		<method name="set_to_value">
+			<return type="void" />
+			<param index="0" name="value" type="Variant" />
+			<description>
+				Sets [member to_value].
+			</description>
+		</method>
+		<method name="get_to_value" qualifiers="const">
+			<return type="Variant" />
+			<description>
+				Returns [member to_value].
+			</description>
+		</method>
+		<method name="set_easing">
+			<return type="void" />
+			<param index="0" name="easing" type="int" />
+			<description>
+				Sets [member easing].
+			</description>
+		</method>
+		<method name="get_easing" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns [member easing].
+			</description>
+		</method>
+		<method name="set_text">
+			<return type="void" />
+			<param index="0" name="text" type="String" />
+			<description>
+				Sets [member text].
+			</description>
+		</method>
+		<method name="get_text" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns [member text].
+			</description>
+		</method>
+		<method name="set_audio">
+			<return type="void" />
+			<param index="0" name="audio" type="AudioStream" />
+			<description>
+				Sets [member audio].
+			</description>
+		</method>
+		<method name="get_audio" qualifiers="const">
+			<return type="AudioStream" />
+			<description>
+				Returns [member audio].
+			</description>
+		</method>
+		<method name="set_audio_offset">
+			<return type="void" />
+			<param index="0" name="offset" type="float" />
+			<description>
+				Sets [member audio_offset].
+			</description>
+		</method>
+		<method name="get_audio_offset" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns [member audio_offset].
+			</description>
+		</method>
+		<method name="set_method">
+			<return type="void" />
+			<param index="0" name="method" type="StringName" />
+			<description>
+				Sets [member method].
+			</description>
+		</method>
+		<method name="get_method" qualifiers="const">
+			<return type="StringName" />
+			<description>
+				Returns [member method].
+			</description>
+		</method>
+		<method name="set_args">
+			<return type="void" />
+			<param index="0" name="args" type="Array" />
+			<description>
+				Sets [member args].
+			</description>
+		</method>
+		<method name="get_args" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns [member args].
+			</description>
+		</method>
+		<method name="set_animation_name">
+			<return type="void" />
+			<param index="0" name="name" type="StringName" />
+			<description>
+				Sets [member animation_name].
+			</description>
+		</method>
+		<method name="get_animation_name" qualifiers="const">
+			<return type="StringName" />
+			<description>
+				Returns [member animation_name].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="kind" type="int" setter="set_kind" getter="get_kind" enum="CutsceneClip.Kind" default="0">
+			What the clip does.
+		</member>
+		<member name="label" type="String" setter="set_label" getter="get_label" default="&quot;&quot;">
+			Text shown on the clip in the timeline. Empty uses an automatic label.
+		</member>
+		<member name="track" type="int" setter="set_track" getter="get_track" default="0">
+			Row of the timeline (0 is the top row). Clips on one track cannot overlap.
+		</member>
+		<member name="start" type="float" setter="set_start" getter="get_start" default="0.0">
+			Time in seconds when the clip begins.
+		</member>
+		<member name="duration" type="float" setter="set_duration" getter="get_duration" default="1.0">
+			Length of the clip in seconds (at least 0.05).
+		</member>
+		<member name="target" type="NodePath" setter="set_target" getter="get_target" default="NodePath(&quot;&quot;)">
+			Node the clip acts on, relative to the [member CutscenePlayer.root_path] node.
+		</member>
+		<member name="property_name" type="StringName" setter="set_property_name" getter="get_property_name" default="&amp;&quot;&quot;">
+			[constant KIND_PROPERTY]: the property to animate, e.g. [code]position[/code], [code]modulate:a[/code] or [code]rotation_degrees:y[/code]. [constant KIND_TEXT]: the property that receives the text; empty means [code]text[/code].
+		</member>
+		<member name="from_value" type="Variant" setter="set_from_value" getter="get_from_value">
+			[constant KIND_PROPERTY]: value at the start of the clip. Must be set together with [member to_value] and have a type that can be interpolated (number, vector, color, ...).
+		</member>
+		<member name="to_value" type="Variant" setter="set_to_value" getter="get_to_value">
+			[constant KIND_PROPERTY]: value at the end of the clip. It stays after the clip ends.
+		</member>
+		<member name="easing" type="int" setter="set_easing" getter="get_easing" enum="CutsceneClip.Easing" default="3">
+			[constant KIND_PROPERTY]: how the value moves from start to end.
+		</member>
+		<member name="text" type="String" setter="set_text" getter="get_text" default="&quot;&quot;">
+			[constant KIND_TEXT]: the subtitle. It is set on [member target] when the clip starts and cleared when it ends.
+		</member>
+		<member name="audio" type="AudioStream" setter="set_audio" getter="get_audio">
+			[constant KIND_AUDIO]: the sound to play on the [AudioStreamPlayer] at [member target].
+		</member>
+		<member name="audio_offset" type="float" setter="set_audio_offset" getter="get_audio_offset" default="0.0">
+			[constant KIND_AUDIO]: seconds to skip at the beginning of the sound. Trimming the front of an audio clip in the studio adjusts this for you.
+		</member>
+		<member name="method" type="StringName" setter="set_method" getter="get_method" default="&amp;&quot;&quot;">
+			[constant KIND_CALL]: the method to call on [member target] when the clip starts.
+		</member>
+		<member name="args" type="Array" setter="set_args" getter="get_args" default="[]">
+			[constant KIND_CALL]: arguments passed to [member method].
+		</member>
+		<member name="animation_name" type="StringName" setter="set_animation_name" getter="get_animation_name" default="&amp;&quot;&quot;">
+			[constant KIND_ANIMATION]: the animation an [AnimationPlayer] at [member target] should play when the clip starts.
+		</member>
+	</members>
+	<constants>
+		<constant name="KIND_PROPERTY" value="0" enum="Kind">
+			Smoothly changes a property of [member target] from [member from_value] to [member to_value]. Use it to move, rotate, scale, fade or recolor.
+		</constant>
+		<constant name="KIND_TEXT" value="1" enum="Kind">
+			Shows [member text] (a subtitle) by setting a property of [member target], usually a [Label], while the clip lasts.
+		</constant>
+		<constant name="KIND_AUDIO" value="2" enum="Kind">
+			Plays [member audio] on the [AudioStreamPlayer] at [member target].
+		</constant>
+		<constant name="KIND_CAMERA_CUT" value="3" enum="Kind">
+			Calls [code]make_current()[/code] on the [Camera3D] or [Camera2D] at [member target], switching the active camera.
+		</constant>
+		<constant name="KIND_CALL" value="4" enum="Kind">
+			Calls [member method] on [member target] with [member args].
+		</constant>
+		<constant name="KIND_ANIMATION" value="5" enum="Kind">
+			Tells the [AnimationPlayer] at [member target] to play [member animation_name].
+		</constant>
+		<constant name="EASING_LINEAR" value="0" enum="Easing">
+			Constant speed.
+		</constant>
+		<constant name="EASING_IN" value="1" enum="Easing">
+			Starts slowly and speeds up.
+		</constant>
+		<constant name="EASING_OUT" value="2" enum="Easing">
+			Starts fast and slows down at the end.
+		</constant>
+		<constant name="EASING_IN_OUT" value="3" enum="Easing">
+			Slow at both ends, fast in the middle.
+		</constant>
+	</constants>
+</class>

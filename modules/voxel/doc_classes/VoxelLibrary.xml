@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VoxelLibrary" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A palette of block types used by [VoxelWorld].
+	</brief_description>
+	<description>
+		Maps block ids to their name, color, collision and transparency behavior. Block id [code]0[/code] is always air. Ids go up to 255.
+		Use [method create_default] to get a ready-made palette (air, grass, dirt, stone, sand, water, wood, leaves, snow, bedrock, cobble, brick, glass) or define your own blocks with [method define_block].
+		[codeblock]
+		var lib = VoxelLibrary.new()
+		lib.define_block(1, "grass", Color(0.36, 0.62, 0.25))
+		lib.define_block(2, "ice", Color(0.7, 0.9, 1.0, 0.6), true, true)
+		[/codeblock]
+		The terrain generator looks blocks up by name ([code]grass[/code], [code]dirt[/code], [code]stone[/code], [code]sand[/code], [code]water[/code], [code]snow[/code], [code]bedrock[/code]); if a name is missing it falls back to the default numbering.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="define_block">
+			<return type="void" />
+			<param index="0" name="id" type="int" />
+			<param index="1" name="name" type="String" />
+			<param index="2" name="color" type="Color" />
+			<param index="3" name="solid" type="bool" default="true" />
+			<param index="4" name="transparent" type="bool" default="false" />
+			<description>
+				Defines or replaces block [param id] (1-255). Transparent blocks are rendered in a separate alpha-blended surface and do not hide the faces of neighboring blocks. Non-solid blocks (like water) get no collision and are skipped by [method VoxelWorld.raycast].
+			</description>
+		</method>
+		<method name="set_block_tiles">
+			<return type="void" />
+			<param index="0" name="id" type="int" />
+			<param index="1" name="top" type="Vector2i" />
+			<param index="2" name="bottom" type="Vector2i" />
+			<param index="3" name="side" type="Vector2i" />
+			<description>
+				Sets the atlas tile (column, row) used for the top, bottom and side faces of block [param id]. Only used when [member atlas] is set. Use [code]Vector2i(-1, -1)[/code] for no tile.
+			</description>
+		</method>
+		<method name="get_block_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the highest defined block id plus one (the size of the id range, including air).
+			</description>
+		</method>
+		<method name="has_block" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns [code]true[/code] if block [param id] is defined.
+			</description>
+		</method>
+		<method name="get_block_name" qualifiers="const">
+			<return type="String" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns the name of block [param id].
+			</description>
+		</method>
+		<method name="get_block_color" qualifiers="const">
+			<return type="Color" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns the color of block [param id].
+			</description>
+		</method>
+		<method name="is_block_solid" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns [code]true[/code] if block [param id] has collision.
+			</description>
+		</method>
+		<method name="is_block_transparent" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="id" type="int" />
+			<description>
+				Returns [code]true[/code] if block [param id] is rendered as transparent.
+			</description>
+		</method>
+		<method name="find_block" qualifiers="const">
+			<return type="int" />
+			<param index="0" name="name" type="String" />
+			<description>
+				Returns the id of the block called [param name], or [code]-1[/code] if there is none.
+			</description>
+		</method>
+		<method name="create_default" qualifiers="static">
+			<return type="VoxelLibrary" />
+			<description>
+				Returns a new library with 12 common blocks: 1 grass, 2 dirt, 3 stone, 4 sand, 5 water, 6 wood, 7 leaves, 8 snow, 9 bedrock, 10 cobble, 11 brick, 12 glass.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="atlas" type="Texture2D" setter="set_atlas" getter="get_atlas">
+			Optional texture atlas. When set, block faces use the tiles from [method set_block_tiles] and the default material shows this texture (nearest filtering).
+		</member>
+		<member name="atlas_columns" type="int" setter="set_atlas_columns" getter="get_atlas_columns" default="1">
+			Number of tile columns in [member atlas].
+		</member>
+		<member name="atlas_rows" type="int" setter="set_atlas_rows" getter="get_atlas_rows" default="1">
+			Number of tile rows in [member atlas].
+		</member>
+	</members>
+</class>

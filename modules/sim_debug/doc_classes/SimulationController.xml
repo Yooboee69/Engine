@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SimulationController" inherits="Object" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Pause, frame-step and slow down a running game, and reach the other debugging tools.
+	</brief_description>
+	<description>
+		[SimulationController] is available as a singleton. It controls the running game for debugging: pause, advance a paused game frame by frame, change the time scale, and show a performance overlay. It also creates and owns a [PerformanceMonitor], an [InputRecorder], a [RewindRecorder] and a [DebugOverlay] on demand, so one call gets you all of them.
+		It only works in a running game. Inside the editor it does nothing.
+		[b]Startup:[/b] set the project setting [code]debug/voxel_engine/overlay[/code] to [b]Hotkeys Only[/b] or [b]Always Visible[/b] to have the tools ready from the first frame of a debug build. The default is [b]Off[/b], and exported release builds never start the tools by themselves. Calling [method ensure_runtime] or any getter below starts them by hand.
+		[b]Default keys[/b] (change them on the [DebugOverlay]): F3 shows or hides the overlay, F6 pauses, F7 advances one frame while paused, F8 cycles the time scale through 0.1, 0.25, 0.5, 1, 2 and 4, and [code][[/code] and [code]][/code] move through rewind history (hold Shift for ten at a time).
+		[b]Time scale:[/b] this changes [member Engine.time_scale], the same value the [code]time_scale[/code] console command and [TimeManager] use. Do not run effects that set it at the same time unless you want them to fight.
+		[b]Console:[/b] if the [DebugConsole] singleton exists, the commands [code]pause[/code], [code]step[/code], [code]slowmo[/code], [code]overlay[/code], [code]perf[/code], [code]record[/code], [code]stop_record[/code], [code]replay[/code], [code]save_replay[/code], [code]load_replay[/code], [code]watch[/code], [code]scrub[/code], [code]go_live[/code] and [code]resume_here[/code] are added when the tools start.
+		[codeblock]
+		func _ready():
+			SimulationController.set_overlay_visible(true)
+			var rewind = SimulationController.get_rewind_recorder()
+			rewind.watch_node($Player, "global_position")
+		
+		func _input(event):
+			if event.is_action_pressed("debug_freeze"):
+				SimulationController.toggle_pause()
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="ensure_runtime">
+			<return type="void" />
+			<description>
+				Creates the debugging tools (performance monitor, input recorder, rewind recorder and overlay) if they do not exist yet and registers the console commands. The overlay starts hidden. Safe to call repeatedly.
+			</description>
+		</method>
+		<method name="set_paused">
+			<return type="void" />
+			<param index="0" name="paused" type="bool" />
+			<description>
+				Pauses or resumes the whole scene tree. Cancels a step that is in progress. Nodes whose process mode is [constant Node.PROCESS_MODE_ALWAYS] keep running.
+			</description>
+		</method>
+		<method name="is_paused" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if the scene tree is paused.
+			</description>
+		</method>
+		<method name="toggle_pause">
+			<return type="void" />
+			<description>
+				Pauses a running game or resumes a paused one.
+			</description>
+		</method>
+		<method name="step_frames">
+			<return type="void" />
+			<param index="0" name="count" type="int" default="1" />
+			<description>
+				Pauses the game if needed, lets [param count] rendered frames run, then pauses again and emits [signal step_finished]. A rendered frame can contain zero, one or several physics ticks depending on the frame rate.
+			</description>
+		</method>
+		<method name="is_stepping" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while a [method step_frames] request is still running.
+			</description>
+		</method>
+		<method name="cycle_time_scale">
+			<return type="void" />
+			<description>
+				Moves to the next preset (0.1, 0.25, 0.5, 1, 2, 4). After 4 it wraps around to 0.1.
+			</description>
+		</method>
+		<method name="get_performance_monitor">
+			<return type="PerformanceMonitor" />
+			<description>
+				Returns the shared [PerformanceMonitor], starting the tools first if needed.
+			</description>
+		</method>
+		<method name="get_input_recorder">
+			<return type="InputRecorder" />
+			<description>
+				Returns the shared [InputRecorder], starting the tools first if needed.
+			</description>
+		</method>
+		<method name="get_rewind_recorder">
+			<return type="RewindRecorder" />
+			<description>
+				Returns the shared [RewindRecorder], starting the tools first if needed.
+			</description>
+		</method>
+		<method name="get_overlay">
+			<return type="DebugOverlay" />
+			<description>
+				Returns the shared [DebugOverlay], starting the tools first if needed.
+			</description>
+		</method>
+		<method name="set_overlay_visible">
+			<return type="void" />
+			<param index="0" name="visible" type="bool" />
+			<description>
+				Shows or hides the overlay. Its hotkeys keep working while it is hidden.
+			</description>
+		</method>
+		<method name="is_overlay_visible">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if the overlay is visible.
+			</description>
+		</method>
+		<method name="get_status">
+			<return type="Dictionary" />
+			<description>
+				Returns a summary with the keys [code]paused[/code], [code]stepping[/code], [code]time_scale[/code] and [code]runtime_tools_active[/code], plus [code]frame_stats[/code], [code]input_state[/code], [code]input_events[/code], [code]rewind_snapshots[/code] and [code]rewind_scrub_index[/code] once the matching tool exists.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="paused_changed">
+			<param index="0" name="paused" type="bool" />
+			<description>
+				Emitted when the pause state changes through this class.
+			</description>
+		</signal>
+		<signal name="time_scale_changed">
+			<param index="0" name="scale" type="float" />
+			<description>
+				Emitted when [method set_time_scale] changes the time scale.
+			</description>
+		</signal>
+		<signal name="step_finished">
+			<description>
+				Emitted when a [method step_frames] request has finished and the game is paused again.
+			</description>
+		</signal>
+	</signals>
+</class>

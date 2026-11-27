@@ -1,0 +1,107 @@
+[
+ {
+  "name": "comment needs preceding space",
+  "old": "c == '#' && (i == 0 || is_space(s[i - 1]))",
+  "new": "c == '#'"
+ },
+ {
+  "name": "single-quote doubled quote",
+  "old": "if (p + 1 < s.size() && s[p + 1] == '\\'') {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "escape \\n wrong",
+  "old": "r_out.push_back('\\n');",
+  "new": "r_out.push_back(' ');"
+ },
+ {
+  "name": "\\u digit count",
+  "old": "const int digits = e == 'x' ? 2 : (e == 'u' ? 4 : 8);",
+  "new": "const int digits = e == 'x' ? 2 : (e == 'u' ? 2 : 8);"
+ },
+ {
+  "name": "key colon must be followed by space",
+  "old": "(i + 1 == s.size() || is_space(s[i + 1])) && i > 0",
+  "new": "true && i > 0"
+ },
+ {
+  "name": "seq dash needs space",
+  "old": "(s.size() == 1 || is_space(s[1]))",
+  "new": "true"
+ },
+ {
+  "name": "seq item map indent",
+  "old": "lines[i].indent = p_indent + (int)d;",
+  "new": "lines[i].indent = p_indent;"
+ },
+ {
+  "name": "class id offset",
+  "old": "header.c_str() + p + 3, nullptr, 10)",
+  "new": "header.c_str() + p + 2, nullptr, 10)"
+ },
+ {
+  "name": "file id truncated",
+  "old": "d.doc.file_id = (int64_t)std::strtoll(",
+  "new": "d.doc.file_id = (int)std::strtoll("
+ },
+ {
+  "name": "stripped flag lost",
+  "old": "d.doc.stripped = header.find(\"stripped\") != std::string::npos;",
+  "new": "d.doc.stripped = false;"
+ },
+ {
+  "name": "boolean 1 not true",
+  "old": "if (scalar == \"1\" || scalar == \"true\" || scalar == \"True\") {",
+  "new": "if (scalar == \"true\" || scalar == \"True\") {"
+ },
+ {
+  "name": "integer base",
+  "old": "const long long v = std::strtoll(scalar.c_str(), &end, 10);",
+  "new": "const long long v = std::strtoll(scalar.c_str(), &end, 8);"
+ },
+ {
+  "name": "seq at key indent ignored",
+  "old": "} else if (i < lines.size() && lines[i].indent == p_indent && is_seq_item(lines[i].text)) {",
+  "new": "} else if (false) {"
+ },
+ {
+  "name": "plain scalar folding off",
+  "old": "while (i < lines.size() && lines[i].indent > p_parent_indent && !is_seq_item(lines[i].text)) {",
+  "new": "while (false) {"
+ },
+ {
+  "name": "literal block newline",
+  "old": "text += literal ? \"\\n\" : \" \";",
+  "new": "text += \" \";"
+ },
+ {
+  "name": "depth limit removed",
+  "old": "static const int MAX_DEPTH = 96;",
+  "new": "static const int MAX_DEPTH = 100000000;"
+ },
+ {
+  "name": "flow stray closer guard does not advance",
+  "old": "a.values.pop_back();",
+  "new": "a.values.pop_back(); p--;"
+ },
+ {
+  "name": "flow balance check",
+  "old": "return depth <= 0 && !in_single && !in_double;",
+  "new": "return true;"
+ },
+ {
+  "name": "error list uncapped",
+  "old": "errors->size() < 200",
+  "new": "errors->size() < 2000000"
+ },
+ {
+  "name": "directive lines not skipped",
+  "old": "if (!line.empty() && line[0] == '%') {",
+  "new": "if (false) {"
+ },
+ {
+  "name": "quoted key support",
+  "old": "if (s[0] == '\"' || s[0] == '\\'') {\n\t\tsize_t p = 0;\n\t\tstd::string tmp;",
+  "new": "if (false) {\n\t\tsize_t p = 0;\n\t\tstd::string tmp;"
+ }
+]

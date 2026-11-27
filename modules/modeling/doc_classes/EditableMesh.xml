@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="EditableMesh" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A polygon mesh you can model with in code: subdivide, extrude, inset, bend, twist, taper and more.
+	</brief_description>
+	<description>
+		[EditableMesh] stores a mesh as polygons (triangles, quads or larger faces) and offers Blender-style modeling operations. Call [method to_array_mesh] to get a regular [ArrayMesh] for a [MeshInstance3D]; it also generates UV coordinates (a box-projected atlas, see [method to_array_mesh]) so the result can be painted with [MeshPainter].
+		Faces are wound counter-clockwise when seen from outside. Operations that take face indices use the indices returned by [method select_faces_by_normal] and [method select_all_faces]; indices change after operations that add or remove faces, so select again after each operation.
+		[b]Curving a cube:[/b] [method subdivide] applies Catmull-Clark subdivision, which rounds every sharp edge. One level softens a cube, three levels make it nearly spherical. To curve a mesh instead, use [method bend], [method twist] or [method taper] (more segments give a smoother result, so subdivide or use a plane/cylinder with many cells first).
+		[codeblock]
+		var m = EditableMesh.create_cube(Vector3(2, 2, 2))
+		m.subdivide(2)                      # rounded cube
+		$MeshInstance3D.mesh = m.to_array_mesh(180.0)
+		
+		var plank = EditableMesh.create_plane(Vector2(4, 1), Vector2i(16, 1))
+		plank.bend(0, 1, 90.0)               # curl a flat strip into a quarter circle
+		
+		var box = EditableMesh.create_cube()
+		var top = box.select_faces_by_normal(Vector3.UP)
+		box.inset_faces(top, 0.2)
+		box.extrude_faces(top, -0.3)         # a recessed panel
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="create_cube" qualifiers="static">
+			<return type="EditableMesh" />
+			<param index="0" name="size" type="Vector3" default="Vector3(1, 1, 1)" />
+			<description>
+				Creates a box centered on the origin.
+			</description>
+		</method>
+		<method name="create_plane" qualifiers="static">
+			<return type="EditableMesh" />
+			<param index="0" name="size" type="Vector2" default="Vector2(1, 1)" />
+			<param index="1" name="cells" type="Vector2i" default="Vector2i(1, 1)" />
+			<description>
+				Creates a flat grid in the XZ plane facing up. [param cells] is the number of quads along X and Z (1 to 512). More cells are needed for smooth bends.
+			</description>
+		</method>
+		<method name="create_cylinder" qualifiers="static">
+			<return type="EditableMesh" />
+			<param index="0" name="radius" type="float" default="0.5" />
+			<param index="1" name="height" type="float" default="1.0" />
+			<param index="2" name="segments" type="int" default="16" />
+			<param index="3" name="caps" type="bool" default="true" />
+			<description>
+				Creates a cylinder along the Y axis. [param segments] is clamped to 3-512.
+			</description>
+		</method>
+		<method name="create_sphere" qualifiers="static">
+			<return type="EditableMesh" />
+			<param index="0" name="radius" type="float" default="0.5" />
+			<param index="1" name="rings" type="int" default="8" />
+			<param index="2" name="segments" type="int" default="16" />
+			<description>
+				Creates a UV sphere with triangle poles.
+			</description>
+		</method>
+		<method name="get_vertex_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of vertices.
+			</description>
+		</method>
+		<method name="get_face_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of faces.
+			</description>
+		</method>
+		<method name="get_face_center" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="face" type="int" />
+			<description>
+				Returns the average position of the face's vertices.
+			</description>
+		</method>
+		<method name="get_face_normal" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="face" type="int" />
+			<description>
+				Returns the unit normal of the face.
+			</description>
+		</method>
+		<method name="select_faces_by_normal" qualifiers="const">
+			<return type="PackedInt32Array" />
+			<param index="0" name="direction" type="Vector3" />
+			<param index="1" name="tolerance_degrees" type="float" default="10.0" />
+			<description>
+				Returns the faces whose normal is within [param tolerance_degrees] of [param direction]. [code]Vector3.UP[/code] selects the top of a box.
+			</description>
+		</method>
+		<method name="select_all_faces" qualifiers="const">
+			<return type="PackedInt32Array" />
+			<description>
+				Returns every face index.
+			</description>
+		</method>
+		<method name="subdivide">
+			<return type="void" />
+			<param index="0" name="levels" type="int" default="1" />
+			<description>
+				Applies Catmull-Clark subdivision [param levels] times (0-6). Every face becomes quads and the shape is smoothed and slightly shrunk; open edges follow the standard boundary rules. Fails if the result would exceed 4 million faces.
+			</description>
+		</method>
+		<method name="extrude_faces">
+			<return type="void" />
+			<param index="0" name="faces" type="PackedInt32Array" />
+			<param index="1" name="distance" type="float" />
+			<description>
+				Pushes the selected faces out along their normals by [param distance] and joins them to the rest of the mesh with side walls. Negative distances extrude inward.
+			</description>
+		</method>
+		<method name="inset_faces">
+			<return type="void" />
+			<param index="0" name="faces" type="PackedInt32Array" />
+			<param index="1" name="amount" type="float" />
+			<description>
+				Shrinks each selected face toward its center ([param amount] from 0 to 0.95) and fills the gap with a ring of quads. Combine with [method extrude_faces] to make panels and windows.
+			</description>
+		</method>
+		<method name="delete_faces">
+			<return type="void" />
+			<param index="0" name="faces" type="PackedInt32Array" />
+			<description>
+				Removes the faces and any vertices that are no longer used.
+			</description>
+		</method>
+		<method name="flip_normals">
+			<return type="void" />
+			<description>
+				Reverses the winding of every face, turning the mesh inside out.
+			</description>
+		</method>
+		<method name="merge_by_distance">
+			<return type="int" />
+			<param index="0" name="distance" type="float" default="0.0001" />
+			<description>
+				Welds vertices closer than [param distance] and drops faces that collapse. Returns how many vertices were removed.
+			</description>
+		</method>
+		<method name="mirror">
+			<return type="void" />
+			<param index="0" name="axis" type="int" />
+			<param index="1" name="weld_distance" type="float" default="0.0001" />
+			<description>
+				Adds a mirrored copy across the plane through the origin and welds the seam. [code]0[/code] is X, [code]1[/code] is Y, [code]2[/code] is Z.
+			</description>
+		</method>
+		<method name="bend">
+			<return type="void" />
+			<param index="0" name="axis" type="int" />
+			<param index="1" name="bend_axis" type="int" />
+			<param index="2" name="angle_degrees" type="float" />
+			<description>
+				Bends the mesh along [param axis] toward [param bend_axis] so the whole length turns through [param angle_degrees]. The length along the axis is preserved. [code]0[/code] is X, [code]1[/code] is Y, [code]2[/code] is Z.
+			</description>
+		</method>
+		<method name="twist">
+			<return type="void" />
+			<param index="0" name="axis" type="int" />
+			<param index="1" name="angle_degrees" type="float" />
+			<description>
+				Rotates slices of the mesh around [param axis], spreading [param angle_degrees] over its full length. [code]0[/code] is X, [code]1[/code] is Y, [code]2[/code] is Z.
+			</description>
+		</method>
+		<method name="taper">
+			<return type="void" />
+			<param index="0" name="axis" type="int" />
+			<param index="1" name="scale_min" type="float" />
+			<param index="2" name="scale_max" type="float" />
+			<description>
+				Scales the cross-section perpendicular to [param axis], from [param scale_min] at the low end to [param scale_max] at the high end.
+			</description>
+		</method>
+		<method name="inflate">
+			<return type="void" />
+			<param index="0" name="amount" type="float" />
+			<description>
+				Moves every vertex along its normal by [param amount].
+			</description>
+		</method>
+		<method name="smooth">
+			<return type="void" />
+			<param index="0" name="iterations" type="int" default="1" />
+			<param index="1" name="factor" type="float" default="0.5" />
+			<description>
+				Relaxes the mesh by moving each vertex [param factor] (0-1) of the way toward the average of its neighbors, [param iterations] times.
+			</description>
+		</method>
+		<method name="transform">
+			<return type="void" />
+			<param index="0" name="transform" type="Transform3D" />
+			<description>
+				Applies [param transform] to every vertex. A mirroring transform also flips the winding.
+			</description>
+		</method>
+		<method name="to_array_mesh" qualifiers="const">
+			<return type="ArrayMesh" />
+			<param index="0" name="smooth_angle_degrees" type="float" default="40.0" />
+			<description>
+				Builds a renderable [ArrayMesh] with normals and UVs. [param smooth_angle_degrees] controls shading: [code]0[/code] is flat, [code]180[/code] fully smooth, and values in between smooth only edges flatter than that angle (auto-smooth). UVs are a box atlas: each face is projected along its dominant axis into one of six cells of a 3x2 grid, so differently oriented faces never share texture pixels.
+			</description>
+		</method>
+		<method name="set_vertices">
+			<return type="void" />
+			<param index="0" name="vertices" type="PackedVector3Array" />
+			<description>
+				Replaces the vertex positions. Used for saving; faces must be set afterwards.
+			</description>
+		</method>
+		<method name="get_vertices" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns the vertex positions.
+			</description>
+		</method>
+		<method name="set_face_sizes">
+			<return type="void" />
+			<param index="0" name="sizes" type="PackedInt32Array" />
+			<description>
+				Sets how many corners each face has. Used for saving.
+			</description>
+		</method>
+		<method name="get_face_sizes" qualifiers="const">
+			<return type="PackedInt32Array" />
+			<description>
+				Returns how many corners each face has.
+			</description>
+		</method>
+		<method name="set_face_indices">
+			<return type="void" />
+			<param index="0" name="indices" type="PackedInt32Array" />
+			<description>
+				Sets the vertex index of every corner of every face, face after face. Must follow [method set_face_sizes].
+			</description>
+		</method>
+		<method name="get_face_indices" qualifiers="const">
+			<return type="PackedInt32Array" />
+			<description>
+				Returns the vertex index of every corner, face after face.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="vertices" type="PackedVector3Array" setter="set_vertices" getter="get_vertices" default="PackedVector3Array()">
+			Vertex positions (stored with the resource).
+		</member>
+		<member name="face_sizes" type="PackedInt32Array" setter="set_face_sizes" getter="get_face_sizes" default="PackedInt32Array()">
+			Corner count of each face (stored with the resource).
+		</member>
+		<member name="face_indices" type="PackedInt32Array" setter="set_face_indices" getter="get_face_indices" default="PackedInt32Array()">
+			Vertex index of each face corner (stored with the resource).
+		</member>
+	</members>
+</class>

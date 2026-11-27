@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CutsceneTimeline" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A set of clips on tracks that makes up a cutscene, with video-editor style editing operations.
+	</brief_description>
+	<description>
+		A [CutsceneTimeline] holds [CutsceneClip]s. The editing methods ([method move_clip], [method trim_clip_start], [method trim_clip_end], [method split_clip], [method duplicate_clip], [method ripple_delete_clip]) follow the rules of a video editor: clips snap to each other, to the playhead and to the start, never overlap on a track, and never become shorter than 0.05 seconds. The Cutscene screen of the editor is built on these methods.
+		[method compile] turns the timeline into a regular [Animation]. [CutscenePlayer] does this for you.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_clip">
+			<return type="int" />
+			<param index="0" name="clip" type="CutsceneClip" />
+			<description>
+				Adds a clip, sliding it to the nearest free time on its track if needed. Returns its index.
+			</description>
+		</method>
+		<method name="remove_clip">
+			<return type="void" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Removes the clip at [param index].
+			</description>
+		</method>
+		<method name="get_clip_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of clips.
+			</description>
+		</method>
+		<method name="get_clip" qualifiers="const">
+			<return type="CutsceneClip" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Returns the clip at [param index].
+			</description>
+		</method>
+		<method name="get_clips_at" qualifiers="const">
+			<return type="Array" />
+			<param index="0" name="time" type="float" />
+			<description>
+				Returns the clips that are active at [param time] seconds.
+			</description>
+		</method>
+		<method name="get_track_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of rows to show: at least [member min_tracks], more if a clip uses a higher track.
+			</description>
+		</method>
+		<method name="get_duration" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the end time of the last clip.
+			</description>
+		</method>
+		<method name="move_clip">
+			<return type="float" />
+			<param index="0" name="index" type="int" />
+			<param index="1" name="start" type="float" />
+			<param index="2" name="track" type="int" />
+			<param index="3" name="snap_threshold" type="float" default="0.0" />
+			<param index="4" name="playhead" type="float" default="-1.0" />
+			<description>
+				Moves a clip to [param start] on [param track]. If [param snap_threshold] is above zero, the start or end snaps to the nearest clip edge, to [param playhead] (when not negative) or to zero within that many seconds. Overlaps are resolved by moving to the nearest free spot. Returns the final start time.
+			</description>
+		</method>
+		<method name="trim_clip_start">
+			<return type="float" />
+			<param index="0" name="index" type="int" />
+			<param index="1" name="start" type="float" />
+			<param index="2" name="snap_threshold" type="float" default="0.0" />
+			<param index="3" name="playhead" type="float" default="-1.0" />
+			<description>
+				Moves the front edge of a clip (its end stays). Stops at the previous clip and at the minimum length. For audio clips the sound is skipped accordingly. Returns how far the edge moved.
+			</description>
+		</method>
+		<method name="trim_clip_end">
+			<return type="void" />
+			<param index="0" name="index" type="int" />
+			<param index="1" name="end" type="float" />
+			<param index="2" name="snap_threshold" type="float" default="0.0" />
+			<param index="3" name="playhead" type="float" default="-1.0" />
+			<description>
+				Moves the back edge of a clip (its start stays). Stops at the next clip and at the minimum length.
+			</description>
+		</method>
+		<method name="split_clip">
+			<return type="int" />
+			<param index="0" name="index" type="int" />
+			<param index="1" name="time" type="float" />
+			<description>
+				Cuts a clip in two at [param time]. Returns the index of the new second half, or [code]-1[/code] if [param time] is too close to the clip's edges.
+			</description>
+		</method>
+		<method name="duplicate_clip">
+			<return type="int" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Copies a clip and places the copy right after the original (or in the nearest free spot). Returns the copy's index.
+			</description>
+		</method>
+		<method name="ripple_delete_clip">
+			<return type="void" />
+			<param index="0" name="index" type="int" />
+			<description>
+				Removes a clip and slides later clips on the same track back to close the gap.
+			</description>
+		</method>
+		<method name="create_snapshot" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns a deep copy of all clips, for undo/redo.
+			</description>
+		</method>
+		<method name="restore_snapshot">
+			<return type="void" />
+			<param index="0" name="snapshot" type="Array" />
+			<description>
+				Replaces all clips with copies of the clips in [param snapshot].
+			</description>
+		</method>
+		<method name="compile" qualifiers="const">
+			<return type="Animation" />
+			<description>
+				Builds an [Animation] from the clips. Property clips become value tracks, text clips discrete value tracks, audio clips audio tracks, and camera cuts, method calls and animation clips method-call tracks. Incomplete clips (for example a property clip without values) are skipped.
+			</description>
+		</method>
+		<method name="validate" qualifiers="const">
+			<return type="PackedStringArray" />
+			<param index="0" name="root" type="Node" />
+			<description>
+				Checks every clip against the scene below [param root] and returns a message for each problem: missing target node, unknown property or method, missing values.
+			</description>
+		</method>
+		<method name="set_clips">
+			<return type="void" />
+			<param index="0" name="clips" type="Array" />
+			<description>
+				Replaces the clip list. Used for saving.
+			</description>
+		</method>
+		<method name="get_clips" qualifiers="const">
+			<return type="Array" />
+			<description>
+				Returns the clips.
+			</description>
+		</method>
+		<method name="set_min_tracks">
+			<return type="void" />
+			<param index="0" name="tracks" type="int" />
+			<description>
+				Sets [member min_tracks].
+			</description>
+		</method>
+		<method name="get_min_tracks" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns [member min_tracks].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="min_tracks" type="int" setter="set_min_tracks" getter="get_min_tracks" default="4">
+			Number of rows shown in the editor even if no clip uses them (1 to 32).
+		</member>
+	</members>
+</class>

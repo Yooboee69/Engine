@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="DebugOverlay" inherits="Control" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Draws a frame time graph, counters and simulation state over the game, and handles the debug hotkeys.
+	</brief_description>
+	<description>
+		[DebugOverlay] shows FPS, frame time, percentiles, jitter and spikes with a colored frame time graph (green up to 60 FPS, yellow up to 30 FPS, red below), engine counters (draw calls, nodes, objects, memory), whether the game is paused or slowed down, whether input is being recorded or replayed, the rewind position, and the current value of every property watched by the [RewindRecorder].
+		You normally do not create it yourself: [SimulationController] puts one on its own canvas layer. If you add one by hand, put it inside a [CanvasLayer] so it draws above the game. It ignores the mouse and keeps working while the game is paused.
+		[b]Hotkeys[/b] work whether or not the overlay is visible, as long as the node exists. They use the keys below by default and consume the key press. Keys are [enum Key] values.
+		It does nothing inside the editor.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="hotkeys_enabled" type="bool" setter="set_hotkeys_enabled" getter="are_hotkeys_enabled" default="true">
+			If [code]false[/code], the overlay ignores all keys.
+		</member>
+		<member name="show_graph" type="bool" setter="set_show_graph" getter="get_show_graph" default="true">
+			Draws the frame time graph.
+		</member>
+		<member name="show_counters" type="bool" setter="set_show_counters" getter="get_show_counters" default="true">
+			Draws the engine counters (draw calls, nodes, objects, memory).
+		</member>
+		<member name="ui_scale" type="float" setter="set_ui_scale" getter="get_ui_scale" default="1.0">
+			Scales the text and panel, from 0.5 to 4. Raise it on high-density screens.
+		</member>
+		<member name="panel_opacity" type="float" setter="set_panel_opacity" getter="get_panel_opacity" default="0.65">
+			Opacity of the dark panel behind the text.
+		</member>
+		<member name="toggle_key" type="int" setter="set_toggle_key" getter="get_toggle_key" default="4194334">
+			Shows or hides the overlay. Default F3.
+		</member>
+		<member name="pause_key" type="int" setter="set_pause_key" getter="get_pause_key" default="4194337">
+			Pauses or resumes the game. Default F6.
+		</member>
+		<member name="step_key" type="int" setter="set_step_key" getter="get_step_key" default="4194338">
+			Advances a paused game by one frame. Default F7.
+		</member>
+		<member name="time_scale_key" type="int" setter="set_time_scale_key" getter="get_time_scale_key" default="4194339">
+			Cycles the time scale. Default F8.
+		</member>
+		<member name="scrub_back_key" type="int" setter="set_scrub_back_key" getter="get_scrub_back_key" default="91">
+			Pauses the game and steps back in rewind history (Shift: ten steps). Default [code][[/code].
+		</member>
+		<member name="scrub_forward_key" type="int" setter="set_scrub_forward_key" getter="get_scrub_forward_key" default="93">
+			Steps forward in rewind history (Shift: ten steps). Default [code]][/code].
+		</member>
+	</members>
+</class>

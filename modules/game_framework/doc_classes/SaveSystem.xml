@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SaveSystem" inherits="Object" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Crash-safe save slots with metadata, backups and corruption detection.
+	</brief_description>
+	<description>
+		[SaveSystem] is available as a singleton. A save slot stores a [Dictionary] of game data plus a [Dictionary] of metadata (for a load screen: level name, play time, ...). Slot names are sanitised to letters, digits, [code]_[/code] and [code]-[/code] (spaces and dots become [code]_[/code]; everything else is dropped), at most 64 characters, so they can never escape the save directory.
+		Writes are atomic: data goes to a temporary file first, the previous save is kept as a [code].bak[/code] backup, and only then does the new file take its place. Every file carries a checksum, so a truncated or damaged file is detected on load and the backup is used instead.
+		Data is stored with the engine's binary variant format. Store plain data (numbers, strings, vectors, colors, arrays, dictionaries). [Object]s and [Resource]s are not saved.
+		[codeblock]
+		SaveSystem.save_slot("slot 1", {"hp": 80, "pos": Vector3(1, 2, 3)}, {"level": "Forest"})
+		var data = SaveSystem.load_slot("slot 1")
+		if SaveSystem.get_last_error() != OK:
+			push_warning(SaveSystem.get_last_error_message())
+		[/codeblock]
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="set_save_directory">
+			<return type="void" />
+			<param index="0" name="directory" type="String" />
+			<description>
+				Sets the folder where slots are stored. Defaults to [code]user://saves[/code].
+			</description>
+		</method>
+		<method name="get_save_directory" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns the folder where slots are stored.
+			</description>
+		</method>
+		<method name="set_backups_enabled">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Enables or disables keeping a [code].bak[/code] copy of the previous save.
+			</description>
+		</method>
+		<method name="is_backups_enabled" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if backups are kept.
+			</description>
+		</method>
+		<method name="get_slot_path" qualifiers="const">
+			<return type="String" />
+			<param index="0" name="slot" type="String" />
+			<description>
+				Returns the file path used for [param slot], or an empty string if the name is invalid.
+			</description>
+		</method>
+		<method name="has_slot" qualifiers="const">
+			<return type="bool" />
+			<param index="0" name="slot" type="String" />
+			<description>
+				Returns [code]true[/code] if a save (or at least its backup) exists for [param slot].
+			</description>
+		</method>
+		<method name="save_slot">
+			<return type="int" />
+			<param index="0" name="slot" type="String" />
+			<param index="1" name="data" type="Dictionary" />
+			<param index="2" name="meta" type="Dictionary" default="{}" />
+			<description>
+				Writes [param data] and [param meta] to [param slot]. The metadata always gets [code]saved_at[/code] (Unix time) and [code]format_version[/code] added. Returns an [enum Error] code; see [method get_last_error_message] for details.
+			</description>
+		</method>
+		<method name="load_slot">
+			<return type="Dictionary" />
+			<param index="0" name="slot" type="String" />
+			<description>
+				Returns the data stored in [param slot], or an empty dictionary on failure. Check [method get_last_error] to tell an empty save from a failed load. Falls back to the backup if the main file is damaged.
+			</description>
+		</method>
+		<method name="get_slot_info">
+			<return type="Dictionary" />
+			<param index="0" name="slot" type="String" />
+			<description>
+				Returns the metadata of [param slot] plus a [code]slot[/code] key, without decoding the game data. Returns an empty dictionary if the slot is missing or damaged.
+			</description>
+		</method>
+		<method name="list_slots" qualifiers="const">
+			<return type="PackedStringArray" />
+			<description>
+				Returns the sorted names of all slots in the save directory.
+			</description>
+		</method>
+		<method name="delete_slot">
+			<return type="int" />
+			<param index="0" name="slot" type="String" />
+			<description>
+				Deletes [param slot] together with its backup. Returns [constant ERR_DOES_NOT_EXIST] if there was nothing to delete.
+			</description>
+		</method>
+		<method name="get_last_error" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the [enum Error] code of the last save or load call.
+			</description>
+		</method>
+		<method name="get_last_error_message" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns a human-readable explanation of the last failure, or an empty string.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="save_directory" type="String" setter="set_save_directory" getter="get_save_directory" default="&quot;user://saves&quot;">
+			Folder where slots are stored.
+		</member>
+		<member name="backups_enabled" type="bool" setter="set_backups_enabled" getter="is_backups_enabled" default="true">
+			If [code]true[/code], the previous save is kept as a backup when a slot is overwritten.
+		</member>
+	</members>
+	<signals>
+		<signal name="slot_saved">
+			<param index="0" name="slot" type="String" />
+			<description>
+				Emitted after a slot was written successfully.
+			</description>
+		</signal>
+		<signal name="slot_loaded">
+			<param index="0" name="slot" type="String" />
+			<description>
+				Emitted after a slot was loaded successfully.
+			</description>
+		</signal>
+		<signal name="slot_deleted">
+			<param index="0" name="slot" type="String" />
+			<description>
+				Emitted after a slot was deleted.
+			</description>
+		</signal>
+	</signals>
+</class>
