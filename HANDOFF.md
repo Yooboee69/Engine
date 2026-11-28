@@ -13,7 +13,9 @@ reopen). Honest limits: the expected values come from the same importer code com
 into the editor, not that the importers match real files; it checks nothing about appearance. **One real finding:** ImportHubWindow
 opened at 761 x 5038 px. Cause (reasoned, not yet re-measured): wrapping labels without a minimum width. Fixed in patch 4
 (`import_hub_window.cpp`: minimum width 480 on `intro` and `summary_label`) plus a size check in `plugin.gd` (fails if a window is
-taller than 1600 px). Patch 4 has not been built yet. Next: Linux export templates, Android templates, then the Android editor.
+taller than 1600 px). Patch 4 has not been built yet (pushed as commit `483f8f2`, result unknown). Patch 5 adds `.github/workflows/voxel_templates.yml`
+(manual only: Linux `template_release` and Android `template_release` arm64 + `gradlew generateGodotTemplates`); YAML parsed locally,
+never run. Next: read its results, then the Android editor.
 
 **First thing to run:** `misc/voxel/check_all.sh` (about 3.5 minutes, g++ + python3 only). It repeats every check that is
 possible without an engine build and tells you at once if something you changed broke one.
