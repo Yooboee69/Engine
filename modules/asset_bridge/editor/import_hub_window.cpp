@@ -660,6 +660,9 @@ ImportHubWindow::ImportHubWindow() {
 	Label *intro = memnew(Label);
 	intro->set_text(TTR("Bring in assets from other engines. Unity prefabs, scenes and materials are converted; glTF, FBX, OBJ, DAE, STL, PLY and MagicaVoxel files are copied; Unreal .uasset/.umap files are only inspected."));
 	intro->set_autowrap_mode(TextServer::AUTOWRAP_WORD_SMART);
+	// A wrapping label with no minimum width makes the dialog compute its minimum height as if the text were one
+	// word wide (the first headless run measured a 761 x 5038 window). A minimum width keeps the height sane.
+	intro->set_custom_minimum_size(Size2(480 * EDSCALE, 0));
 	vb->add_child(intro);
 
 	HBoxContainer *source_row = memnew(HBoxContainer);
@@ -709,6 +712,7 @@ ImportHubWindow::ImportHubWindow() {
 	summary_label = memnew(Label);
 	summary_label->set_text(TTR("Nothing scanned yet."));
 	summary_label->set_autowrap_mode(TextServer::AUTOWRAP_WORD_SMART);
+	summary_label->set_custom_minimum_size(Size2(480 * EDSCALE, 0));
 	vb->add_child(summary_label);
 
 	tree = memnew(Tree);

@@ -4,8 +4,16 @@ Updated 2026-11-26 (second pass, see section 3b). This replaces the earlier hand
 **Update 2026-11-28: the engine has now been built once.** The owner pushed the tree to GitHub (`Yooboee69/Engine`, public) and
 the workflow `VOXEL ENGINE build` run #1 (commit `a81fd2c`) finished **Success in 26 m 41 s**, with artifacts `voxel-editor-linux`
 (79.3 MB zipped) and `voxel-build-log` (seen on the owner's screenshots; the log itself has not been read by a Claude).
-That is a Linux editor build only. **Nothing has been run yet**: the next step is the headless smoke test in `misc/voxel/smoke/`
-(added after run #1, not yet run on GitHub; the GDScript and the CI job could not be tested without an engine binary).
+That is a Linux editor build only.
+**Update 2026-11-28 (later): the engine has now been RUN once.** Run #2 (commit `8a4f9bd`, "Add headless smoke test and build cache")
+finished **Success**: `linux-editor` 24 m 42 s, `smoke` 1 m 11 s. The owner pasted the log lines: `SMOKE: RESULT PASS (48 checks, 0 failed)`
+(version `4.8-beta (custom_build)`, all 20 classes and 4 singletons registered, STL / PLY / VOX import to the predicted triangle
+counts 12 / 2 / 104, bounds and vertex colours) and `SMOKE-UI: RESULT PASS` (Animation, Textures, Import Assets windows open, close,
+reopen). Honest limits: the expected values come from the same importer code compiled standalone, so this proves the module is wired
+into the editor, not that the importers match real files; it checks nothing about appearance. **One real finding:** ImportHubWindow
+opened at 761 x 5038 px. Cause (reasoned, not yet re-measured): wrapping labels without a minimum width. Fixed in patch 4
+(`import_hub_window.cpp`: minimum width 480 on `intro` and `summary_label`) plus a size check in `plugin.gd` (fails if a window is
+taller than 1600 px). Patch 4 has not been built yet. Next: Linux export templates, Android templates, then the Android editor.
 
 **First thing to run:** `misc/voxel/check_all.sh` (about 3.5 minutes, g++ + python3 only). It repeats every check that is
 possible without an engine build and tells you at once if something you changed broke one.

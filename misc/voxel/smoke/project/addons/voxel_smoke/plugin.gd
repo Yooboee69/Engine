@@ -56,6 +56,11 @@ func _run_checks() -> void:
 			printerr("SMOKE-UI: FAIL window %s is not visible after pressing '%s'" % [EXPECTED[text], text])
 		else:
 			print("SMOKE-UI: ok   window %s opened (size %s)" % [EXPECTED[text], win.size])
+			# The first real run showed ImportHubWindow at 761 x 5038: a wrapping label with no minimum width made the
+			# dialog's minimum height huge. A window taller than any screen is a bug, so check it here.
+			if win.size.y > 1600 or win.size.x > 3000:
+				fails += 1
+				printerr("SMOKE-UI: FAIL window %s has an unreasonable size %s" % [EXPECTED[text], win.size])
 		win.hide()
 		await get_tree().create_timer(0.5).timeout
 		# Open it a second time: the handoff notes say "close, reopen" was never tried.
