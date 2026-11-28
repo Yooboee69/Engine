@@ -1357,7 +1357,9 @@ TextureStudioWindow::TextureStudioWindow() {
 
 	connect(SceneStringName(visibility_changed), callable_mp(this, &TextureStudioWindow::_on_visibility_changed));
 
-	_rebuild_layers();
+	// The layer list needs theme icons, which do not exist yet in a constructor (the first real run warned
+	// "Attempting to access theme items too early"). NOTIFICATION_ENTER_TREE calls _update_theme_icons(), which
+	// calls _rebuild_layers(), so the list is filled as soon as the window is in the tree.
 	_update_history_buttons();
 	_update_cursor();
 	_update_status(Vector2(), false);

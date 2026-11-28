@@ -21,7 +21,11 @@ never run. Run #3 (patch 4) was green in 3m 5s (build cache works) and ImportHub
 so signals inherited from the parent could not be connected by name. Patch 6 registers them with `GDREGISTER_INTERNAL_CLASS` in
 the four `register_types.cpp` files (animation_studio, texture_studio, asset_bridge, cutscene), makes the smoke test check
 `ClassDB.class_exists` for all 14, and makes `run_smoke.sh` fail on any `nonexistent signal` line. `check_all.sh` passes; patch 6
-itself has not been built. Other engine ERROR lines in the smoke logs have not been reviewed yet. Next: read the templates run,
+itself has not been built. Run #5 (patch 6) was green: 14 editor classes registered, no `nonexistent signal`. Remaining log lines: the `XML failed validation against
+built-in DTD` warnings come from the Wayland scanner during the upstream build (not our code, harmless); `Attempting to access theme
+items too early in TextureStudioWindow` was real (constructor called `_rebuild_layers()` before the window had a theme) and is fixed in
+patch 7 (`texture_studio_window.cpp`, the list is filled by `NOTIFICATION_ENTER_TREE`), not yet built. `WARN_PRINT_ONCE` hides repeats,
+so other windows could still hide the same warning behind the first one. Next: read the templates run,
 then the Android editor.
 
 **First thing to run:** `misc/voxel/check_all.sh` (about 3.5 minutes, g++ + python3 only). It repeats every check that is
