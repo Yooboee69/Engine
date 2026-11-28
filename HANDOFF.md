@@ -1,6 +1,12 @@
 # VOXEL ENGINE - handoff to the next Claude
 
 Updated 2026-11-26 (second pass, see section 3b). This replaces the earlier handoff note. Read it before touching anything.
+**Update 2026-11-28: the engine has now been built once.** The owner pushed the tree to GitHub (`Yooboee69/Engine`, public) and
+the workflow `VOXEL ENGINE build` run #1 (commit `a81fd2c`) finished **Success in 26 m 41 s**, with artifacts `voxel-editor-linux`
+(79.3 MB zipped) and `voxel-build-log` (seen on the owner's screenshots; the log itself has not been read by a Claude).
+That is a Linux editor build only. **Nothing has been run yet**: the next step is the headless smoke test in `misc/voxel/smoke/`
+(added after run #1, not yet run on GitHub; the GDScript and the CI job could not be tested without an engine binary).
+
 **First thing to run:** `misc/voxel/check_all.sh` (about 3.5 minutes, g++ + python3 only). It repeats every check that is
 possible without an engine build and tells you at once if something you changed broke one.
 
@@ -136,13 +142,22 @@ Read-only findings (by reading engine and module code; **not** run):
   job and the other jobs depend on that one, so they should be skipped (not seen running); or (b) change the first
   `on:` line of `runner.yml` to `on: [workflow_dispatch]`; or (c) delete the upstream workflows.
 
-Still not verified: everything listed in section 4 (no build, no run, no UI seen, no real input files).
+Added later (2026-11-28), not yet run anywhere: `misc/voxel/smoke/` and the `smoke` job in `voxel_build.yml`. It starts the built
+editor with `--headless` and checks: the 20 module classes and 4 singletons are registered; tiny STL / PLY / VOX files (written by
+`make_test_assets.py` from the format descriptions) import through the real editor importer and give the triangle count, bounds and
+vertex colours that the engine-free pipeline predicts (`expected_gen.cpp`); the **Animation / Textures / Import Assets** buttons exist in
+the editor and each window opens, closes and reopens (`addons/voxel_smoke/plugin.gd`). The plumbing (asset generator, expected
+values, runner script) was run locally against a fake binary and correctly reported FAILED; the two GDScript files were never parsed by
+Godot. Expect to fix them on the first real run. It checks windows exist and are visible, not how they look.
+The build job now also uses an SCons build cache (`cache_path`, `actions/cache`), which is untested: if it misbehaves, delete the
+cache steps and the `cache_path=...` argument.
+
+Still not verified: everything listed in section 4 except that the build compiles and links (no run, no UI seen, no real input files).
 
 ## 4. What has NOT been done (highest priority first)
 
-1. **The engine has never been built or linked with SCons and never been run.** Syntax-checking is not linking:
-   expect compile, link, registration and ODR errors on the first real build. Nothing has ever been executed
-   inside the engine.
+1. **The engine has been built once (Linux editor, GitHub Actions run #1, success) but has never been run.** Nothing
+   has ever been executed inside the engine. Windows, macOS, Android and template builds have not been tried.
 2. **No UI has ever been seen**: the three new windows and their title-bar buttons, Cutscene Studio, Simple Mode
    (does it hide the new buttons?), splash, project-manager text, overlay, hotkeys. Layout, sizes, focus, painting
    feel, the non-modal dialog behaviour (embedded vs native window) and button placement on narrow windows are

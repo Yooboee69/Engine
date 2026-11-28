@@ -33,12 +33,28 @@ jobs:
             libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libpulse-dev libudev-dev libxi-dev libxrandr-dev \
             libwayland-dev libdbus-1-dev
 
+      # Build cache: SCons stores every compiled file here, so a rebuild after a small fix only recompiles what
+      # changed. It is only an accelerator: if the cache is empty or unusable the build simply takes full time.
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .scons_cache
+          key: scons-linux-editor-${{ github.sha }}
+          restore-keys: scons-linux-editor-
+
       # -k (keep going) lets SCons finish every independent file after the first error, so one run reports all the
       # compile errors instead of only the first few. The whole log is uploaded even when the build fails.
       - name: Build editor
         shell: bash
         run: |
-          scons platform=linuxbsd target=editor -k -j"$(nproc)" 2>&1 | tee build.log
+          scons platform=linuxbsd target=editor -k -j"$(nproc)" cache_path="$GITHUB_WORKSPACE/.scons_cache" cache_limit=4 2>&1 | tee build.log
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .scons_cache
+          key: scons-linux-editor-${{ github.sha }}
 
       - name: Upload build log
         if: always()
@@ -52,3 +68,38 @@ jobs:
         with:
           name: voxel-editor-linux
           path: bin/voxel.linuxbsd.editor.x86_64
+
+  # Starts the freshly built editor without a screen and checks the basics (classes registered, STL / PLY / VOX
+  # import, the Animation / Textures / Import Assets buttons exist and open their windows). See misc/voxel/smoke.
+  smoke:
+    needs: linux-editor
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: voxel-editor-linux
+          path: editor
+
+      # The editor loads these libraries when it starts. Best effort: a package that is not found is not fatal here.
+      - name: Install runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-6 libxcursor1 libxinerama1 libgl1 libasound2t64 libpulse0 libudev1 libxi6 libxrandr2 libfontconfig1 libdbus-1-3 || true
+
+      - name: Run headless smoke test
+        shell: bash
+        run: |
+          chmod +x editor/voxel.linuxbsd.editor.x86_64
+          misc/voxel/smoke/run_smoke.sh editor/voxel.linuxbsd.editor.x86_64 "$RUNNER_TEMP/smoke" 2>&1 | tee smoke.log
+
+      - name: Upload smoke test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxel-smoke-logs
+          path: |
+            smoke.log
+            ${{ runner.temp }}/smoke/logs
+          if-no-files-found: ignore

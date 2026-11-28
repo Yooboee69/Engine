@@ -1,0 +1,8 @@
+; Minimal project used by misc/voxel/smoke/run_smoke.sh
+config_version=5
+
+[application]
+config/name="voxel-smoke"
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/voxel_smoke/plugin.cfg")
