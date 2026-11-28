@@ -42,6 +42,11 @@ grep -q "SMOKE-UI: RESULT PASS" "$WORK/logs/editor.log" || fail=1
 
 echo "== error lines printed by the engine (information, not a verdict)"
 grep -h -E "^(ERROR|SCRIPT ERROR|WARNING):" "$WORK"/logs/*.log | sort | uniq -c | sort -rn | head -40
+# A signal that cannot be connected means a class is missing from ClassDB: that is a bug in our code, not noise.
+if grep -h "Attempt to connect nonexistent signal" "$WORK"/logs/*.log | grep -q .; then
+  echo "FAIL: 'Attempt to connect nonexistent signal' found in the logs:"; grep -h "Attempt to connect nonexistent signal" "$WORK"/logs/*.log | sort -u | head -10
+  fail=1
+fi
 
 [ $fail = 0 ] && echo "SMOKE TEST PASSED" || echo "SMOKE TEST FAILED (see $WORK/logs)"
 exit $fail

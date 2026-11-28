@@ -15,7 +15,14 @@ opened at 761 x 5038 px. Cause (reasoned, not yet re-measured): wrapping labels 
 (`import_hub_window.cpp`: minimum width 480 on `intro` and `summary_label`) plus a size check in `plugin.gd` (fails if a window is
 taller than 1600 px). Patch 4 has not been built yet (pushed as commit `483f8f2`, result unknown). Patch 5 adds `.github/workflows/voxel_templates.yml`
 (manual only: Linux `template_release` and Android `template_release` arm64 + `gradlew generateGodotTemplates`); YAML parsed locally,
-never run. Next: read its results, then the Android editor.
+never run. Run #3 (patch 4) was green in 3m 5s (build cache works) and ImportHubWindow now opens at 761 x 646.
+**Second real finding (from the same log): `Attempt to connect nonexistent signal 'confirmed'` on `ImportHubWindow`.** None of the
+14 editor classes (windows, launch buttons, plugins, dopesheet, canvas, cutscene dock / timeline view) were registered with ClassDB,
+so signals inherited from the parent could not be connected by name. Patch 6 registers them with `GDREGISTER_INTERNAL_CLASS` in
+the four `register_types.cpp` files (animation_studio, texture_studio, asset_bridge, cutscene), makes the smoke test check
+`ClassDB.class_exists` for all 14, and makes `run_smoke.sh` fail on any `nonexistent signal` line. `check_all.sh` passes; patch 6
+itself has not been built. Other engine ERROR lines in the smoke logs have not been reviewed yet. Next: read the templates run,
+then the Android editor.
 
 **First thing to run:** `misc/voxel/check_all.sh` (about 3.5 minutes, g++ + python3 only). It repeats every check that is
 possible without an engine build and tells you at once if something you changed broke one.

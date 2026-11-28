@@ -37,6 +37,17 @@ func _run_checks() -> void:
 	var fails := 0
 	var simple_mode = EditorInterface.get_editor_settings().get_setting("interface/editor/behavior/simple_mode")
 	print("SMOKE-UI: simple_mode setting = ", simple_mode)
+	# Editor classes must be registered with ClassDB, or signals inherited from the parent class cannot be connected
+	# by name (the first real run printed "Attempt to connect nonexistent signal 'confirmed'" for ImportHubWindow).
+	for cls in ["AnimationDopesheet", "AnimationStudioWindow", "StudioLaunchButton", "AnimationStudioPlugin",
+			"TextureCanvas", "TextureStudioWindow", "TextureStudioLaunchButton", "TextureStudioPlugin",
+			"ImportHubWindow", "ImportHubLaunchButton", "ImportHubPlugin",
+			"CutsceneTimelineView", "CutsceneStudioDock", "CutsceneEditorPlugin"]:
+		if ClassDB.class_exists(cls):
+			print("SMOKE-UI: ok   editor class %s is registered" % cls)
+		else:
+			fails += 1
+			printerr("SMOKE-UI: FAIL editor class %s is not registered" % cls)
 	for text in EXPECTED:
 		var button = _find_button(base, text)
 		if button == null:
