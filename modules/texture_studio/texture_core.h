@@ -25,6 +25,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <deque>
 #include <string>
 #include <utility>
@@ -449,7 +450,7 @@ inline Rect stroke_segment(Layer &r_layer, float p_x0, float p_y0, float p_x1, f
 	if (p_brush.pixel_art) {
 		int x0 = (int)std::floor(p_x0), y0 = (int)std::floor(p_y0);
 		const int x1 = (int)std::floor(p_x1), y1 = (int)std::floor(p_y1);
-		const long long span = (long long)std::llabs((long long)x1 - x0) + std::llabs((long long)y1 - y0);
+		const long long span = (long long)std::abs((long long)x1 - x0) + std::abs((long long)y1 - y0);
 		if (span > 4000000) {
 			touched = touched.united(stamp_wrapped(r_layer, x0 + 0.5f, y0 + 0.5f, p_brush, p_wrap));
 			return touched.united(stamp_wrapped(r_layer, x1 + 0.5f, y1 + 0.5f, p_brush, p_wrap));
@@ -592,7 +593,7 @@ inline void mask_dot(Mask &r_mask, int p_x, int p_y, int p_thickness) {
 }
 
 inline void raster_line(Mask &r_mask, int p_x0, int p_y0, int p_x1, int p_y1, int p_thickness) {
-	const long long span = (long long)std::llabs((long long)p_x1 - p_x0) + std::llabs((long long)p_y1 - p_y0);
+	const long long span = (long long)std::abs((long long)p_x1 - p_x0) + std::abs((long long)p_y1 - p_y0);
 	if (span > 4000000) {
 		mask_dot(r_mask, p_x0, p_y0, p_thickness);
 		mask_dot(r_mask, p_x1, p_y1, p_thickness);

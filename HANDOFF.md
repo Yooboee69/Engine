@@ -28,7 +28,10 @@ patch 7 (`texture_studio_window.cpp`, the list is filled by `NOTIFICATION_ENTER_
 arm64 fine but `gradlew generateGodotTemplates` failed with exit 126 (`gradlew` not executable) - fixed in patch 8 with
 `chmod +x gradlew`, not yet re-run. Templates run #2 (commit `59d88bf`) green in 2m 49s (artifact list not yet seen). Patch 9 adds an optional `android-editor` job to
 `voxel_templates.yml` (tick `android_editor` in Run workflow; arm64, `production=yes`, `gradlew generateGodotEditor`; never run; signing of
-the resulting APK untested). `WARN_PRINT_ONCE` hides repeats,
+the resulting APK untested). Templates run #2 artifacts seen: `voxel-template-linux`, `voxel-template-android`. Android editor run (#3): the only compile errors were
+`std::llabs` not found in `texture_studio/texture_core.h` (Android libc++ does not declare it without `<cstdlib>`; Linux libstdc++ did) -
+fixed in patch 10 (`std::abs` on `long long`, `#include <cstdlib>`); the rest of the editor compile, the link and the Gradle package step are
+still unknown. No libc++ on the sandbox, so Android-only portability problems can only be found by that job. `WARN_PRINT_ONCE` hides repeats,
 so other windows could still hide the same warning behind the first one. Next: read the templates run,
 then the Android editor.
 
