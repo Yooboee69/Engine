@@ -4,6 +4,11 @@ name: VOXEL ENGINE templates
 # ("Run workflow") so it does not slow down every push. Neither job has ever run; expect to fix them on the first try.
 on:
   workflow_dispatch:
+    inputs:
+      android_editor:
+        description: "Also build the Android editor (an app you can install on a phone). Slow: the first run takes 30+ minutes."
+        type: boolean
+        default: false
 
 jobs:
   linux-template:
@@ -115,4 +120,67 @@ jobs:
             bin/android_release.apk
             bin/android_source.zip
             bin/godot-lib.*.aar
+          if-no-files-found: warn
+
+  # The editor itself as an Android app (arm64). Only runs when "android_editor" is ticked in "Run workflow".
+  # Never run before. The installable file ends up in bin/android_editor_builds/.
+  android-editor:
+    if: ${{ inputs.android_editor }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install SCons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y scons
+
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .scons_cache
+          key: scons-android-editor-${{ github.sha }}
+          restore-keys: scons-android-editor-
+
+      - name: Build editor (arm64)
+        shell: bash
+        run: |
+          scons platform=android target=editor arch=arm64 production=yes accesskit=no swappy=no -k -j"$(nproc)" cache_path="$GITHUB_WORKSPACE/.scons_cache" cache_limit=4 2>&1 | tee build.log
+          ls -l bin/
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .scons_cache
+          key: scons-android-editor-${{ github.sha }}
+
+      - name: Build the Android editor package
+        shell: bash
+        run: |
+          cd platform/android/java
+          chmod +x gradlew
+          ./gradlew generateGodotEditor 2>&1 | tee ../../../gradle.log
+          cd ../../..
+          ls -l bin/android_editor_builds/
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxel-android-editor-log
+          path: |
+            build.log
+            gradle.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxel-editor-android
+          path: bin/android_editor_builds/*
           if-no-files-found: warn

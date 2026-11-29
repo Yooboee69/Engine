@@ -26,7 +26,9 @@ built-in DTD` warnings come from the Wayland scanner during the upstream build (
 items too early in TextureStudioWindow` was real (constructor called `_rebuild_layers()` before the window had a theme) and is fixed in
 patch 7 (`texture_studio_window.cpp`, the list is filled by `NOTIFICATION_ENTER_TREE`), not yet built. Run #6 (patch 7) green. Templates run #1: `linux-template` green (artifact `voxel-template-linux`); `android-template` compiled
 arm64 fine but `gradlew generateGodotTemplates` failed with exit 126 (`gradlew` not executable) - fixed in patch 8 with
-`chmod +x gradlew`, not yet re-run. `WARN_PRINT_ONCE` hides repeats,
+`chmod +x gradlew`, not yet re-run. Templates run #2 (commit `59d88bf`) green in 2m 49s (artifact list not yet seen). Patch 9 adds an optional `android-editor` job to
+`voxel_templates.yml` (tick `android_editor` in Run workflow; arm64, `production=yes`, `gradlew generateGodotEditor`; never run; signing of
+the resulting APK untested). `WARN_PRINT_ONCE` hides repeats,
 so other windows could still hide the same warning behind the first one. Next: read the templates run,
 then the Android editor.
 
