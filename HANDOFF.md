@@ -24,7 +24,9 @@ the four `register_types.cpp` files (animation_studio, texture_studio, asset_bri
 itself has not been built. Run #5 (patch 6) was green: 14 editor classes registered, no `nonexistent signal`. Remaining log lines: the `XML failed validation against
 built-in DTD` warnings come from the Wayland scanner during the upstream build (not our code, harmless); `Attempting to access theme
 items too early in TextureStudioWindow` was real (constructor called `_rebuild_layers()` before the window had a theme) and is fixed in
-patch 7 (`texture_studio_window.cpp`, the list is filled by `NOTIFICATION_ENTER_TREE`), not yet built. `WARN_PRINT_ONCE` hides repeats,
+patch 7 (`texture_studio_window.cpp`, the list is filled by `NOTIFICATION_ENTER_TREE`), not yet built. Run #6 (patch 7) green. Templates run #1: `linux-template` green (artifact `voxel-template-linux`); `android-template` compiled
+arm64 fine but `gradlew generateGodotTemplates` failed with exit 126 (`gradlew` not executable) - fixed in patch 8 with
+`chmod +x gradlew`, not yet re-run. `WARN_PRINT_ONCE` hides repeats,
 so other windows could still hide the same warning behind the first one. Next: read the templates run,
 then the Android editor.
 
