@@ -31,7 +31,11 @@ arm64 fine but `gradlew generateGodotTemplates` failed with exit 126 (`gradlew` 
 the resulting APK untested). Templates run #2 artifacts seen: `voxel-template-linux`, `voxel-template-android`. Android editor run (#3): the only compile errors were
 `std::llabs` not found in `texture_studio/texture_core.h` (Android libc++ does not declare it without `<cstdlib>`; Linux libstdc++ did) -
 fixed in patch 10 (`std::abs` on `long long`, `#include <cstdlib>`); the rest of the editor compile, the link and the Gradle package step are
-still unknown. No libc++ on the sandbox, so Android-only portability problems can only be found by that job. `WARN_PRINT_ONCE` hides repeats,
+still unknown. No libc++ on the sandbox, so Android-only portability problems can only be found by that job. Android editor run #4 (patch 10 + `android_editor=true`) green in 5m 20s: artifact `voxel-editor-android` holds
+`android_editor-android-debug.apk` (151 MB, id `org.godotengine.editor.v4.debug`) and `.aab` (71 MB). Owner installed it from Download; it was
+labelled "Godot Engine 4 (debug)" because `platform/android/java/editor/build.gradle` still had `editorAppName: "Godot Engine 4"` - changed to
+"VOXEL ENGINE" in patch 11 (label only; launcher icon `themed_icon` / Godot logo, the application id, the play-window strings and
+the export-template app name are still Godot's). `WARN_PRINT_ONCE` hides repeats,
 so other windows could still hide the same warning behind the first one. Next: read the templates run,
 then the Android editor.
 
